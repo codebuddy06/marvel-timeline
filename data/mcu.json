@@ -1,0 +1,2823 @@
+[
+  {
+    "id": "iron-man",
+    "tmdbId": 1726,
+    "mediaType": "movie",
+    "title": "Iron Man",
+    "type": "movie",
+    "phase": 1,
+    "saga": "Infinity Saga",
+    "releaseDate": "2008-04-30",
+    "chronologicalIndex": 3,
+    "inUniverseYear": "2010",
+    "runtimeMin": 126,
+    "platform": "Cinemas",
+    "watchPriority": "essential",
+    "prerequisites": [],
+    "hasMidCredits": false,
+    "hasPostCredits": true,
+    "characters": [
+      "iron-man",
+      "avengers"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Billionaire weapons designer Tony Stark builds a powered suit of armor to escape captivity and becomes Iron Man.",
+    "whyWatch": "The origin of the entire MCU and Nick Fury's Avengers Initiative.",
+    "posterMeta": {
+      "bgFrom": "#280909",
+      "bgTo": "#090608",
+      "accent": "#f59e0b",
+      "motif": "reactor"
+    }
+  },
+  {
+    "id": "the-incredible-hulk",
+    "tmdbId": 1724,
+    "mediaType": "movie",
+    "title": "The Incredible Hulk",
+    "type": "movie",
+    "phase": 1,
+    "saga": "Infinity Saga",
+    "releaseDate": "2008-06-12",
+    "chronologicalIndex": 5,
+    "inUniverseYear": "2011",
+    "runtimeMin": 114,
+    "platform": "Cinemas",
+    "watchPriority": "optional",
+    "prerequisites": [],
+    "hasMidCredits": false,
+    "hasPostCredits": true,
+    "characters": [
+      "avengers"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Bruce Banner searches for a cure to gamma radiation while evading General Ross and a monstrous rival.",
+    "whyWatch": "Introduces Bruce Banner, Abomination, and Thaddeus Ross.",
+    "posterMeta": {
+      "bgFrom": "#092114",
+      "bgTo": "#060908",
+      "accent": "#22c55e",
+      "motif": "gamma"
+    }
+  },
+  {
+    "id": "iron-man-2",
+    "tmdbId": 10138,
+    "mediaType": "movie",
+    "title": "Iron Man 2",
+    "type": "movie",
+    "phase": 1,
+    "saga": "Infinity Saga",
+    "releaseDate": "2010-04-28",
+    "chronologicalIndex": 4,
+    "inUniverseYear": "2011",
+    "runtimeMin": 124,
+    "platform": "Cinemas",
+    "watchPriority": "recommended",
+    "prerequisites": [
+      "iron-man"
+    ],
+    "hasMidCredits": false,
+    "hasPostCredits": true,
+    "characters": [
+      "iron-man",
+      "avengers"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "With his identity public, Tony Stark faces failing palladium health, government pressure, and Ivan Vanko.",
+    "whyWatch": "Debuts Black Widow and War Machine.",
+    "posterMeta": {
+      "bgFrom": "#220c10",
+      "bgTo": "#090a12",
+      "accent": "#ef4444",
+      "motif": "reactor"
+    }
+  },
+  {
+    "id": "thor",
+    "tmdbId": 10195,
+    "mediaType": "movie",
+    "title": "Thor",
+    "type": "movie",
+    "phase": 1,
+    "saga": "Infinity Saga",
+    "releaseDate": "2011-04-27",
+    "chronologicalIndex": 6,
+    "inUniverseYear": "2011",
+    "runtimeMin": 115,
+    "platform": "Cinemas",
+    "watchPriority": "essential",
+    "prerequisites": [],
+    "hasMidCredits": false,
+    "hasPostCredits": true,
+    "characters": [
+      "thor",
+      "avengers"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Cast out of Asgard to New Mexico without his hammer, Thor learns humility while Loki schemes for the throne.",
+    "whyWatch": "Opens the Nine Realms and introduces Loki.",
+    "posterMeta": {
+      "bgFrom": "#101a2d",
+      "bgTo": "#070910",
+      "accent": "#60a5fa",
+      "motif": "mjolnir"
+    }
+  },
+  {
+    "id": "captain-america-the-first-avenger",
+    "tmdbId": 1771,
+    "mediaType": "movie",
+    "title": "Captain America: The First Avenger",
+    "type": "movie",
+    "phase": 1,
+    "saga": "Infinity Saga",
+    "releaseDate": "2011-07-22",
+    "chronologicalIndex": 1,
+    "inUniverseYear": "1943–1945",
+    "runtimeMin": 124,
+    "platform": "Cinemas",
+    "watchPriority": "essential",
+    "prerequisites": [],
+    "hasMidCredits": false,
+    "hasPostCredits": true,
+    "characters": [
+      "captain-america",
+      "avengers"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Steve Rogers volunteers for a WWII Super-Soldier experiment to stop Red Skull from weaponizing the Tesseract.",
+    "whyWatch": "Establishes Steve Rogers, Bucky Barnes, Peggy Carter, and the Space Stone.",
+    "posterMeta": {
+      "bgFrom": "#1c1512",
+      "bgTo": "#0a0c14",
+      "accent": "#dc2626",
+      "motif": "shield"
+    }
+  },
+  {
+    "id": "the-avengers",
+    "tmdbId": 24428,
+    "mediaType": "movie",
+    "title": "The Avengers",
+    "type": "movie",
+    "phase": 1,
+    "saga": "Infinity Saga",
+    "releaseDate": "2012-04-25",
+    "chronologicalIndex": 7,
+    "inUniverseYear": "2012",
+    "runtimeMin": 143,
+    "platform": "Cinemas",
+    "watchPriority": "essential",
+    "prerequisites": [
+      "iron-man",
+      "thor",
+      "captain-america-the-first-avenger"
+    ],
+    "hasMidCredits": true,
+    "hasPostCredits": true,
+    "characters": [
+      "iron-man",
+      "captain-america",
+      "thor",
+      "avengers"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Nick Fury unites Earth's Mightiest Heroes to repel Loki and the Chitauri invasion of New York.",
+    "whyWatch": "First Avengers crossover and Thanos's debut.",
+    "posterMeta": {
+      "bgFrom": "#121a28",
+      "bgTo": "#09070c",
+      "accent": "#fbbf24",
+      "motif": "avengers"
+    }
+  },
+  {
+    "id": "iron-man-3",
+    "tmdbId": 68721,
+    "mediaType": "movie",
+    "title": "Iron Man 3",
+    "type": "movie",
+    "phase": 2,
+    "saga": "Infinity Saga",
+    "releaseDate": "2013-04-18",
+    "chronologicalIndex": 8,
+    "inUniverseYear": "2012",
+    "runtimeMin": 130,
+    "platform": "Cinemas",
+    "watchPriority": "recommended",
+    "prerequisites": [
+      "the-avengers"
+    ],
+    "hasMidCredits": false,
+    "hasPostCredits": true,
+    "characters": [
+      "iron-man"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Haunted by New York, Tony Stark rebuilds from scratch when the Mandarin destroys his Malibu home.",
+    "whyWatch": "Deepens Tony's arc and introduces Extremis.",
+    "posterMeta": {
+      "bgFrom": "#27130d",
+      "bgTo": "#090a10",
+      "accent": "#fb923c",
+      "motif": "reactor"
+    }
+  },
+  {
+    "id": "thor-the-dark-world",
+    "tmdbId": 76338,
+    "mediaType": "movie",
+    "title": "Thor: The Dark World",
+    "type": "movie",
+    "phase": 2,
+    "saga": "Infinity Saga",
+    "releaseDate": "2013-10-30",
+    "chronologicalIndex": 9,
+    "inUniverseYear": "2013",
+    "runtimeMin": 112,
+    "platform": "Cinemas",
+    "watchPriority": "recommended",
+    "prerequisites": [
+      "thor",
+      "the-avengers"
+    ],
+    "hasMidCredits": true,
+    "hasPostCredits": true,
+    "characters": [
+      "thor"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Jane Foster absorbs the ancient Aether, forcing Thor into an uneasy alliance with Loki against Malekith.",
+    "whyWatch": "Introduces the Reality Stone and key Endgame setup.",
+    "posterMeta": {
+      "bgFrom": "#15192b",
+      "bgTo": "#07080d",
+      "accent": "#38bdf8",
+      "motif": "mjolnir"
+    }
+  },
+  {
+    "id": "captain-america-the-winter-soldier",
+    "tmdbId": 100402,
+    "mediaType": "movie",
+    "title": "Captain America: The Winter Soldier",
+    "type": "movie",
+    "phase": 2,
+    "saga": "Infinity Saga",
+    "releaseDate": "2014-03-20",
+    "chronologicalIndex": 10,
+    "inUniverseYear": "2014",
+    "runtimeMin": 136,
+    "platform": "Cinemas",
+    "watchPriority": "essential",
+    "prerequisites": [
+      "captain-america-the-first-avenger",
+      "the-avengers"
+    ],
+    "hasMidCredits": true,
+    "hasPostCredits": true,
+    "characters": [
+      "captain-america",
+      "avengers"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Steve Rogers, Natasha Romanoff, and Sam Wilson uncover a Hydra conspiracy inside S.H.I.E.L.D.",
+    "whyWatch": "Topples S.H.I.E.L.D. and brings back Bucky as the Winter Soldier.",
+    "posterMeta": {
+      "bgFrom": "#0b1929",
+      "bgTo": "#05080f",
+      "accent": "#38bdf8",
+      "motif": "shield"
+    }
+  },
+  {
+    "id": "guardians-of-the-galaxy",
+    "tmdbId": 118340,
+    "mediaType": "movie",
+    "title": "Guardians of the Galaxy",
+    "type": "movie",
+    "phase": 2,
+    "saga": "Infinity Saga",
+    "releaseDate": "2014-07-30",
+    "chronologicalIndex": 11,
+    "inUniverseYear": "2014",
+    "runtimeMin": 121,
+    "platform": "Cinemas",
+    "watchPriority": "essential",
+    "prerequisites": [],
+    "hasMidCredits": true,
+    "hasPostCredits": true,
+    "characters": [
+      "guardians"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "A band of cosmic misfits unite to keep a mysterious Orb out of Ronan the Accuser's hands.",
+    "whyWatch": "Explains the Infinity Stones and introduces the Power Stone.",
+    "posterMeta": {
+      "bgFrom": "#240e2e",
+      "bgTo": "#080b18",
+      "accent": "#ec4899",
+      "motif": "cassette"
+    }
+  },
+  {
+    "id": "avengers-age-of-ultron",
+    "tmdbId": 99861,
+    "mediaType": "movie",
+    "title": "Avengers: Age of Ultron",
+    "type": "movie",
+    "phase": 2,
+    "saga": "Infinity Saga",
+    "releaseDate": "2015-04-22",
+    "chronologicalIndex": 12,
+    "inUniverseYear": "2015",
+    "runtimeMin": 141,
+    "platform": "Cinemas",
+    "watchPriority": "essential",
+    "prerequisites": [
+      "the-avengers",
+      "captain-america-the-winter-soldier"
+    ],
+    "hasMidCredits": true,
+    "hasPostCredits": false,
+    "characters": [
+      "iron-man",
+      "captain-america",
+      "thor",
+      "wanda-strange",
+      "avengers"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "An AI peacekeeping program goes rogue, forcing the Avengers to fight Ultron while Wanda and Vision emerge.",
+    "whyWatch": "Introduces Scarlet Witch, Vision, Mind Stone, and Sokovia.",
+    "posterMeta": {
+      "bgFrom": "#1f1215",
+      "bgTo": "#070910",
+      "accent": "#60a5fa",
+      "motif": "avengers"
+    }
+  },
+  {
+    "id": "ant-man",
+    "tmdbId": 102899,
+    "mediaType": "movie",
+    "title": "Ant-Man",
+    "type": "movie",
+    "phase": 2,
+    "saga": "Infinity Saga",
+    "releaseDate": "2015-07-14",
+    "chronologicalIndex": 13,
+    "inUniverseYear": "2015",
+    "runtimeMin": 117,
+    "platform": "Cinemas",
+    "watchPriority": "recommended",
+    "prerequisites": [
+      "avengers-age-of-ultron"
+    ],
+    "hasMidCredits": true,
+    "hasPostCredits": true,
+    "characters": [
+      "avengers"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Thief Scott Lang teams with Hank Pym to pull off a shrinking heist and glimpses the Quantum Realm.",
+    "whyWatch": "Introduces Pym Particles and the Quantum Realm.",
+    "posterMeta": {
+      "bgFrom": "#1e1217",
+      "bgTo": "#080b10",
+      "accent": "#f87171",
+      "motif": "pym"
+    }
+  },
+  {
+    "id": "captain-america-civil-war",
+    "tmdbId": 271110,
+    "mediaType": "movie",
+    "title": "Captain America: Civil War",
+    "type": "movie",
+    "phase": 3,
+    "saga": "Infinity Saga",
+    "releaseDate": "2016-04-27",
+    "chronologicalIndex": 14,
+    "inUniverseYear": "2016",
+    "runtimeMin": 147,
+    "platform": "Cinemas",
+    "watchPriority": "essential",
+    "prerequisites": [
+      "captain-america-the-winter-soldier",
+      "avengers-age-of-ultron"
+    ],
+    "hasMidCredits": true,
+    "hasPostCredits": true,
+    "characters": [
+      "iron-man",
+      "captain-america",
+      "spider-man",
+      "wanda-strange",
+      "avengers"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Political oversight divides Tony Stark and Steve Rogers just as Baron Zemo triggers a personal reckoning.",
+    "whyWatch": "Fractures the Avengers and debuts Spider-Man and Black Panther.",
+    "posterMeta": {
+      "bgFrom": "#1b1428",
+      "bgTo": "#09070d",
+      "accent": "#a855f7",
+      "motif": "shield"
+    }
+  },
+  {
+    "id": "doctor-strange",
+    "tmdbId": 284052,
+    "mediaType": "movie",
+    "title": "Doctor Strange",
+    "type": "movie",
+    "phase": 3,
+    "saga": "Infinity Saga",
+    "releaseDate": "2016-10-25",
+    "chronologicalIndex": 15,
+    "inUniverseYear": "2016–2017",
+    "runtimeMin": 115,
+    "platform": "Cinemas",
+    "watchPriority": "essential",
+    "prerequisites": [],
+    "hasMidCredits": true,
+    "hasPostCredits": true,
+    "characters": [
+      "wanda-strange"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "After a career-ending crash, surgeon Stephen Strange learns mystic arts at Kamar-Taj and unlocks the Time Stone.",
+    "whyWatch": "Introduces magic, Kamar-Taj, and the Time Stone.",
+    "posterMeta": {
+      "bgFrom": "#19112b",
+      "bgTo": "#07090e",
+      "accent": "#10b981",
+      "motif": "eye"
+    }
+  },
+  {
+    "id": "guardians-of-the-galaxy-vol-2",
+    "tmdbId": 283995,
+    "mediaType": "movie",
+    "title": "Guardians of the Galaxy Vol. 2",
+    "type": "movie",
+    "phase": 3,
+    "saga": "Infinity Saga",
+    "releaseDate": "2017-04-25",
+    "chronologicalIndex": 16,
+    "inUniverseYear": "2014",
+    "runtimeMin": 137,
+    "platform": "Cinemas",
+    "watchPriority": "recommended",
+    "prerequisites": [
+      "guardians-of-the-galaxy"
+    ],
+    "hasMidCredits": true,
+    "hasPostCredits": true,
+    "characters": [
+      "guardians"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "The Guardians unravel the mystery of Peter Quill's Celestial father Ego while Nebula and Gamora clash.",
+    "whyWatch": "Introduces Mantis and deepens Nebula's redemption arc.",
+    "posterMeta": {
+      "bgFrom": "#29142c",
+      "bgTo": "#090814",
+      "accent": "#f472b6",
+      "motif": "cassette"
+    }
+  },
+  {
+    "id": "spider-man-homecoming",
+    "tmdbId": 315635,
+    "mediaType": "movie",
+    "title": "Spider-Man: Homecoming",
+    "type": "movie",
+    "phase": 3,
+    "saga": "Infinity Saga",
+    "releaseDate": "2017-07-05",
+    "chronologicalIndex": 17,
+    "inUniverseYear": "2016",
+    "runtimeMin": 133,
+    "platform": "Cinemas",
+    "watchPriority": "recommended",
+    "prerequisites": [
+      "captain-america-civil-war"
+    ],
+    "hasMidCredits": true,
+    "hasPostCredits": true,
+    "characters": [
+      "spider-man",
+      "iron-man"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Peter Parker balances Queens high school life with proving himself to Tony Stark while Vulture scavenges alien tech.",
+    "whyWatch": "Peter Parker's first solo MCU outing.",
+    "posterMeta": {
+      "bgFrom": "#250d14",
+      "bgTo": "#090c18",
+      "accent": "#ef4444",
+      "motif": "web"
+    }
+  },
+  {
+    "id": "thor-ragnarok",
+    "tmdbId": 284053,
+    "mediaType": "movie",
+    "title": "Thor: Ragnarok",
+    "type": "movie",
+    "phase": 3,
+    "saga": "Infinity Saga",
+    "releaseDate": "2017-10-24",
+    "chronologicalIndex": 19,
+    "inUniverseYear": "2017",
+    "runtimeMin": 131,
+    "platform": "Cinemas",
+    "watchPriority": "essential",
+    "prerequisites": [
+      "thor-the-dark-world",
+      "avengers-age-of-ultron"
+    ],
+    "hasMidCredits": true,
+    "hasPostCredits": true,
+    "characters": [
+      "thor",
+      "avengers"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Stranded on Sakaar without Mjolnir, Thor recruits Hulk and Valkyrie to stop Hela from destroying Asgard.",
+    "whyWatch": "Leads directly into the opening scene of Infinity War.",
+    "posterMeta": {
+      "bgFrom": "#291224",
+      "bgTo": "#0a0b17",
+      "accent": "#facc15",
+      "motif": "mjolnir"
+    }
+  },
+  {
+    "id": "black-panther",
+    "tmdbId": 284054,
+    "mediaType": "movie",
+    "title": "Black Panther",
+    "type": "movie",
+    "phase": 3,
+    "saga": "Infinity Saga",
+    "releaseDate": "2018-02-13",
+    "chronologicalIndex": 18,
+    "inUniverseYear": "2016",
+    "runtimeMin": 135,
+    "platform": "Cinemas",
+    "watchPriority": "essential",
+    "prerequisites": [
+      "captain-america-civil-war"
+    ],
+    "hasMidCredits": true,
+    "hasPostCredits": true,
+    "characters": [
+      "avengers"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "King T'Challa returns to Wakanda to claim the throne, only to be challenged by Erik Killmonger.",
+    "whyWatch": "Establishes Wakanda—the battleground of Infinity War.",
+    "posterMeta": {
+      "bgFrom": "#1d1030",
+      "bgTo": "#06060b",
+      "accent": "#c084fc",
+      "motif": "wakanda"
+    }
+  },
+  {
+    "id": "avengers-infinity-war",
+    "tmdbId": 299536,
+    "mediaType": "movie",
+    "title": "Avengers: Infinity War",
+    "type": "movie",
+    "phase": 3,
+    "saga": "Infinity Saga",
+    "releaseDate": "2018-04-25",
+    "chronologicalIndex": 20,
+    "inUniverseYear": "2018",
+    "runtimeMin": 149,
+    "platform": "Cinemas",
+    "watchPriority": "essential",
+    "prerequisites": [
+      "captain-america-civil-war",
+      "doctor-strange",
+      "thor-ragnarok",
+      "black-panther"
+    ],
+    "hasMidCredits": false,
+    "hasPostCredits": true,
+    "characters": [
+      "iron-man",
+      "captain-america",
+      "thor",
+      "spider-man",
+      "guardians",
+      "wanda-strange",
+      "avengers"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Every corner of the MCU collides as Thanos hunts all six Infinity Stones across Titan, Knowhere, and Wakanda.",
+    "whyWatch": "The Snap that reshapes half the universe.",
+    "posterMeta": {
+      "bgFrom": "#251238",
+      "bgTo": "#0a070d",
+      "accent": "#eab308",
+      "motif": "gauntlet"
+    }
+  },
+  {
+    "id": "ant-man-and-the-wasp",
+    "tmdbId": 363088,
+    "mediaType": "movie",
+    "title": "Ant-Man and the Wasp",
+    "type": "movie",
+    "phase": 3,
+    "saga": "Infinity Saga",
+    "releaseDate": "2018-07-04",
+    "chronologicalIndex": 21,
+    "inUniverseYear": "2018",
+    "runtimeMin": 119,
+    "platform": "Cinemas",
+    "watchPriority": "recommended",
+    "prerequisites": [
+      "ant-man",
+      "captain-america-civil-war"
+    ],
+    "hasMidCredits": true,
+    "hasPostCredits": true,
+    "characters": [
+      "avengers"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Scott Lang and Hope van Dyne race to rescue Janet van Dyne from the Quantum Realm just as the Snap hits.",
+    "whyWatch": "Mid-credits scene strands Scott in the Quantum Realm for Endgame.",
+    "posterMeta": {
+      "bgFrom": "#24121b",
+      "bgTo": "#090a12",
+      "accent": "#f43f5e",
+      "motif": "pym"
+    }
+  },
+  {
+    "id": "captain-marvel",
+    "tmdbId": 299537,
+    "mediaType": "movie",
+    "title": "Captain Marvel",
+    "type": "movie",
+    "phase": 3,
+    "saga": "Infinity Saga",
+    "releaseDate": "2019-03-06",
+    "chronologicalIndex": 2,
+    "inUniverseYear": "1995",
+    "runtimeMin": 124,
+    "platform": "Cinemas",
+    "watchPriority": "recommended",
+    "prerequisites": [
+      "avengers-infinity-war"
+    ],
+    "hasMidCredits": true,
+    "hasPostCredits": true,
+    "characters": [
+      "avengers"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "In 1995, Kree warrior Vers uncovers her human past as Carol Danvers during a Skrull-Kree conflict on Earth.",
+    "whyWatch": "Introduces Captain Marvel and young Nick Fury.",
+    "posterMeta": {
+      "bgFrom": "#151a34",
+      "bgTo": "#080910",
+      "accent": "#f59e0b",
+      "motif": "avengers"
+    }
+  },
+  {
+    "id": "avengers-endgame",
+    "tmdbId": 299534,
+    "mediaType": "movie",
+    "title": "Avengers: Endgame",
+    "type": "movie",
+    "phase": 3,
+    "saga": "Infinity Saga",
+    "releaseDate": "2019-04-24",
+    "chronologicalIndex": 22,
+    "inUniverseYear": "2023",
+    "runtimeMin": 181,
+    "platform": "Cinemas",
+    "watchPriority": "essential",
+    "prerequisites": [
+      "avengers-infinity-war",
+      "ant-man-and-the-wasp",
+      "captain-marvel"
+    ],
+    "hasMidCredits": false,
+    "hasPostCredits": false,
+    "characters": [
+      "iron-man",
+      "captain-america",
+      "thor",
+      "spider-man",
+      "guardians",
+      "wanda-strange",
+      "avengers"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Five years after the Snap, the surviving Avengers risk a Quantum Time Heist to restore everyone Thanos erased.",
+    "whyWatch": "The culmination of the Infinity Saga.",
+    "posterMeta": {
+      "bgFrom": "#1d1233",
+      "bgTo": "#08060d",
+      "accent": "#a855f7",
+      "motif": "avengers"
+    }
+  },
+  {
+    "id": "spider-man-far-from-home",
+    "tmdbId": 429617,
+    "mediaType": "movie",
+    "title": "Spider-Man: Far From Home",
+    "type": "movie",
+    "phase": 3,
+    "saga": "Infinity Saga",
+    "releaseDate": "2019-06-28",
+    "chronologicalIndex": 25,
+    "inUniverseYear": "2024",
+    "runtimeMin": 129,
+    "platform": "Cinemas",
+    "watchPriority": "recommended",
+    "prerequisites": [
+      "avengers-endgame",
+      "spider-man-homecoming"
+    ],
+    "hasMidCredits": true,
+    "hasPostCredits": true,
+    "characters": [
+      "spider-man"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "On a European school trip, Peter Parker is recruited by Nick Fury and Mysterio—leading to a life-altering reveal.",
+    "whyWatch": "Epilogue to the Infinity Saga and direct setup for No Way Home.",
+    "posterMeta": {
+      "bgFrom": "#241016",
+      "bgTo": "#090c14",
+      "accent": "#ef4444",
+      "motif": "web"
+    }
+  },
+  {
+    "id": "wandavision",
+    "tmdbId": 85271,
+    "mediaType": "tv",
+    "title": "WandaVision",
+    "type": "series",
+    "phase": 4,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2021-01-15",
+    "chronologicalIndex": 23,
+    "inUniverseYear": "2023",
+    "runtimeMin": 350,
+    "episodes": 9,
+    "platform": "Disney+",
+    "watchPriority": "essential",
+    "prerequisites": [
+      "avengers-endgame"
+    ],
+    "hasMidCredits": true,
+    "hasPostCredits": true,
+    "characters": [
+      "wanda-strange"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Grieving Vision, Wanda Maximoff traps a New Jersey town inside evolving television sitcom realities.",
+    "whyWatch": "Completes Wanda's transformation into the Scarlet Witch.",
+    "posterMeta": {
+      "bgFrom": "#1d0f1e",
+      "bgTo": "#081214",
+      "accent": "#14b8a6",
+      "motif": "hex"
+    }
+  },
+  {
+    "id": "the-falcon-and-the-winter-soldier",
+    "tmdbId": 88396,
+    "mediaType": "tv",
+    "title": "The Falcon and the Winter Soldier",
+    "type": "series",
+    "phase": 4,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2021-03-19",
+    "chronologicalIndex": 24,
+    "inUniverseYear": "2024",
+    "runtimeMin": 320,
+    "episodes": 6,
+    "platform": "Disney+",
+    "watchPriority": "recommended",
+    "prerequisites": [
+      "avengers-endgame"
+    ],
+    "hasMidCredits": false,
+    "hasPostCredits": true,
+    "characters": [
+      "captain-america"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Sam Wilson and Bucky Barnes confront the legacy of Captain America's shield amid a global post-Blip uprising.",
+    "whyWatch": "Sam Wilson officially takes up the Captain America mantle.",
+    "posterMeta": {
+      "bgFrom": "#101b24",
+      "bgTo": "#070a10",
+      "accent": "#38bdf8",
+      "motif": "shield"
+    }
+  },
+  {
+    "id": "loki",
+    "tmdbId": 84958,
+    "mediaType": "tv",
+    "title": "Loki",
+    "type": "series",
+    "phase": 4,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2021-06-09",
+    "chronologicalIndex": 26,
+    "inUniverseYear": "Outside Time",
+    "runtimeMin": 575,
+    "episodes": 12,
+    "platform": "Disney+",
+    "watchPriority": "essential",
+    "prerequisites": [
+      "avengers-endgame"
+    ],
+    "hasMidCredits": true,
+    "hasPostCredits": false,
+    "characters": [
+      "thor",
+      "avengers"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Captured by the Time Variance Authority after Endgame, a 2012 Loki variant uncovers the truth behind the Sacred Timeline.",
+    "whyWatch": "Cracks open the Multiverse Saga and establishes the TVA & Yggdrasil.",
+    "posterMeta": {
+      "bgFrom": "#0b1c1d",
+      "bgTo": "#070909",
+      "accent": "#2dd4bf",
+      "motif": "tva"
+    }
+  },
+  {
+    "id": "black-widow",
+    "tmdbId": 497698,
+    "mediaType": "movie",
+    "title": "Black Widow",
+    "type": "movie",
+    "phase": 4,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2021-07-07",
+    "chronologicalIndex": 16,
+    "inUniverseYear": "2016",
+    "runtimeMin": 134,
+    "platform": "Cinemas",
+    "watchPriority": "recommended",
+    "prerequisites": [
+      "captain-america-civil-war"
+    ],
+    "hasMidCredits": false,
+    "hasPostCredits": true,
+    "characters": [
+      "avengers"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "After Civil War, Natasha Romanoff confronts the Red Room alongside Yelena Belova and Red Guardian.",
+    "whyWatch": "Introduces Yelena Belova and Red Guardian ahead of Thunderbolts*.",
+    "posterMeta": {
+      "bgFrom": "#240c10",
+      "bgTo": "#09080c",
+      "accent": "#ef4444",
+      "motif": "shield"
+    }
+  },
+  {
+    "id": "what-if",
+    "tmdbId": 91363,
+    "mediaType": "tv",
+    "title": "What If...?",
+    "type": "animated",
+    "phase": 4,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2021-08-11",
+    "chronologicalIndex": 27,
+    "inUniverseYear": "Multiverse",
+    "runtimeMin": 780,
+    "episodes": 26,
+    "platform": "Disney+",
+    "watchPriority": "optional",
+    "prerequisites": [
+      "loki"
+    ],
+    "hasMidCredits": false,
+    "hasPostCredits": false,
+    "characters": [
+      "avengers"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "The Watcher observes alternate universes where pivotal MCU moments unfolded differently.",
+    "whyWatch": "Explores branching realities across the Multiverse.",
+    "posterMeta": {
+      "bgFrom": "#111b2a",
+      "bgTo": "#09070e",
+      "accent": "#14b8a6",
+      "motif": "multiverse"
+    }
+  },
+  {
+    "id": "shang-chi",
+    "tmdbId": 566525,
+    "mediaType": "movie",
+    "title": "Shang-Chi and the Legend of the Ten Rings",
+    "type": "movie",
+    "phase": 4,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2021-09-01",
+    "chronologicalIndex": 28,
+    "inUniverseYear": "2024",
+    "runtimeMin": 132,
+    "platform": "Cinemas",
+    "watchPriority": "recommended",
+    "prerequisites": [
+      "avengers-endgame"
+    ],
+    "hasMidCredits": true,
+    "hasPostCredits": true,
+    "characters": [
+      "avengers"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Confronted by his past and the Ten Rings organization, Shang-Chi journeys to the hidden realm of Ta Lo.",
+    "whyWatch": "Introduces Shang-Chi and the cosmic beacon in the Ten Rings.",
+    "posterMeta": {
+      "bgFrom": "#122120",
+      "bgTo": "#09070b",
+      "accent": "#f59e0b",
+      "motif": "rings"
+    }
+  },
+  {
+    "id": "eternals",
+    "tmdbId": 524434,
+    "mediaType": "movie",
+    "title": "Eternals",
+    "type": "movie",
+    "phase": 4,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2021-11-03",
+    "chronologicalIndex": 29,
+    "inUniverseYear": "2024",
+    "runtimeMin": 156,
+    "platform": "Cinemas",
+    "watchPriority": "optional",
+    "prerequisites": [
+      "avengers-endgame"
+    ],
+    "hasMidCredits": true,
+    "hasPostCredits": true,
+    "characters": [],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Immortal beings who guarded humanity for millennia reunite to stop the Emergence of a Celestial.",
+    "whyWatch": "Leaves Tiamut's adamantium island—key to Captain America: Brave New World.",
+    "posterMeta": {
+      "bgFrom": "#191c28",
+      "bgTo": "#07090e",
+      "accent": "#fbbf24",
+      "motif": "multiverse"
+    }
+  },
+  {
+    "id": "hawkeye",
+    "tmdbId": 88329,
+    "mediaType": "tv",
+    "title": "Hawkeye",
+    "type": "series",
+    "phase": 4,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2021-11-24",
+    "chronologicalIndex": 31,
+    "inUniverseYear": "2024",
+    "runtimeMin": 285,
+    "episodes": 6,
+    "platform": "Disney+",
+    "watchPriority": "recommended",
+    "prerequisites": [
+      "avengers-endgame",
+      "black-widow"
+    ],
+    "hasMidCredits": false,
+    "hasPostCredits": true,
+    "characters": [
+      "avengers"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Clint Barton teams up with young archer Kate Bishop in New York during the holidays.",
+    "whyWatch": "Introduces Kate Bishop and Echo, and brings Kingpin into the MCU.",
+    "posterMeta": {
+      "bgFrom": "#1f1224",
+      "bgTo": "#080b10",
+      "accent": "#c084fc",
+      "motif": "shield"
+    }
+  },
+  {
+    "id": "spider-man-no-way-home",
+    "tmdbId": 634649,
+    "mediaType": "movie",
+    "title": "Spider-Man: No Way Home",
+    "type": "movie",
+    "phase": 4,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2021-12-15",
+    "chronologicalIndex": 30,
+    "inUniverseYear": "2024",
+    "runtimeMin": 148,
+    "platform": "Cinemas",
+    "watchPriority": "essential",
+    "prerequisites": [
+      "spider-man-far-from-home",
+      "doctor-strange"
+    ],
+    "hasMidCredits": true,
+    "hasPostCredits": true,
+    "characters": [
+      "spider-man",
+      "wanda-strange"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "A botched memory spell tears open the Multiverse, bringing foes and allies from parallel Spider-Man worlds into NYC.",
+    "whyWatch": "First live-action Multiverse collision on Earth-616.",
+    "posterMeta": {
+      "bgFrom": "#0e1d24",
+      "bgTo": "#130b14",
+      "accent": "#ef4444",
+      "motif": "web"
+    }
+  },
+  {
+    "id": "moon-knight",
+    "tmdbId": 92749,
+    "mediaType": "tv",
+    "title": "Moon Knight",
+    "type": "series",
+    "phase": 4,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2022-03-30",
+    "chronologicalIndex": 32,
+    "inUniverseYear": "2025",
+    "runtimeMin": 290,
+    "episodes": 6,
+    "platform": "Disney+",
+    "watchPriority": "optional",
+    "prerequisites": [],
+    "hasMidCredits": true,
+    "hasPostCredits": false,
+    "characters": [],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Mild-mannered Steven Grant discovers he shares a body with mercenary Marc Spector, avatar of Khonshu.",
+    "whyWatch": "Standalone Egyptian-mythology supernatural thriller.",
+    "posterMeta": {
+      "bgFrom": "#171c26",
+      "bgTo": "#07080c",
+      "accent": "#e2e8f0",
+      "motif": "multiverse"
+    }
+  },
+  {
+    "id": "doctor-strange-multiverse-of-madness",
+    "tmdbId": 453395,
+    "mediaType": "movie",
+    "title": "Doctor Strange in the Multiverse of Madness",
+    "type": "movie",
+    "phase": 4,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2022-05-04",
+    "chronologicalIndex": 33,
+    "inUniverseYear": "2024",
+    "runtimeMin": 126,
+    "platform": "Cinemas",
+    "watchPriority": "essential",
+    "prerequisites": [
+      "wandavision",
+      "spider-man-no-way-home"
+    ],
+    "hasMidCredits": true,
+    "hasPostCredits": true,
+    "characters": [
+      "wanda-strange"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Stephen Strange protects multiverse-hopper America Chavez while confronting incursions and the Darkhold.",
+    "whyWatch": "Defines Multiverse Incursions—the core threat leading to Doomsday.",
+    "posterMeta": {
+      "bgFrom": "#101b22",
+      "bgTo": "#120812",
+      "accent": "#14b8a6",
+      "motif": "multiverse"
+    }
+  },
+  {
+    "id": "ms-marvel",
+    "tmdbId": 92782,
+    "mediaType": "tv",
+    "title": "Ms. Marvel",
+    "type": "series",
+    "phase": 4,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2022-06-08",
+    "chronologicalIndex": 34,
+    "inUniverseYear": "2025",
+    "runtimeMin": 270,
+    "episodes": 6,
+    "platform": "Disney+",
+    "watchPriority": "recommended",
+    "prerequisites": [
+      "captain-marvel"
+    ],
+    "hasMidCredits": true,
+    "hasPostCredits": false,
+    "characters": [],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Jersey City teen Kamala Khan unlocks cosmic hard-light powers from a mysterious family bangle.",
+    "whyWatch": "Introduces Kamala Khan and the first Earth-616 mutant hint.",
+    "posterMeta": {
+      "bgFrom": "#17132b",
+      "bgTo": "#0b1118",
+      "accent": "#f59e0b",
+      "motif": "avengers"
+    }
+  },
+  {
+    "id": "thor-love-and-thunder",
+    "tmdbId": 616037,
+    "mediaType": "movie",
+    "title": "Thor: Love and Thunder",
+    "type": "movie",
+    "phase": 4,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2022-07-06",
+    "chronologicalIndex": 35,
+    "inUniverseYear": "2025",
+    "runtimeMin": 119,
+    "platform": "Cinemas",
+    "watchPriority": "optional",
+    "prerequisites": [
+      "thor-ragnarok",
+      "avengers-endgame"
+    ],
+    "hasMidCredits": true,
+    "hasPostCredits": true,
+    "characters": [
+      "thor",
+      "guardians"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Thor's search for inner peace is interrupted by Gorr the God Butcher and Jane Foster wielding Mjolnir.",
+    "whyWatch": "Updates Thor's post-Endgame status.",
+    "posterMeta": {
+      "bgFrom": "#241129",
+      "bgTo": "#080e14",
+      "accent": "#ec4899",
+      "motif": "mjolnir"
+    }
+  },
+  {
+    "id": "i-am-groot",
+    "tmdbId": 232125,
+    "mediaType": "tv",
+    "title": "I Am Groot",
+    "type": "short",
+    "phase": 4,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2022-08-10",
+    "chronologicalIndex": 17,
+    "inUniverseYear": "2014",
+    "runtimeMin": 50,
+    "episodes": 10,
+    "platform": "Disney+",
+    "watchPriority": "optional",
+    "prerequisites": [
+      "guardians-of-the-galaxy"
+    ],
+    "hasMidCredits": false,
+    "hasPostCredits": false,
+    "characters": [
+      "guardians"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "A collection of animated shorts following Baby Groot's cosmic mischief.",
+    "whyWatch": "Lighthearted bite-sized Guardians fun.",
+    "posterMeta": {
+      "bgFrom": "#172112",
+      "bgTo": "#070908",
+      "accent": "#4ade80",
+      "motif": "cassette"
+    }
+  },
+  {
+    "id": "she-hulk",
+    "tmdbId": 92783,
+    "mediaType": "tv",
+    "title": "She-Hulk: Attorney at Law",
+    "type": "series",
+    "phase": 4,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2022-08-18",
+    "chronologicalIndex": 36,
+    "inUniverseYear": "2025",
+    "runtimeMin": 300,
+    "episodes": 9,
+    "platform": "Disney+",
+    "watchPriority": "optional",
+    "prerequisites": [
+      "avengers-endgame"
+    ],
+    "hasMidCredits": true,
+    "hasPostCredits": false,
+    "characters": [],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Attorney Jennifer Walters juggles superhuman law cases in Los Angeles after gaining Hulk powers.",
+    "whyWatch": "Introduces She-Hulk and Skaar, Bruce Banner's son.",
+    "posterMeta": {
+      "bgFrom": "#0e2219",
+      "bgTo": "#080c0d",
+      "accent": "#22c55e",
+      "motif": "gamma"
+    }
+  },
+  {
+    "id": "werewolf-by-night",
+    "tmdbId": 894205,
+    "mediaType": "movie",
+    "title": "Werewolf by Night",
+    "type": "special",
+    "phase": 4,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2022-09-25",
+    "chronologicalIndex": 37,
+    "inUniverseYear": "2025",
+    "runtimeMin": 55,
+    "platform": "Disney+",
+    "watchPriority": "optional",
+    "prerequisites": [],
+    "hasMidCredits": false,
+    "hasPostCredits": false,
+    "characters": [],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Monster hunters gather at Bloodstone Manor for a deadly night-long hunt for a powerful relic.",
+    "whyWatch": "Acclaimed monochrome horror special introducing Man-Thing and Elsa Bloodstone.",
+    "posterMeta": {
+      "bgFrom": "#1b1b1d",
+      "bgTo": "#060607",
+      "accent": "#dc2626",
+      "motif": "multiverse"
+    }
+  },
+  {
+    "id": "black-panther-wakanda-forever",
+    "tmdbId": 505642,
+    "mediaType": "movie",
+    "title": "Black Panther: Wakanda Forever",
+    "type": "movie",
+    "phase": 4,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2022-11-09",
+    "chronologicalIndex": 38,
+    "inUniverseYear": "2025",
+    "runtimeMin": 162,
+    "platform": "Cinemas",
+    "watchPriority": "recommended",
+    "prerequisites": [
+      "black-panther",
+      "avengers-endgame"
+    ],
+    "hasMidCredits": true,
+    "hasPostCredits": false,
+    "characters": [
+      "avengers"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Queen Ramonda and Shuri defend Wakanda from Talokan's Namor while mourning King T'Challa.",
+    "whyWatch": "Crowns Shuri as Black Panther and introduces Riri Williams & Namor.",
+    "posterMeta": {
+      "bgFrom": "#111b2a",
+      "bgTo": "#08060d",
+      "accent": "#38bdf8",
+      "motif": "wakanda"
+    }
+  },
+  {
+    "id": "guardians-holiday-special",
+    "tmdbId": 774752,
+    "mediaType": "movie",
+    "title": "The Guardians of the Galaxy Holiday Special",
+    "type": "special",
+    "phase": 4,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2022-11-24",
+    "chronologicalIndex": 39,
+    "inUniverseYear": "2025",
+    "runtimeMin": 45,
+    "platform": "Disney+",
+    "watchPriority": "optional",
+    "prerequisites": [
+      "thor-love-and-thunder"
+    ],
+    "hasMidCredits": false,
+    "hasPostCredits": true,
+    "characters": [
+      "guardians"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Drax and Mantis head to Earth to kidnap Kevin Bacon as a Christmas gift for Peter Quill.",
+    "whyWatch": "Sets up Knowhere ahead of Guardians Vol. 3.",
+    "posterMeta": {
+      "bgFrom": "#241117",
+      "bgTo": "#091410",
+      "accent": "#22c55e",
+      "motif": "cassette"
+    }
+  },
+  {
+    "id": "ant-man-quantumania",
+    "tmdbId": 640146,
+    "mediaType": "movie",
+    "title": "Ant-Man and the Wasp: Quantumania",
+    "type": "movie",
+    "phase": 5,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2023-02-15",
+    "chronologicalIndex": 40,
+    "inUniverseYear": "2026",
+    "runtimeMin": 125,
+    "platform": "Cinemas",
+    "watchPriority": "recommended",
+    "prerequisites": [
+      "ant-man-and-the-wasp",
+      "loki"
+    ],
+    "hasMidCredits": true,
+    "hasPostCredits": true,
+    "characters": [
+      "avengers"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "The Lang and Pym families are pulled into the subatomic Quantum Realm and confront Kang the Conqueror.",
+    "whyWatch": "Explores the Council of Kangs and Quantum Realm.",
+    "posterMeta": {
+      "bgFrom": "#261218",
+      "bgTo": "#0b0812",
+      "accent": "#f97316",
+      "motif": "pym"
+    }
+  },
+  {
+    "id": "guardians-of-the-galaxy-vol-3",
+    "tmdbId": 447365,
+    "mediaType": "movie",
+    "title": "Guardians of the Galaxy Vol. 3",
+    "type": "movie",
+    "phase": 5,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2023-05-03",
+    "chronologicalIndex": 41,
+    "inUniverseYear": "2026",
+    "runtimeMin": 150,
+    "platform": "Cinemas",
+    "watchPriority": "recommended",
+    "prerequisites": [
+      "avengers-endgame",
+      "guardians-holiday-special"
+    ],
+    "hasMidCredits": true,
+    "hasPostCredits": true,
+    "characters": [
+      "guardians"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "The Guardians race across Counter-Earth to save Rocket's life from the High Evolutionary.",
+    "whyWatch": "Closes the original Guardians trilogy with a new team.",
+    "posterMeta": {
+      "bgFrom": "#29140a",
+      "bgTo": "#0b0812",
+      "accent": "#f97316",
+      "motif": "cassette"
+    }
+  },
+  {
+    "id": "the-marvels",
+    "tmdbId": 609681,
+    "mediaType": "movie",
+    "title": "The Marvels",
+    "type": "movie",
+    "phase": 5,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2023-11-08",
+    "chronologicalIndex": 42.5,
+    "inUniverseYear": "2026",
+    "runtimeMin": 105,
+    "platform": "Cinemas",
+    "watchPriority": "recommended",
+    "prerequisites": [
+      "captain-marvel",
+      "wandavision",
+      "ms-marvel"
+    ],
+    "hasMidCredits": true,
+    "hasPostCredits": false,
+    "characters": [
+      "avengers"
+    ],
+    "isLegacy": false,
+    "isXMen": false,
+    "spoilerFreeBlurb": "Carol Danvers, Monica Rambeau, and Kamala Khan find their powers entangled across space while Dar-Benn tears open jump-point rifts.",
+    "whyWatch": "Mid-credits scene directly links Earth-616 to the X-Men Universe.",
+    "posterMeta": {
+      "bgFrom": "#24132b",
+      "bgTo": "#0b0914",
+      "accent": "#f97316",
+      "motif": "avengers"
+    }
+  },
+  {
+    "id": "secret-invasion",
+    "tmdbId": 114472,
+    "mediaType": "tv",
+    "title": "Secret Invasion",
+    "type": "series",
+    "phase": 5,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2023-06-21",
+    "chronologicalIndex": 42,
+    "inUniverseYear": "2026",
+    "runtimeMin": 270,
+    "episodes": 6,
+    "platform": "Disney+",
+    "watchPriority": "optional",
+    "prerequisites": [
+      "captain-marvel"
+    ],
+    "hasMidCredits": false,
+    "hasPostCredits": false,
+    "characters": [
+      "avengers"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Nick Fury returns to Earth to thwart a splinter faction of shape-shifting Skrulls infiltrating world governments.",
+    "whyWatch": "Updates Nick Fury's status post-Blip.",
+    "posterMeta": {
+      "bgFrom": "#152116",
+      "bgTo": "#090a0c",
+      "accent": "#fb923c",
+      "motif": "shield"
+    }
+  },
+  {
+    "id": "echo",
+    "tmdbId": 122226,
+    "mediaType": "tv",
+    "title": "Echo",
+    "type": "series",
+    "phase": 5,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2024-01-09",
+    "chronologicalIndex": 43,
+    "inUniverseYear": "2025",
+    "runtimeMin": 220,
+    "episodes": 5,
+    "platform": "Disney+",
+    "watchPriority": "optional",
+    "prerequisites": [
+      "hawkeye"
+    ],
+    "hasMidCredits": true,
+    "hasPostCredits": false,
+    "characters": [],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Maya Lopez returns to her Choctaw hometown in Oklahoma while pursued by Wilson Fisk's criminal empire.",
+    "whyWatch": "Bridges Hawkeye and Daredevil: Born Again.",
+    "posterMeta": {
+      "bgFrom": "#24140f",
+      "bgTo": "#09080b",
+      "accent": "#f97316",
+      "motif": "multiverse"
+    }
+  },
+  {
+    "id": "x-men-97",
+    "tmdbId": 138502,
+    "mediaType": "tv",
+    "title": "X-Men '97",
+    "type": "animated",
+    "phase": 5,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2024-03-20",
+    "chronologicalIndex": 44,
+    "inUniverseYear": "1997 (Multiverse)",
+    "runtimeMin": 570,
+    "episodes": 19,
+    "platform": "Disney+",
+    "watchPriority": "recommended",
+    "prerequisites": [],
+    "hasMidCredits": false,
+    "hasPostCredits": true,
+    "characters": [],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "A band of mutants uses their uncanny gifts to protect a world that hates and fears them after Xavier's departure.",
+    "whyWatch": "Revives the beloved animated X-Men universe ahead of Phase 6 crossovers.",
+    "posterMeta": {
+      "bgFrom": "#261c0b",
+      "bgTo": "#0b0c18",
+      "accent": "#facc15",
+      "motif": "multiverse"
+    }
+  },
+  {
+    "id": "deadpool-and-wolverine",
+    "tmdbId": 533535,
+    "mediaType": "movie",
+    "title": "Deadpool & Wolverine",
+    "type": "movie",
+    "phase": 5,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2024-07-24",
+    "chronologicalIndex": 45,
+    "inUniverseYear": "2024 / Void",
+    "runtimeMin": 128,
+    "platform": "Cinemas",
+    "watchPriority": "essential",
+    "prerequisites": [
+      "loki"
+    ],
+    "hasMidCredits": false,
+    "hasPostCredits": true,
+    "characters": [
+      "avengers"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Wade Wilson teams with a reluctant Wolverine variant to save Earth-10005 from a rogue TVA officer in the Void.",
+    "whyWatch": "Introduces Anchor Beings and brings mutants into the MCU Multiverse.",
+    "posterMeta": {
+      "bgFrom": "#29130a",
+      "bgTo": "#0b0908",
+      "accent": "#facc15",
+      "motif": "katana"
+    }
+  },
+  {
+    "id": "agatha-all-along",
+    "tmdbId": 138501,
+    "mediaType": "tv",
+    "title": "Agatha All Along",
+    "type": "series",
+    "phase": 5,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2024-09-18",
+    "chronologicalIndex": 46,
+    "inUniverseYear": "2026",
+    "runtimeMin": 360,
+    "episodes": 9,
+    "platform": "Disney+",
+    "watchPriority": "recommended",
+    "prerequisites": [
+      "wandavision"
+    ],
+    "hasMidCredits": false,
+    "hasPostCredits": false,
+    "characters": [
+      "wanda-strange"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Stripped of her powers, Agatha Harkness assembles a desperate coven to walk the legendary Witches' Road.",
+    "whyWatch": "Follows up WandaVision and reintroduces Billy Maximoff (Wiccan).",
+    "posterMeta": {
+      "bgFrom": "#1f0e26",
+      "bgTo": "#08070d",
+      "accent": "#a855f7",
+      "motif": "hex"
+    }
+  },
+  {
+    "id": "your-friendly-neighborhood-spider-man",
+    "tmdbId": 138503,
+    "mediaType": "tv",
+    "title": "Your Friendly Neighborhood Spider-Man",
+    "type": "animated",
+    "phase": 5,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2025-01-29",
+    "chronologicalIndex": 47,
+    "inUniverseYear": "Branch Timeline",
+    "runtimeMin": 330,
+    "episodes": 11,
+    "platform": "Disney+",
+    "watchPriority": "optional",
+    "prerequisites": [],
+    "hasMidCredits": false,
+    "hasPostCredits": false,
+    "characters": [
+      "spider-man"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "In an alternate timeline, Norman Osborn mentors young Peter Parker as he becomes Spider-Man.",
+    "whyWatch": "Fresh animated branch-timeline take on Peter Parker.",
+    "posterMeta": {
+      "bgFrom": "#231214",
+      "bgTo": "#0b111c",
+      "accent": "#f97316",
+      "motif": "web"
+    }
+  },
+  {
+    "id": "captain-america-brave-new-world",
+    "tmdbId": 822119,
+    "mediaType": "movie",
+    "title": "Captain America: Brave New World",
+    "type": "movie",
+    "phase": 5,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2025-02-12",
+    "chronologicalIndex": 48,
+    "inUniverseYear": "2027",
+    "runtimeMin": 119,
+    "platform": "Cinemas",
+    "watchPriority": "recommended",
+    "prerequisites": [
+      "the-falcon-and-the-winter-soldier",
+      "eternals"
+    ],
+    "hasMidCredits": false,
+    "hasPostCredits": true,
+    "characters": [
+      "captain-america",
+      "avengers"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Sam Wilson navigates an international crisis over Celestial Island adamantium and President Ross's Red Hulk secret.",
+    "whyWatch": "Sets up Sam Wilson rebuilding the Avengers.",
+    "posterMeta": {
+      "bgFrom": "#24120c",
+      "bgTo": "#0a0c14",
+      "accent": "#f97316",
+      "motif": "shield"
+    }
+  },
+  {
+    "id": "daredevil-born-again",
+    "tmdbId": 202555,
+    "mediaType": "tv",
+    "title": "Daredevil: Born Again",
+    "type": "series",
+    "phase": 5,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2025-03-04",
+    "chronologicalIndex": 49,
+    "inUniverseYear": "2027",
+    "runtimeMin": 500,
+    "episodes": 17,
+    "platform": "Disney+",
+    "watchPriority": "recommended",
+    "prerequisites": [
+      "echo"
+    ],
+    "hasMidCredits": false,
+    "hasPostCredits": true,
+    "characters": [],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Matt Murdock fights for justice in New York as former crime boss Wilson Fisk rises to Mayor.",
+    "whyWatch": "Brings Daredevil and Punisher fully into the Earth-616 street saga.",
+    "posterMeta": {
+      "bgFrom": "#280a0c",
+      "bgTo": "#090709",
+      "accent": "#ef4444",
+      "motif": "shield"
+    }
+  },
+  {
+    "id": "thunderbolts",
+    "tmdbId": 986056,
+    "mediaType": "movie",
+    "title": "Thunderbolts*",
+    "type": "movie",
+    "phase": 5,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2025-04-30",
+    "chronologicalIndex": 50,
+    "inUniverseYear": "2027",
+    "runtimeMin": 127,
+    "platform": "Cinemas",
+    "watchPriority": "essential",
+    "prerequisites": [
+      "black-widow",
+      "the-falcon-and-the-winter-soldier"
+    ],
+    "hasMidCredits": true,
+    "hasPostCredits": true,
+    "characters": [
+      "captain-america",
+      "avengers"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Yelena Belova, Bucky Barnes, Red Guardian, Ghost, and U.S. Agent are forced together against Sentry and the Void.",
+    "whyWatch": "Crowns the New Avengers ahead of Phase 6 and Doomsday.",
+    "posterMeta": {
+      "bgFrom": "#231409",
+      "bgTo": "#09080c",
+      "accent": "#fb923c",
+      "motif": "avengers"
+    }
+  },
+  {
+    "id": "ironheart",
+    "tmdbId": 114471,
+    "mediaType": "tv",
+    "title": "Ironheart",
+    "type": "series",
+    "phase": 5,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2025-06-24",
+    "chronologicalIndex": 51,
+    "inUniverseYear": "2025",
+    "runtimeMin": 270,
+    "episodes": 6,
+    "platform": "Disney+",
+    "watchPriority": "optional",
+    "prerequisites": [
+      "black-panther-wakanda-forever"
+    ],
+    "hasMidCredits": false,
+    "hasPostCredits": true,
+    "characters": [
+      "iron-man"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Young inventor Riri Williams returns to Chicago and clashes with the Hood as technology meets magic.",
+    "whyWatch": "Continues Tony Stark's armored legacy through Riri Williams.",
+    "posterMeta": {
+      "bgFrom": "#24110b",
+      "bgTo": "#090a10",
+      "accent": "#f97316",
+      "motif": "reactor"
+    }
+  },
+  {
+    "id": "the-fantastic-four-first-steps",
+    "tmdbId": 617126,
+    "mediaType": "movie",
+    "title": "The Fantastic 4: First Steps",
+    "type": "movie",
+    "phase": 6,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2025-07-23",
+    "chronologicalIndex": 52,
+    "inUniverseYear": "Earth-828",
+    "runtimeMin": 115,
+    "platform": "Cinemas",
+    "watchPriority": "essential",
+    "prerequisites": [],
+    "hasMidCredits": true,
+    "hasPostCredits": true,
+    "characters": [
+      "avengers"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "In a retro-futuristic 1960s world, Marvel's First Family defends Earth-828 from Galactus and the Silver Surfer.",
+    "whyWatch": "Direct bridge into Doctor Doom and Avengers: Doomsday.",
+    "posterMeta": {
+      "bgFrom": "#0e1d30",
+      "bgTo": "#130916",
+      "accent": "#ec4899",
+      "motif": "multiverse"
+    }
+  },
+  {
+    "id": "eyes-of-wakanda",
+    "tmdbId": 241388,
+    "mediaType": "tv",
+    "title": "Eyes of Wakanda",
+    "type": "animated",
+    "phase": 6,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2025-08-01",
+    "chronologicalIndex": 0,
+    "inUniverseYear": "Ancient History",
+    "runtimeMin": 120,
+    "episodes": 4,
+    "platform": "Disney+",
+    "watchPriority": "optional",
+    "prerequisites": [
+      "black-panther"
+    ],
+    "hasMidCredits": false,
+    "hasPostCredits": false,
+    "characters": [],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Wakandan Hatut Zeraze warriors travel across history to recover dangerous vibranium artifacts.",
+    "whyWatch": "Expands Wakanda's ancient lore across Earth's timeline.",
+    "posterMeta": {
+      "bgFrom": "#1a1126",
+      "bgTo": "#08070c",
+      "accent": "#ec4899",
+      "motif": "wakanda"
+    }
+  },
+  {
+    "id": "marvel-zombies",
+    "tmdbId": 138505,
+    "mediaType": "tv",
+    "title": "Marvel Zombies",
+    "type": "animated",
+    "phase": 6,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2025-09-24",
+    "chronologicalIndex": 53,
+    "inUniverseYear": "Branch Timeline",
+    "runtimeMin": 140,
+    "episodes": 4,
+    "platform": "Disney+",
+    "watchPriority": "optional",
+    "prerequisites": [
+      "what-if"
+    ],
+    "hasMidCredits": false,
+    "hasPostCredits": false,
+    "characters": [],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "A new generation of heroes battles an undead plague across a ravaged alternate reality.",
+    "whyWatch": "Spin-off of the What If...? zombies episode.",
+    "posterMeta": {
+      "bgFrom": "#240d1b",
+      "bgTo": "#09070b",
+      "accent": "#ec4899",
+      "motif": "multiverse"
+    }
+  },
+  {
+    "id": "wonder-man",
+    "tmdbId": 198178,
+    "mediaType": "tv",
+    "title": "Wonder Man",
+    "type": "series",
+    "phase": 6,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2026-01-27",
+    "chronologicalIndex": 54,
+    "inUniverseYear": "2027",
+    "runtimeMin": 280,
+    "episodes": 8,
+    "platform": "Disney+",
+    "watchPriority": "optional",
+    "prerequisites": [
+      "shang-chi"
+    ],
+    "hasMidCredits": false,
+    "hasPostCredits": false,
+    "characters": [],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Actor Simon Williams auditions for a superhero remake in Hollywood while hiding his own superpowers.",
+    "whyWatch": "Satirical Hollywood corner of the MCU starring Yahya Abdul-Mateen II.",
+    "posterMeta": {
+      "bgFrom": "#260f1e",
+      "bgTo": "#0a070d",
+      "accent": "#ec4899",
+      "motif": "avengers"
+    }
+  },
+  {
+    "id": "spider-man-brand-new-day",
+    "tmdbId": 969681,
+    "mediaType": "movie",
+    "title": "Spider-Man: Brand New Day",
+    "type": "movie",
+    "phase": 6,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2026-07-29",
+    "chronologicalIndex": 55,
+    "inUniverseYear": "2027",
+    "runtimeMin": 145,
+    "platform": "Cinemas",
+    "watchPriority": "essential",
+    "prerequisites": [
+      "spider-man-no-way-home"
+    ],
+    "hasMidCredits": true,
+    "hasPostCredits": true,
+    "characters": [
+      "spider-man",
+      "avengers"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Living anonymously after No Way Home, Peter Parker faces a fresh street-level storm just before Doomsday.",
+    "whyWatch": "Crucial Spider-Man chapter ahead of Avengers: Doomsday.",
+    "posterMeta": {
+      "bgFrom": "#240c18",
+      "bgTo": "#090a14",
+      "accent": "#ec4899",
+      "motif": "web"
+    }
+  },
+  {
+    "id": "avengers-doomsday",
+    "tmdbId": 1003596,
+    "mediaType": "movie",
+    "title": "Avengers: Doomsday",
+    "type": "movie",
+    "phase": 6,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2026-12-16",
+    "chronologicalIndex": 56,
+    "inUniverseYear": "TBA",
+    "runtimeMin": 165,
+    "platform": "Cinemas",
+    "watchPriority": "essential",
+    "prerequisites": [
+      "loki",
+      "thunderbolts",
+      "the-fantastic-four-first-steps",
+      "spider-man-brand-new-day"
+    ],
+    "hasMidCredits": true,
+    "hasPostCredits": true,
+    "characters": [
+      "avengers",
+      "thor",
+      "captain-america",
+      "spider-man"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "Victor von Doom triggers multiversal collapse as Avengers, New Avengers, Fantastic Four, and X-Men unite.",
+    "whyWatch": "The monumental Phase 6 crossover event.",
+    "posterMeta": {
+      "bgFrom": "#0f2318",
+      "bgTo": "#160714",
+      "accent": "#ec4899",
+      "motif": "doom"
+    }
+  },
+  {
+    "id": "avengers-secret-wars",
+    "tmdbId": 1003598,
+    "mediaType": "movie",
+    "title": "Avengers: Secret Wars",
+    "type": "movie",
+    "phase": 6,
+    "saga": "Multiverse Saga",
+    "releaseDate": "2027-12-15",
+    "chronologicalIndex": 57,
+    "inUniverseYear": "TBA",
+    "runtimeMin": 0,
+    "platform": "Cinemas",
+    "watchPriority": "essential",
+    "prerequisites": [
+      "avengers-doomsday"
+    ],
+    "hasMidCredits": false,
+    "hasPostCredits": false,
+    "characters": [
+      "avengers"
+    ],
+    "isLegacy": false,
+    "spoilerFreeBlurb": "The Multiverse Saga finale as surviving realities converge on Battleworld.",
+    "whyWatch": "Grand culmination of Phases 4–6.",
+    "posterMeta": {
+      "bgFrom": "#240a1e",
+      "bgTo": "#09060c",
+      "accent": "#f472b6",
+      "motif": "doom"
+    }
+  },
+  {
+    "id": "agents-of-shield",
+    "tmdbId": 1403,
+    "mediaType": "tv",
+    "title": "Marvel's Agents of S.H.I.E.L.D.",
+    "type": "series",
+    "phase": 1,
+    "saga": "Infinity Saga",
+    "releaseDate": "2013-09-24",
+    "chronologicalIndex": 100,
+    "inUniverseYear": "2013–2020",
+    "runtimeMin": 5848,
+    "episodes": 136,
+    "platform": "Disney+",
+    "watchPriority": "optional",
+    "prerequisites": [
+      "the-avengers"
+    ],
+    "hasMidCredits": false,
+    "hasPostCredits": false,
+    "characters": [],
+    "isLegacy": true,
+    "spoilerFreeBlurb": "Agent Phil Coulson leads a specialized S.H.I.E.L.D. team investigating extraordinary threats.",
+    "whyWatch": "Classic 7-season Marvel Television companion series.",
+    "posterMeta": {
+      "bgFrom": "#141821",
+      "bgTo": "#07080c",
+      "accent": "#60a5fa",
+      "motif": "shield"
+    }
+  },
+  {
+    "id": "daredevil-legacy",
+    "tmdbId": 61889,
+    "mediaType": "tv",
+    "title": "Marvel's Daredevil",
+    "type": "series",
+    "phase": 2,
+    "saga": "Infinity Saga",
+    "releaseDate": "2015-04-10",
+    "chronologicalIndex": 101,
+    "inUniverseYear": "2015–2018",
+    "runtimeMin": 2100,
+    "episodes": 39,
+    "platform": "Disney+",
+    "watchPriority": "optional",
+    "prerequisites": [],
+    "hasMidCredits": false,
+    "hasPostCredits": false,
+    "characters": [],
+    "isLegacy": true,
+    "spoilerFreeBlurb": "Blind lawyer Matt Murdock battles crime in Hell's Kitchen by night as the vigilante Daredevil.",
+    "whyWatch": "Essential backstory for Daredevil: Born Again.",
+    "posterMeta": {
+      "bgFrom": "#28090c",
+      "bgTo": "#080608",
+      "accent": "#ef4444",
+      "motif": "shield"
+    }
+  },
+  {
+    "id": "jessica-jones",
+    "tmdbId": 38472,
+    "mediaType": "tv",
+    "title": "Marvel's Jessica Jones",
+    "type": "series",
+    "phase": 2,
+    "saga": "Infinity Saga",
+    "releaseDate": "2015-11-20",
+    "chronologicalIndex": 102,
+    "inUniverseYear": "2015–2019",
+    "runtimeMin": 2028,
+    "episodes": 39,
+    "platform": "Disney+",
+    "watchPriority": "optional",
+    "prerequisites": [],
+    "hasMidCredits": false,
+    "hasPostCredits": false,
+    "characters": [],
+    "isLegacy": true,
+    "spoilerFreeBlurb": "Private investigator Jessica Jones confronts trauma and mind-controlling adversary Kilgrave in New York.",
+    "whyWatch": "Critically acclaimed Defenders Saga chapter.",
+    "posterMeta": {
+      "bgFrom": "#1f1029",
+      "bgTo": "#08070c",
+      "accent": "#a855f7",
+      "motif": "multiverse"
+    }
+  },
+  {
+    "id": "luke-cage",
+    "tmdbId": 62126,
+    "mediaType": "tv",
+    "title": "Marvel's Luke Cage",
+    "type": "series",
+    "phase": 3,
+    "saga": "Infinity Saga",
+    "releaseDate": "2016-09-30",
+    "chronologicalIndex": 103,
+    "inUniverseYear": "2016–2018",
+    "runtimeMin": 1430,
+    "episodes": 26,
+    "platform": "Disney+",
+    "watchPriority": "optional",
+    "prerequisites": [
+      "jessica-jones"
+    ],
+    "hasMidCredits": false,
+    "hasPostCredits": false,
+    "characters": [],
+    "isLegacy": true,
+    "spoilerFreeBlurb": "With unbreakable skin and superhuman strength, Luke Cage becomes Harlem's reluctant protector.",
+    "whyWatch": "Harlem Defenders Saga chapter.",
+    "posterMeta": {
+      "bgFrom": "#24190a",
+      "bgTo": "#080709",
+      "accent": "#f59e0b",
+      "motif": "shield"
+    }
+  },
+  {
+    "id": "iron-fist",
+    "tmdbId": 62127,
+    "mediaType": "tv",
+    "title": "Marvel's Iron Fist",
+    "type": "series",
+    "phase": 3,
+    "saga": "Infinity Saga",
+    "releaseDate": "2017-03-17",
+    "chronologicalIndex": 104,
+    "inUniverseYear": "2017–2018",
+    "runtimeMin": 1265,
+    "episodes": 23,
+    "platform": "Disney+",
+    "watchPriority": "optional",
+    "prerequisites": [],
+    "hasMidCredits": false,
+    "hasPostCredits": false,
+    "characters": [],
+    "isLegacy": true,
+    "spoilerFreeBlurb": "Danny Rand returns to New York wielding the mystical power of the Iron Fist against the Hand.",
+    "whyWatch": "Introduces Colleen Wing and Danny Rand ahead of The Defenders.",
+    "posterMeta": {
+      "bgFrom": "#0e2214",
+      "bgTo": "#070908",
+      "accent": "#22c55e",
+      "motif": "rings"
+    }
+  },
+  {
+    "id": "the-defenders",
+    "tmdbId": 62285,
+    "mediaType": "tv",
+    "title": "Marvel's The Defenders",
+    "type": "series",
+    "phase": 3,
+    "saga": "Infinity Saga",
+    "releaseDate": "2017-08-18",
+    "chronologicalIndex": 105,
+    "inUniverseYear": "2017",
+    "runtimeMin": 400,
+    "episodes": 8,
+    "platform": "Disney+",
+    "watchPriority": "optional",
+    "prerequisites": [
+      "daredevil-legacy",
+      "jessica-jones",
+      "luke-cage",
+      "iron-fist"
+    ],
+    "hasMidCredits": false,
+    "hasPostCredits": false,
+    "characters": [],
+    "isLegacy": true,
+    "spoilerFreeBlurb": "Daredevil, Jessica Jones, Luke Cage, and Iron Fist reluctantly unite to stop the Hand beneath Manhattan.",
+    "whyWatch": "Street-level Defenders crossover event.",
+    "posterMeta": {
+      "bgFrom": "#181822",
+      "bgTo": "#07070b",
+      "accent": "#ef4444",
+      "motif": "avengers"
+    }
+  },
+  {
+    "id": "the-punisher",
+    "tmdbId": 67178,
+    "mediaType": "tv",
+    "title": "Marvel's The Punisher",
+    "type": "series",
+    "phase": 3,
+    "saga": "Infinity Saga",
+    "releaseDate": "2017-11-17",
+    "chronologicalIndex": 106,
+    "inUniverseYear": "2017–2019",
+    "runtimeMin": 1380,
+    "episodes": 26,
+    "platform": "Disney+",
+    "watchPriority": "optional",
+    "prerequisites": [
+      "daredevil-legacy"
+    ],
+    "hasMidCredits": false,
+    "hasPostCredits": false,
+    "characters": [],
+    "isLegacy": true,
+    "spoilerFreeBlurb": "Former Marine Frank Castle wages a relentless war against the conspiracy behind his family's murder.",
+    "whyWatch": "Introduces Jon Bernthal's Punisher ahead of Born Again.",
+    "posterMeta": {
+      "bgFrom": "#18181b",
+      "bgTo": "#060608",
+      "accent": "#e4e4e7",
+      "motif": "katana"
+    }
+  },
+  {
+    "id": "agent-carter",
+    "tmdbId": 61550,
+    "mediaType": "tv",
+    "title": "Marvel's Agent Carter",
+    "type": "series",
+    "phase": 1,
+    "saga": "Infinity Saga",
+    "releaseDate": "2015-01-06",
+    "chronologicalIndex": 107,
+    "inUniverseYear": "1946–1947",
+    "runtimeMin": 774,
+    "episodes": 18,
+    "platform": "Disney+",
+    "watchPriority": "optional",
+    "prerequisites": [
+      "captain-america-the-first-avenger"
+    ],
+    "hasMidCredits": false,
+    "hasPostCredits": false,
+    "characters": [
+      "captain-america"
+    ],
+    "isLegacy": true,
+    "isXMen": false,
+    "spoilerFreeBlurb": "Peggy Carter balances covert SSR missions with Howard Stark and Edwin Jarvis in post-war New York.",
+    "whyWatch": "Deepens Peggy Carter's story and introduces Edwin Jarvis.",
+    "posterMeta": {
+      "bgFrom": "#281114",
+      "bgTo": "#090a12",
+      "accent": "#ef4444",
+      "motif": "shield"
+    }
+  },
+  {
+    "id": "inhumans",
+    "tmdbId": 68716,
+    "mediaType": "tv",
+    "title": "Marvel's Inhumans",
+    "type": "series",
+    "phase": 3,
+    "saga": "Infinity Saga",
+    "releaseDate": "2017-09-29",
+    "chronologicalIndex": 108,
+    "inUniverseYear": "2017",
+    "runtimeMin": 344,
+    "episodes": 8,
+    "platform": "Disney+",
+    "watchPriority": "optional",
+    "prerequisites": [
+      "agents-of-shield"
+    ],
+    "hasMidCredits": false,
+    "hasPostCredits": false,
+    "characters": [],
+    "isLegacy": true,
+    "isXMen": false,
+    "spoilerFreeBlurb": "After a military coup in Attilan, the Inhuman Royal Family flees to Hawaii.",
+    "whyWatch": "Introduces Anson Mount's Black Bolt.",
+    "posterMeta": {
+      "bgFrom": "#181924",
+      "bgTo": "#07070b",
+      "accent": "#94a3b8",
+      "motif": "multiverse"
+    }
+  },
+  {
+    "id": "runaways",
+    "tmdbId": 67466,
+    "mediaType": "tv",
+    "title": "Marvel's Runaways",
+    "type": "series",
+    "phase": 3,
+    "saga": "Infinity Saga",
+    "releaseDate": "2017-11-21",
+    "chronologicalIndex": 109,
+    "inUniverseYear": "2017–2018",
+    "runtimeMin": 1650,
+    "episodes": 33,
+    "platform": "Disney+",
+    "watchPriority": "optional",
+    "prerequisites": [],
+    "hasMidCredits": false,
+    "hasPostCredits": false,
+    "characters": [],
+    "isLegacy": true,
+    "isXMen": false,
+    "spoilerFreeBlurb": "Six Los Angeles teenagers discover their parents belong to a secret criminal organization called the Pride.",
+    "whyWatch": "YA Marvel Television series featuring Nico Minoru and the Darkhold.",
+    "posterMeta": {
+      "bgFrom": "#241128",
+      "bgTo": "#08070e",
+      "accent": "#c084fc",
+      "motif": "hex"
+    }
+  },
+  {
+    "id": "cloak-and-dagger",
+    "tmdbId": 66190,
+    "mediaType": "tv",
+    "title": "Marvel's Cloak & Dagger",
+    "type": "series",
+    "phase": 3,
+    "saga": "Infinity Saga",
+    "releaseDate": "2018-06-07",
+    "chronologicalIndex": 110,
+    "inUniverseYear": "2017–2018",
+    "runtimeMin": 880,
+    "episodes": 20,
+    "platform": "Disney+",
+    "watchPriority": "optional",
+    "prerequisites": [],
+    "hasMidCredits": false,
+    "hasPostCredits": false,
+    "characters": [],
+    "isLegacy": true,
+    "isXMen": false,
+    "spoilerFreeBlurb": "Two New Orleans teenagers from vastly different backgrounds discover linked light-and-dark powers.",
+    "whyWatch": "Connected to Luke Cage and Runaways.",
+    "posterMeta": {
+      "bgFrom": "#101c28",
+      "bgTo": "#07070c",
+      "accent": "#38bdf8",
+      "motif": "multiverse"
+    }
+  },
+  {
+    "id": "x-men-tas",
+    "tmdbId": 4574,
+    "mediaType": "tv",
+    "title": "X-Men",
+    "type": "animated",
+    "phase": 1,
+    "saga": "X-Men Universe",
+    "releaseDate": "1992-10-31",
+    "chronologicalIndex": 200,
+    "inUniverseYear": "1992–1997",
+    "runtimeMin": 1672,
+    "episodes": 76,
+    "platform": "Disney+",
+    "watchPriority": "recommended",
+    "prerequisites": [],
+    "hasMidCredits": false,
+    "hasPostCredits": false,
+    "characters": [],
+    "isLegacy": false,
+    "isXMen": true,
+    "spoilerFreeBlurb": "Professor X's X-Men protect a world that fears mutants—directly preceding X-Men '97.",
+    "whyWatch": "Essential prequel to X-Men '97.",
+    "posterMeta": {
+      "bgFrom": "#261c0b",
+      "bgTo": "#0a0c18",
+      "accent": "#facc15",
+      "motif": "multiverse"
+    }
+  },
+  {
+    "id": "x-men-2000",
+    "tmdbId": 36657,
+    "mediaType": "movie",
+    "title": "X-Men",
+    "type": "movie",
+    "phase": 1,
+    "saga": "X-Men Universe",
+    "releaseDate": "2000-07-13",
+    "chronologicalIndex": 204,
+    "inUniverseYear": "2000",
+    "runtimeMin": 104,
+    "platform": "Cinemas",
+    "watchPriority": "essential",
+    "prerequisites": [],
+    "hasMidCredits": false,
+    "hasPostCredits": false,
+    "characters": [],
+    "isLegacy": false,
+    "isXMen": true,
+    "spoilerFreeBlurb": "Mutants Wolverine and Rogue are drawn into the conflict between Professor Charles Xavier and Magneto.",
+    "whyWatch": "Launched the modern superhero film era and Hugh Jackman's Wolverine.",
+    "posterMeta": {
+      "bgFrom": "#121a28",
+      "bgTo": "#07080d",
+      "accent": "#38bdf8",
+      "motif": "katana"
+    }
+  },
+  {
+    "id": "x2-x-men-united",
+    "tmdbId": 36658,
+    "mediaType": "movie",
+    "title": "X2",
+    "type": "movie",
+    "phase": 1,
+    "saga": "X-Men Universe",
+    "releaseDate": "2003-04-27",
+    "chronologicalIndex": 205,
+    "inUniverseYear": "2003",
+    "runtimeMin": 133,
+    "platform": "Cinemas",
+    "watchPriority": "essential",
+    "prerequisites": [
+      "x-men-2000"
+    ],
+    "hasMidCredits": false,
+    "hasPostCredits": false,
+    "characters": [],
+    "isLegacy": false,
+    "isXMen": true,
+    "spoilerFreeBlurb": "The X-Men and Magneto form an uneasy truce when Colonel William Stryker attacks Xavier's school.",
+    "whyWatch": "Explores Wolverine's Weapon X origins.",
+    "posterMeta": {
+      "bgFrom": "#101b2c",
+      "bgTo": "#07070c",
+      "accent": "#60a5fa",
+      "motif": "katana"
+    }
+  },
+  {
+    "id": "x-men-the-last-stand",
+    "tmdbId": 36668,
+    "mediaType": "movie",
+    "title": "X-Men: The Last Stand",
+    "type": "movie",
+    "phase": 1,
+    "saga": "X-Men Universe",
+    "releaseDate": "2006-05-24",
+    "chronologicalIndex": 206,
+    "inUniverseYear": "2006",
+    "runtimeMin": 104,
+    "platform": "Cinemas",
+    "watchPriority": "recommended",
+    "prerequisites": [
+      "x2-x-men-united"
+    ],
+    "hasMidCredits": false,
+    "hasPostCredits": true,
+    "characters": [],
+    "isLegacy": false,
+    "isXMen": true,
+    "spoilerFreeBlurb": "A mutant 'cure' sparks war as Jean Grey's Dark Phoenix persona awakens.",
+    "whyWatch": "Original trilogy finale featuring Beast and Kelsey Grammer's Hank McCoy.",
+    "posterMeta": {
+      "bgFrom": "#281014",
+      "bgTo": "#08070b",
+      "accent": "#ef4444",
+      "motif": "multiverse"
+    }
+  },
+  {
+    "id": "x-men-origins-wolverine",
+    "tmdbId": 2080,
+    "mediaType": "movie",
+    "title": "X-Men Origins: Wolverine",
+    "type": "movie",
+    "phase": 1,
+    "saga": "X-Men Universe",
+    "releaseDate": "2009-04-28",
+    "chronologicalIndex": 202,
+    "inUniverseYear": "1979",
+    "runtimeMin": 107,
+    "platform": "Cinemas",
+    "watchPriority": "optional",
+    "prerequisites": [
+      "x-men-2000"
+    ],
+    "hasMidCredits": false,
+    "hasPostCredits": true,
+    "characters": [],
+    "isLegacy": false,
+    "isXMen": true,
+    "spoilerFreeBlurb": "Logan's violent past with Sabretooth and the Weapon X adamantium program.",
+    "whyWatch": "Referenced directly in Deadpool 2 and Deadpool & Wolverine.",
+    "posterMeta": {
+      "bgFrom": "#24180d",
+      "bgTo": "#080709",
+      "accent": "#f59e0b",
+      "motif": "katana"
+    }
+  },
+  {
+    "id": "x-men-first-class",
+    "tmdbId": 49538,
+    "mediaType": "movie",
+    "title": "X-Men: First Class",
+    "type": "movie",
+    "phase": 2,
+    "saga": "X-Men Universe",
+    "releaseDate": "2011-06-01",
+    "chronologicalIndex": 201,
+    "inUniverseYear": "1962",
+    "runtimeMin": 132,
+    "platform": "Cinemas",
+    "watchPriority": "essential",
+    "prerequisites": [],
+    "hasMidCredits": false,
+    "hasPostCredits": false,
+    "characters": [],
+    "isLegacy": false,
+    "isXMen": true,
+    "spoilerFreeBlurb": "In 1962, Charles Xavier and Erik Lehnsherr unite young mutants to stop Sebastian Shaw during the Cuban Missile Crisis.",
+    "whyWatch": "Reboots the prequel timeline with McAvoy and Fassbender.",
+    "posterMeta": {
+      "bgFrom": "#251c0a",
+      "bgTo": "#090a12",
+      "accent": "#facc15",
+      "motif": "multiverse"
+    }
+  },
+  {
+    "id": "the-wolverine",
+    "tmdbId": 76170,
+    "mediaType": "movie",
+    "title": "The Wolverine",
+    "type": "movie",
+    "phase": 2,
+    "saga": "X-Men Universe",
+    "releaseDate": "2013-07-24",
+    "chronologicalIndex": 207,
+    "inUniverseYear": "2013",
+    "runtimeMin": 126,
+    "platform": "Cinemas",
+    "watchPriority": "recommended",
+    "prerequisites": [
+      "x-men-the-last-stand"
+    ],
+    "hasMidCredits": true,
+    "hasPostCredits": false,
+    "characters": [],
+    "isLegacy": false,
+    "isXMen": true,
+    "spoilerFreeBlurb": "Logan travels to Japan to say goodbye to an old WWII acquaintance and faces a samurai conspiracy.",
+    "whyWatch": "Mid-credits scene sets up Days of Future Past.",
+    "posterMeta": {
+      "bgFrom": "#240f12",
+      "bgTo": "#08080c",
+      "accent": "#dc2626",
+      "motif": "katana"
+    }
+  },
+  {
+    "id": "x-men-days-of-future-past",
+    "tmdbId": 127585,
+    "mediaType": "movie",
+    "title": "X-Men: Days of Future Past",
+    "type": "movie",
+    "phase": 2,
+    "saga": "X-Men Universe",
+    "releaseDate": "2014-05-15",
+    "chronologicalIndex": 208,
+    "inUniverseYear": "1973 / 2023",
+    "runtimeMin": 132,
+    "platform": "Cinemas",
+    "watchPriority": "essential",
+    "prerequisites": [
+      "x-men-first-class",
+      "the-wolverine"
+    ],
+    "hasMidCredits": false,
+    "hasPostCredits": true,
+    "characters": [],
+    "isLegacy": false,
+    "isXMen": true,
+    "spoilerFreeBlurb": "Wolverine's consciousness is sent back to 1973 to unite young Xavier and Magneto and prevent a Sentinel apocalypse.",
+    "whyWatch": "Unites the original and prequel X-Men casts and resets the timeline.",
+    "posterMeta": {
+      "bgFrom": "#191529",
+      "bgTo": "#08080e",
+      "accent": "#a855f7",
+      "motif": "multiverse"
+    }
+  },
+  {
+    "id": "deadpool",
+    "tmdbId": 293660,
+    "mediaType": "movie",
+    "title": "Deadpool",
+    "type": "movie",
+    "phase": 3,
+    "saga": "X-Men Universe",
+    "releaseDate": "2016-02-09",
+    "chronologicalIndex": 209,
+    "inUniverseYear": "2016",
+    "runtimeMin": 108,
+    "platform": "Cinemas",
+    "watchPriority": "essential",
+    "prerequisites": [],
+    "hasMidCredits": false,
+    "hasPostCredits": true,
+    "characters": [],
+    "isLegacy": false,
+    "isXMen": true,
+    "spoilerFreeBlurb": "Former mercenary Wade Wilson undergoes an experimental cure and hunts the man who nearly destroyed his life.",
+    "whyWatch": "Introduces Ryan Reynolds's Deadpool on Earth-10005.",
+    "posterMeta": {
+      "bgFrom": "#290a0e",
+      "bgTo": "#080709",
+      "accent": "#ef4444",
+      "motif": "katana"
+    }
+  },
+  {
+    "id": "x-men-apocalypse",
+    "tmdbId": 246655,
+    "mediaType": "movie",
+    "title": "X-Men: Apocalypse",
+    "type": "movie",
+    "phase": 3,
+    "saga": "X-Men Universe",
+    "releaseDate": "2016-05-18",
+    "chronologicalIndex": 203,
+    "inUniverseYear": "1983",
+    "runtimeMin": 144,
+    "platform": "Cinemas",
+    "watchPriority": "optional",
+    "prerequisites": [
+      "x-men-days-of-future-past"
+    ],
+    "hasMidCredits": false,
+    "hasPostCredits": true,
+    "characters": [],
+    "isLegacy": false,
+    "isXMen": true,
+    "spoilerFreeBlurb": "En Sabah Nur, the world's first mutant, awakens in 1983 with plans to reshape civilization.",
+    "whyWatch": "Continues the 1980s prequel timeline.",
+    "posterMeta": {
+      "bgFrom": "#141d2e",
+      "bgTo": "#09080f",
+      "accent": "#38bdf8",
+      "motif": "multiverse"
+    }
+  },
+  {
+    "id": "logan",
+    "tmdbId": 263115,
+    "mediaType": "movie",
+    "title": "Logan",
+    "type": "movie",
+    "phase": 3,
+    "saga": "X-Men Universe",
+    "releaseDate": "2017-02-28",
+    "chronologicalIndex": 213,
+    "inUniverseYear": "2029",
+    "runtimeMin": 137,
+    "platform": "Cinemas",
+    "watchPriority": "essential",
+    "prerequisites": [
+      "x-men-days-of-future-past"
+    ],
+    "hasMidCredits": false,
+    "hasPostCredits": false,
+    "characters": [],
+    "isLegacy": false,
+    "isXMen": true,
+    "spoilerFreeBlurb": "In a bleak 2029, an aging Wolverine and ailing Charles Xavier protect young mutant Laura (X-23).",
+    "whyWatch": "Crucial Anchor Being backstory for Deadpool & Wolverine.",
+    "posterMeta": {
+      "bgFrom": "#261910",
+      "bgTo": "#090808",
+      "accent": "#f59e0b",
+      "motif": "katana"
+    }
+  },
+  {
+    "id": "legion",
+    "tmdbId": 67195,
+    "mediaType": "tv",
+    "title": "Legion",
+    "type": "series",
+    "phase": 3,
+    "saga": "X-Men Universe",
+    "releaseDate": "2017-02-08",
+    "chronologicalIndex": 210,
+    "inUniverseYear": "Alternate",
+    "runtimeMin": 1350,
+    "episodes": 27,
+    "platform": "Disney+",
+    "watchPriority": "optional",
+    "prerequisites": [],
+    "hasMidCredits": false,
+    "hasPostCredits": false,
+    "characters": [],
+    "isLegacy": false,
+    "isXMen": true,
+    "spoilerFreeBlurb": "David Haller, Charles Xavier's omega-level telepathic son, navigates reality and the Shadow King.",
+    "whyWatch": "Acclaimed mind-bending X-Men Universe series.",
+    "posterMeta": {
+      "bgFrom": "#24170c",
+      "bgTo": "#0c0710",
+      "accent": "#f97316",
+      "motif": "hex"
+    }
+  },
+  {
+    "id": "the-gifted",
+    "tmdbId": 69629,
+    "mediaType": "tv",
+    "title": "The Gifted",
+    "type": "series",
+    "phase": 3,
+    "saga": "X-Men Universe",
+    "releaseDate": "2017-10-02",
+    "chronologicalIndex": 211,
+    "inUniverseYear": "Alternate",
+    "runtimeMin": 1305,
+    "episodes": 29,
+    "platform": "Disney+",
+    "watchPriority": "optional",
+    "prerequisites": [],
+    "hasMidCredits": false,
+    "hasPostCredits": false,
+    "characters": [],
+    "isLegacy": false,
+    "isXMen": true,
+    "spoilerFreeBlurb": "Suburban parents go on the run with their mutant children and join an underground mutant resistance.",
+    "whyWatch": "Features Polaris, Blink, and Thunderbird in an X-Men-less timeline.",
+    "posterMeta": {
+      "bgFrom": "#101b24",
+      "bgTo": "#08080d",
+      "accent": "#38bdf8",
+      "motif": "multiverse"
+    }
+  },
+  {
+    "id": "deadpool-2",
+    "tmdbId": 383498,
+    "mediaType": "movie",
+    "title": "Deadpool 2",
+    "type": "movie",
+    "phase": 3,
+    "saga": "X-Men Universe",
+    "releaseDate": "2018-05-15",
+    "chronologicalIndex": 212,
+    "inUniverseYear": "2018",
+    "runtimeMin": 120,
+    "platform": "Cinemas",
+    "watchPriority": "essential",
+    "prerequisites": [
+      "deadpool"
+    ],
+    "hasMidCredits": true,
+    "hasPostCredits": true,
+    "characters": [],
+    "isLegacy": false,
+    "isXMen": true,
+    "spoilerFreeBlurb": "Deadpool forms X-Force to protect a young mutant from time-traveling cyborg Cable.",
+    "whyWatch": "Introduces Cable's time-slider used to enter Earth-616 in Deadpool & Wolverine.",
+    "posterMeta": {
+      "bgFrom": "#290c11",
+      "bgTo": "#09080c",
+      "accent": "#ef4444",
+      "motif": "katana"
+    }
+  },
+  {
+    "id": "dark-phoenix",
+    "tmdbId": 320288,
+    "mediaType": "movie",
+    "title": "Dark Phoenix",
+    "type": "movie",
+    "phase": 3,
+    "saga": "X-Men Universe",
+    "releaseDate": "2019-06-05",
+    "chronologicalIndex": 203.5,
+    "inUniverseYear": "1992",
+    "runtimeMin": 114,
+    "platform": "Cinemas",
+    "watchPriority": "optional",
+    "prerequisites": [
+      "x-men-apocalypse"
+    ],
+    "hasMidCredits": false,
+    "hasPostCredits": false,
+    "characters": [],
+    "isLegacy": false,
+    "isXMen": true,
+    "spoilerFreeBlurb": "Struck by a cosmic solar flare in space, Jean Grey struggles to control the Phoenix force.",
+    "whyWatch": "Final chapter of the Fox prequel X-Men cast.",
+    "posterMeta": {
+      "bgFrom": "#281110",
+      "bgTo": "#0b0710",
+      "accent": "#f97316",
+      "motif": "multiverse"
+    }
+  },
+  {
+    "id": "the-new-mutants",
+    "tmdbId": 340102,
+    "mediaType": "movie",
+    "title": "The New Mutants",
+    "type": "movie",
+    "phase": 4,
+    "saga": "X-Men Universe",
+    "releaseDate": "2020-08-26",
+    "chronologicalIndex": 214,
+    "inUniverseYear": "2020",
+    "runtimeMin": 94,
+    "platform": "Cinemas",
+    "watchPriority": "optional",
+    "prerequisites": [],
+    "hasMidCredits": false,
+    "hasPostCredits": false,
+    "characters": [],
+    "isLegacy": false,
+    "isXMen": true,
+    "spoilerFreeBlurb": "Five young mutants held in a secret facility fight to escape their worst fears.",
+    "whyWatch": "Final Fox-era X-Men Universe film featuring Magik.",
+    "posterMeta": {
+      "bgFrom": "#151a22",
+      "bgTo": "#070709",
+      "accent": "#94a3b8",
+      "motif": "multiverse"
+    }
+  }
+]
