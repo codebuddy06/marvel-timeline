@@ -1,42 +1,250 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { Download } from "lucide-react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { ArrowLeft, ArrowRight, Download, RotateCcw, Shuffle, Trash2, X } from "lucide-react";
 import type { EnrichedMcuTitle } from "@/lib/mcu";
 import { PosterArt } from "@/components/posters/PosterArt";
 
-type TierKey = "S" | "A" | "B" | "C" | "D" | "F";
-const TIERS: Array<{ key: TierKey; color: string }> = [
-  { key: "S", color: "#ef4444" },
-  { key: "A", color: "#f97316" },
-  { key: "B", color: "#eab308" },
-  { key: "C", color: "#22c55e" },
-  { key: "D", color: "#38bdf8" },
-  { key: "F", color: "#a855f7" },
+type TierKey = "S" | "A" | "B" | "C" | "D" | "F" | "DUMP";
+
+const TIERS: Array<{ key: TierKey; label: string; color: string }> = [
+  { key: "S", label: "S", color: "#ef4444" },
+  { key: "A", label: "A", color: "#f97316" },
+  { key: "B", label: "B", color: "#eab308" },
+  { key: "C", label: "C", color: "#22c55e" },
+  { key: "D", label: "D", color: "#38bdf8" },
+  { key: "F", label: "F", color: "#a855f7" },
+  { key: "DUMP", label: "DUMP", color: "#64748b" },
 ];
 
+type TierBuckets = Record<TierKey, string[]>;
+
+const emptyBuckets = (): TierBuckets => ({
+  S: [],
+  A: [],
+  B: [],
+  C: [],
+  D: [],
+  F: [],
+  DUMP: [],
+});
+
+const TIER_STORAGE_KEY = "multiverse-tier-list-v1";
+const SINGLE_ROW_VISIBLE_COUNT = 10;
+const emptySubscribe = () => () => {};
+
+function shuffleIds(ids: string[]): string[] {
+  const copy = [...ids];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
 export function FanExtrasSection({ catalog }: { catalog: EnrichedMcuTitle[] }) {
-  const mainTitles = useMemo(
-    () => catalog.filter((t) => !t.isLegacy && !t.isXMen),
-    [catalog]
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
   );
 
-  // Tier list state (default pool = first 12 titles)
-  const [tierAssignments, setTierAssignments] = useState<Record<string, TierKey>>({});
-  const [draggedId, setDraggedId] = useState<string | null>(null);
+  // Include ALL movies, series, specials, animated, X-Men & legacy entries
+  const catalogById = useMemo(() => {
+    const map = new Map<string, EnrichedMcuTitle>();
+    catalog.forEach((item) => map.set(item.id, item));
+    return map;
+  }, [catalog]);
+
+  const allIds = useMemo(() => catalog.map((t) => t.id), [catalog]);
+
+  // Shuffled deck order initialized on client mount to keep SSR hydration deterministic
+  const [deckOrder, setDeckOrder] = useState<string[]>(() => allIds);
+  const [buckets, setBuckets] = useState<TierBuckets>(emptyBuckets);
+  const [dragState, setDragState] = useState<{
+    id: string;
+    fromTier: TierKey | null;
+  } | null>(null);
   const [activeTierBrush, setActiveTierBrush] = useState<TierKey>("S");
 
-  const poolTitles = useMemo(() => mainTitles.slice(0, 14), [mainTitles]);
+  useEffect(() => {
+    const raf = window.requestAnimationFrame(() => {
+      try {
+        const raw = window.localStorage.getItem(TIER_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw) as Partial<TierBuckets>;
+          const validSet = new Set(allIds);
+          const restored = emptyBuckets();
+          TIERS.forEach(({ key }) => {
+            const arr = parsed[key];
+            if (Array.isArray(arr)) {
+              restored[key] = arr.filter(
+                (id): id is string => typeof id === "string" && validSet.has(id)
+              );
+            }
+          });
+          setBuckets(restored);
+        }
+      } catch {
+        // ignore invalid localStorage
+      }
+      setDeckOrder(shuffleIds(allIds));
+    });
+    return () => window.cancelAnimationFrame(raf);
+  }, [allIds]);
+
+  useEffect(() => {
+    if (!mounted) return;
+    try {
+      window.localStorage.setItem(TIER_STORAGE_KEY, JSON.stringify(buckets));
+    } catch {
+      // ignore quota errors
+    }
+  }, [buckets, mounted]);
+
+  const assignedSet = useMemo(() => {
+    const set = new Set<string>();
+    TIERS.forEach(({ key }) => {
+      buckets[key].forEach((id) => set.add(id));
+    });
+    return set;
+  }, [buckets]);
+
+  const remainingPool = useMemo(() => {
+    return deckOrder
+      .filter((id) => !assignedSet.has(id))
+      .map((id) => catalogById.get(id))
+      .filter((t): t is EnrichedMcuTitle => Boolean(t));
+  }, [deckOrder, assignedSet, catalogById]);
+
+  // Keep only ONE row visible; as one is picked, the next random title slides in to fill the row
+  const visibleRow = useMemo(
+    () => remainingPool.slice(0, SINGLE_ROW_VISIBLE_COUNT),
+    [remainingPool]
+  );
+
+  const assignToTier = (
+    id: string,
+    targetTier: TierKey,
+    targetIndex?: number
+  ) => {
+    setBuckets((prev) => {
+      const next: TierBuckets = {
+        S: [...prev.S],
+        A: [...prev.A],
+        B: [...prev.B],
+        C: [...prev.C],
+        D: [...prev.D],
+        F: [...prev.F],
+        DUMP: [...prev.DUMP],
+      };
+
+      // Remove from any previous tier first
+      TIERS.forEach(({ key }) => {
+        next[key] = next[key].filter((existing) => existing !== id);
+      });
+
+      const list = next[targetTier];
+      if (
+        targetIndex !== undefined &&
+        targetIndex >= 0 &&
+        targetIndex <= list.length
+      ) {
+        list.splice(targetIndex, 0, id);
+      } else {
+        list.push(id);
+      }
+      return next;
+    });
+  };
+
+  const removeFromTiers = (id: string) => {
+    setBuckets((prev) => ({
+      S: prev.S.filter((x) => x !== id),
+      A: prev.A.filter((x) => x !== id),
+      B: prev.B.filter((x) => x !== id),
+      C: prev.C.filter((x) => x !== id),
+      D: prev.D.filter((x) => x !== id),
+      F: prev.F.filter((x) => x !== id),
+      DUMP: prev.DUMP.filter((x) => x !== id),
+    }));
+    // Surface the removed title in the row so it can be re-ranked immediately
+    setDeckOrder((prev) => [id, ...prev.filter((x) => x !== id)]);
+  };
+
+  const moveWithinTier = (tier: TierKey, id: string, delta: -1 | 1) => {
+    setBuckets((prev) => {
+      const list = [...prev[tier]];
+      const idx = list.indexOf(id);
+      if (idx === -1) return prev;
+      const newIdx = idx + delta;
+      if (newIdx < 0 || newIdx >= list.length) return prev;
+      [list[idx], list[newIdx]] = [list[newIdx], list[idx]];
+      return { ...prev, [tier]: list };
+    });
+  };
+
+  const handleDropOnCard = (
+    targetTier: TierKey,
+    targetId: string,
+    e: React.DragEvent
+  ) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!dragState || dragState.id === targetId) {
+      setDragState(null);
+      return;
+    }
+
+    const draggedId = dragState.id;
+    const fromTier = dragState.fromTier;
+    setDragState(null);
+
+    setBuckets((prev) => {
+      const next: TierBuckets = {
+        S: [...prev.S],
+        A: [...prev.A],
+        B: [...prev.B],
+        C: [...prev.C],
+        D: [...prev.D],
+        F: [...prev.F],
+        DUMP: [...prev.DUMP],
+      };
+
+      // Same tier -> swap positions cleanly between each other
+      if (fromTier === targetTier) {
+        const list = next[targetTier];
+        const a = list.indexOf(draggedId);
+        const b = list.indexOf(targetId);
+        if (a !== -1 && b !== -1) {
+          [list[a], list[b]] = [list[b], list[a]];
+        }
+        return next;
+      }
+
+      // Remove from old tier if any, insert at target card's position
+      TIERS.forEach(({ key }) => {
+        next[key] = next[key].filter((x) => x !== draggedId);
+      });
+      const targetIdx = next[targetTier].indexOf(targetId);
+      if (targetIdx === -1) {
+        next[targetTier].push(draggedId);
+      } else {
+        next[targetTier].splice(targetIdx, 0, draggedId);
+      }
+      return next;
+    });
+  };
 
   const exportTierListPng = () => {
     const canvas = document.createElement("canvas");
     canvas.width = 960;
-    canvas.height = 560;
+    canvas.height = 636;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
     ctx.fillStyle = "#08090e";
-    ctx.fillRect(0, 0, 960, 560);
+    ctx.fillRect(0, 0, 960, 636);
     ctx.fillStyle = "#f2f0eb";
     ctx.font = "bold 28px sans-serif";
     ctx.fillText("MCU TIER LIST — MULTIVERSE TIMELINE", 32, 46);
@@ -44,19 +252,21 @@ export function FanExtrasSection({ catalog }: { catalog: EnrichedMcuTitle[] }) {
     TIERS.forEach((tier, rowIdx) => {
       const y = 70 + rowIdx * 76;
       ctx.fillStyle = tier.color;
-      ctx.fillRect(32, y, 68, 66);
+      ctx.fillRect(32, y, 76, 66);
       ctx.fillStyle = "#08090e";
-      ctx.font = "bold 28px sans-serif";
-      ctx.fillText(tier.key, 56, y + 43);
+      ctx.font = "bold 20px sans-serif";
+      ctx.fillText(tier.label, tier.key === "DUMP" ? 40 : 62, y + 40);
 
       ctx.fillStyle = "rgba(255,255,255,0.06)";
-      ctx.fillRect(108, y, 820, 66);
+      ctx.fillRect(116, y, 812, 66);
 
-      const items = poolTitles.filter((t) => tierAssignments[t.id] === tier.key);
+      const items = buckets[tier.key]
+        .map((id) => catalogById.get(id))
+        .filter((t): t is EnrichedMcuTitle => Boolean(t));
       ctx.fillStyle = "#f2f0eb";
       ctx.font = "14px sans-serif";
       const line = items.map((i) => i.title).join("  ·  ");
-      ctx.fillText(line.slice(0, 95) || "—", 124, y + 38);
+      ctx.fillText(line.slice(0, 92) || "—", 132, y + 38);
     });
 
     const a = document.createElement("a");
@@ -70,13 +280,13 @@ export function FanExtrasSection({ catalog }: { catalog: EnrichedMcuTitle[] }) {
       id="fan-extras"
       className="mx-auto w-full max-w-6xl px-5 sm:px-10 py-20 border-t border-[var(--border)] space-y-16"
     >
-
-      {/* S-F Tier-List Maker */}
+      {/* S-F + Dump Tier-List Maker */}
       <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">
-              Drag &amp; Drop or Tap to Assign
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--accent)]">
+              Drag, Swap Positions or Tap to Assign · All {catalog.length}{" "}
+              Movies &amp; Series
             </p>
             <h3 className="font-display text-3xl uppercase text-[var(--text)]">
               MCU Tier-List Maker
@@ -84,22 +294,36 @@ export function FanExtrasSection({ catalog }: { catalog: EnrichedMcuTitle[] }) {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            {/* Active Click-Assign Brush (includes DUMP) */}
             <div className="flex items-center gap-1 rounded-full border border-[var(--border)] p-1">
               {TIERS.map((t) => (
                 <button
                   key={t.key}
                   type="button"
                   onClick={() => setActiveTierBrush(t.key)}
-                  className={`h-6 w-6 rounded-full font-mono text-[11px] font-bold cursor-pointer ${activeTierBrush === t.key
-                    ? "ring-2 ring-white text-black"
-                    : "opacity-70 text-black"
-                    }`}
+                  className={`h-6 rounded-full font-mono text-[11px] font-bold cursor-pointer ${
+                    t.key === "DUMP" ? "px-2" : "w-6"
+                  } ${
+                    activeTierBrush === t.key
+                      ? "ring-2 ring-white text-black"
+                      : "opacity-75 text-black"
+                  }`}
                   style={{ backgroundColor: t.color }}
                 >
-                  {t.key}
+                  {t.label}
                 </button>
               ))}
             </div>
+
+            <button
+              type="button"
+              onClick={() => setBuckets(emptyBuckets())}
+              title="Reset all tiers"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] px-3.5 py-2 font-mono text-[11px] uppercase tracking-wider text-[var(--muted)] hover:text-[var(--text)] cursor-pointer"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              <span>Reset</span>
+            </button>
 
             <button
               type="button"
@@ -112,52 +336,102 @@ export function FanExtrasSection({ catalog }: { catalog: EnrichedMcuTitle[] }) {
           </div>
         </div>
 
+        {/* Tier Rows (S, A, B, C, D, F + DUMP) */}
         <div className="space-y-2">
           {TIERS.map((tier) => {
-            const items = poolTitles.filter(
-              (t) => tierAssignments[t.id] === tier.key
-            );
+            const items = buckets[tier.key]
+              .map((id) => catalogById.get(id))
+              .filter((t): t is EnrichedMcuTitle => Boolean(t));
+
             return (
               <div
                 key={tier.key}
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={() => {
-                  if (draggedId) {
-                    setTierAssignments((prev) => ({
-                      ...prev,
-                      [draggedId]: tier.key,
-                    }));
-                    setDraggedId(null);
+                  if (dragState) {
+                    assignToTier(dragState.id, tier.key);
+                    setDragState(null);
                   }
                 }}
-                className="flex items-stretch rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)]/60 overflow-hidden min-h-[54px]"
+                className="flex items-stretch rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)]/60 overflow-hidden min-h-[64px]"
               >
                 <div
-                  className="w-12 shrink-0 grid place-items-center font-display text-xl text-black"
+                  className="w-16 shrink-0 flex flex-col items-center justify-center font-display text-xl text-black select-none"
                   style={{ backgroundColor: tier.color }}
                 >
-                  {tier.key}
+                  {tier.key === "DUMP" ? (
+                    <div className="flex flex-col items-center leading-none gap-0.5">
+                      <Trash2 className="h-4 w-4" />
+                      <span className="text-xs tracking-wide">DUMP</span>
+                    </div>
+                  ) : (
+                    tier.label
+                  )}
                 </div>
-                <div className="flex-1 flex flex-wrap items-center gap-2 p-2.5">
-                  {items.map((item) => (
-                    <button
+
+                <div className="flex-1 flex flex-wrap items-center gap-2.5 p-2.5">
+                  {items.length === 0 && tier.key === "DUMP" && (
+                    <span className="text-xs text-[var(--muted)] px-1">
+                      Drop skipped or unwanted movies &amp; series here
+                    </span>
+                  )}
+
+                  {items.map((item, idx) => (
+                    <div
                       key={item.id}
-                      type="button"
                       draggable
-                      onDragStart={() => setDraggedId(item.id)}
-                      title={`${item.title} (click to remove)`}
-                      aria-label={`Remove ${item.title} from tier ${tier.key}`}
-                      onClick={() =>
-                        setTierAssignments((prev) => {
-                          const next = { ...prev };
-                          delete next[item.id];
-                          return next;
-                        })
+                      onDragStart={() =>
+                        setDragState({ id: item.id, fromTier: tier.key })
                       }
-                      className="group relative w-12 sm:w-14 shrink-0 rounded-lg overflow-hidden transition-transform hover:scale-105 cursor-pointer"
+                      onDragEnd={() => setDragState(null)}
+                      onDragOver={(e) => e.preventDefault()}
+                      onDrop={(e) => handleDropOnCard(tier.key, item.id, e)}
+                      title={`${item.title} — drag onto another card to swap or use controls`}
+                      className="group relative w-14 sm:w-16 shrink-0 rounded-lg overflow-hidden cursor-grab active:cursor-grabbing ring-1 ring-white/10"
                     >
                       <PosterArt title={item} compact watched />
-                    </button>
+
+                      {/* Quick controls overlay: move left / right / remove back to pool */}
+                      <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-black/80 px-1 py-0.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            moveWithinTier(tier.key, item.id, -1);
+                          }}
+                          disabled={idx === 0}
+                          aria-label={`Move ${item.title} left`}
+                          className="p-0.5 text-white/80 hover:text-white disabled:opacity-25 cursor-pointer"
+                        >
+                          <ArrowLeft className="h-3 w-3" />
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            removeFromTiers(item.id);
+                          }}
+                          aria-label={`Remove ${item.title} from ${tier.label}`}
+                          className="p-0.5 text-red-400 hover:text-red-300 cursor-pointer"
+                        >
+                          <X className="h-3 w-3" />
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            moveWithinTier(tier.key, item.id, 1);
+                          }}
+                          disabled={idx === items.length - 1}
+                          aria-label={`Move ${item.title} right`}
+                          className="p-0.5 text-white/80 hover:text-white disabled:opacity-25 cursor-pointer"
+                        >
+                          <ArrowRight className="h-3 w-3" />
+                        </button>
+                      </div>
+                    </div>
                   ))}
                 </div>
               </div>
@@ -165,32 +439,61 @@ export function FanExtrasSection({ catalog }: { catalog: EnrichedMcuTitle[] }) {
           })}
         </div>
 
-        {/* Unassigned Poster Pool */}
-        <div className="flex flex-wrap gap-3 pt-2">
-          {poolTitles
-            .filter((t) => !tierAssignments[t.id])
-            .map((item) => (
+        {/* Single-Row Random Pool (fills automatically as items are ranked) */}
+        <div className="space-y-3 pt-2 border-t border-[var(--border)]">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs sm:text-sm text-[var(--muted)] tabular-nums">
+              {remainingPool.length > 0
+                ? `${remainingPool.length} remaining in random deck · showing 1 row (picking auto-draws next)`
+                : `All ${catalog.length} titles ranked!`}
+            </p>
+
+            {remainingPool.length > 1 && (
               <button
-                key={item.id}
                 type="button"
-                draggable
-                onDragStart={() => setDraggedId(item.id)}
-                title={`Assign ${item.title} to Tier ${activeTierBrush}`}
-                aria-label={`Assign ${item.title} to Tier ${activeTierBrush}`}
-                onClick={() =>
-                  setTierAssignments((prev) => ({
-                    ...prev,
-                    [item.id]: activeTierBrush,
-                  }))
-                }
-                className="group w-16 sm:w-20 shrink-0 text-left transition-transform hover:-translate-y-1 cursor-grab active:cursor-grabbing"
+                onClick={() => setDeckOrder((prev) => shuffleIds(prev))}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] px-3 py-1 font-mono text-[11px] text-[var(--muted)] hover:text-[var(--text)] cursor-pointer"
               >
-                <PosterArt title={item} compact watched />
-                <p className="mt-1 text-[11px] text-[var(--muted)] group-hover:text-[var(--text)] truncate text-center">
-                  {item.title}
-                </p>
+                <Shuffle className="h-3 w-3" />
+                <span>Reshuffle deck</span>
               </button>
-            ))}
+            )}
+          </div>
+
+          {visibleRow.length > 0 && (
+            <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 gap-2.5 sm:gap-3">
+              {visibleRow.map((item, idx) => {
+                const visibilityClass =
+                  idx >= 8
+                    ? "hidden lg:block"
+                    : idx >= 6
+                      ? "hidden md:block"
+                      : idx >= 4
+                        ? "hidden sm:block"
+                        : "";
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    draggable
+                    onDragStart={() =>
+                      setDragState({ id: item.id, fromTier: null })
+                    }
+                    onDragEnd={() => setDragState(null)}
+                    title={`Assign ${item.title} to ${activeTierBrush}`}
+                    aria-label={`Assign ${item.title} to ${activeTierBrush}`}
+                    onClick={() => assignToTier(item.id, activeTierBrush)}
+                    className={`group w-full text-left transition-transform hover:-translate-y-1 cursor-grab active:cursor-grabbing ${visibilityClass}`}
+                  >
+                    <PosterArt title={item} compact watched />
+                    <p className="mt-1 text-[11px] text-[var(--muted)] group-hover:text-[var(--text)] truncate text-center">
+                      {item.title}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
       </div>
     </section>
