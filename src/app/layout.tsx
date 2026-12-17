@@ -101,9 +101,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       data-theme="dark-cosmic"
       suppressHydrationWarning
-      className={`${inter.variable} ${anton.variable} ${instrumentSerif.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${anton.variable} ${instrumentSerif.variable} ${geistMono.variable} antialiased`}
     >
-      <body className="min-h-full flex flex-col selection:bg-[var(--accent)] selection:text-white">
+      <body className="min-h-screen flex flex-col selection:bg-[var(--accent)] selection:text-white">
         <ThemeProvider>
           <SmoothScrollProvider>{children}</SmoothScrollProvider>
         </ThemeProvider>

@@ -106,7 +106,23 @@ export function SmoothScrollProvider({
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(500, 33);
 
+    // Keep Lenis max scroll & ScrollTrigger synced if sections expand/collapse or finish layout
+    let resizeRaf = 0;
+    const ro =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => {
+            window.cancelAnimationFrame(resizeRaf);
+            resizeRaf = window.requestAnimationFrame(() => {
+              lenisInstance.resize();
+              ScrollTrigger.refresh();
+            });
+          })
+        : null;
+    ro?.observe(document.body);
+
     return () => {
+      window.cancelAnimationFrame(resizeRaf);
+      ro?.disconnect();
       gsap.ticker.remove(tick);
       lenisInstance.off("scroll", onScroll);
       lenisInstance.destroy();
