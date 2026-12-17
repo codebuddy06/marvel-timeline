@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { Calendar, Check, Download, ListChecks, X } from "lucide-react";
+import Image from "next/image";
+import { Calendar, Check, Download, Film, ListChecks, Sparkles, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { EnrichedMcuTitle } from "@/lib/mcu";
 import { useWatchStore } from "@/store/useWatchStore";
@@ -70,15 +71,40 @@ export function DoomsdayPlanner({
   const toggleWatched = useWatchStore((s) => s.toggleWatched);
 
   const doomsdayEntry = useMemo(
-    () => catalog.find((t) => t.id === "avengers-doomsday"),
+    () => catalog.find((t) => t.id === "avengers-doomsday") ?? null,
     [catalog]
   );
-  const defaultTargetDate =
+  const secretWarsEntry = useMemo(
+    () => catalog.find((t) => t.id === "avengers-secret-wars") ?? null,
+    [catalog]
+  );
+
+  const doomsdayDate =
     doomsdayEntry && doomsdayEntry.releaseDate !== "TBA"
       ? doomsdayEntry.releaseDate
       : "2026-12-18";
+  const secretWarsDate =
+    secretWarsEntry && secretWarsEntry.releaseDate !== "TBA"
+      ? secretWarsEntry.releaseDate
+      : "2027-12-15";
 
-  const [targetDate, setTargetDate] = useState(defaultTargetDate);
+  const isDoomsdayOut = useMemo(() => {
+    const now = new Date();
+    const todayLocal = new Date(
+      now.getFullYear(),
+      now.getMonth(),
+      now.getDate()
+    );
+    const releaseLocal = new Date(`${doomsdayDate}T00:00:00`);
+    return !Number.isNaN(releaseLocal.getTime()) && todayLocal >= releaseLocal;
+  }, [doomsdayDate]);
+
+  const countdownTargetTitle = isDoomsdayOut
+    ? secretWarsEntry ?? doomsdayEntry
+    : doomsdayEntry;
+  const countdownDate = isDoomsdayOut ? secretWarsDate : doomsdayDate;
+
+  const [targetDate, setTargetDate] = useState(countdownDate);
   const [paceKind, setPaceKind] = useState<PaceKind>("hoursPerDay");
   const [paceValue, setPaceValue] = useState(2.5);
   const [tier, setTier] = useState<PlannerTier>("essential");
@@ -95,7 +121,7 @@ export function DoomsdayPlanner({
   }, [plannerOpen]);
 
   useEffect(() => {
-    const targetMs = new Date(`${defaultTargetDate}T00:00:00Z`).getTime();
+    const targetMs = new Date(`${countdownDate}T00:00:00`).getTime();
     const tick = () => {
       const diff = Math.max(0, targetMs - Date.now());
       const d = Math.floor(diff / 86_400_000);
@@ -110,21 +136,33 @@ export function DoomsdayPlanner({
       window.cancelAnimationFrame(raf);
       window.clearInterval(id);
     };
-  }, [defaultTargetDate]);
+  }, [countdownDate]);
 
-  const preDoomsdayTitles = useMemo(() => {
+  const preEventTitles = useMemo(() => {
     return catalog.filter(
       (t) =>
         !t.isLegacy &&
         !t.isXMen &&
-        t.id !== "avengers-doomsday" &&
-        t.id !== "avengers-secret-wars"
+        t.id !== "avengers-secret-wars" &&
+        (isDoomsdayOut || t.id !== "avengers-doomsday")
     );
-  }, [catalog]);
+  }, [catalog, isDoomsdayOut]);
+
+  const phase6Stats = useMemo(() => {
+    const p6 = catalog.filter((t) => !t.isLegacy && !t.isXMen && t.phase === 6);
+    const watchedP6 = mounted
+      ? p6.filter((t) => progressById[t.id]?.watched).length
+      : 0;
+    return { total: p6.length, watched: watchedP6 };
+  }, [catalog, mounted, progressById]);
+
+  const isDoomsdayWatched = Boolean(
+    mounted && doomsdayEntry && progressById[doomsdayEntry.id]?.watched
+  );
 
   const tierHours = useMemo(() => {
     const calc = (priority: "essential" | "recommended" | "optional") => {
-      const list = preDoomsdayTitles.filter((t) => t.watchPriority === priority);
+      const list = preEventTitles.filter((t) => t.watchPriority === priority);
       const remainingMin = list
         .filter((t) => !(mounted && progressById[t.id]?.watched))
         .reduce((sum, t) => sum + t.runtimeMin, 0);
@@ -141,10 +179,10 @@ export function DoomsdayPlanner({
       recommended: calc("recommended"),
       optional: calc("optional"),
     };
-  }, [preDoomsdayTitles, mounted, progressById]);
+  }, [preEventTitles, mounted, progressById]);
 
   const queue = useMemo(() => {
-    return preDoomsdayTitles.filter((t) => {
+    return preEventTitles.filter((t) => {
       const isWatched = mounted && Boolean(progressById[t.id]?.watched);
       if (isWatched) return false;
       if (tier === "essential") return t.watchPriority === "essential";
@@ -155,7 +193,7 @@ export function DoomsdayPlanner({
       }
       return true;
     });
-  }, [preDoomsdayTitles, mounted, progressById, tier]);
+  }, [preEventTitles, mounted, progressById, tier]);
 
   const plan = useMemo(() => {
     const now = new Date();
@@ -252,43 +290,127 @@ export function DoomsdayPlanner({
       id="road-to-doomsday"
       className="mx-auto w-full max-w-6xl px-5 sm:px-10 py-20 border-t border-[var(--border)]"
     >
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--accent)]">
-            Phase 6 Event · {defaultTargetDate}
+          <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--accent)]">
+            {isDoomsdayOut && (
+              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+            )}
+            <span>
+              {isDoomsdayOut
+                ? `Now in Cinemas: Doomsday · Secret Wars ${countdownDate}`
+                : `Phase 6 Event · ${countdownDate}`}
+            </span>
           </p>
           <h2 className="mt-1 font-display text-4xl sm:text-6xl uppercase text-[var(--text)]">
-            Road to Avengers: Doomsday
+            {isDoomsdayOut
+              ? "Road to Avengers: Secret Wars"
+              : "Road to Avengers: Doomsday"}
           </h2>
+          {isDoomsdayOut && (
+            <p className="mt-2 max-w-2xl text-sm text-[var(--muted)]">
+              Avengers: Doomsday has arrived. Mark it watched or catch up on
+              missed chapters before the Multiverse Saga finale.
+            </p>
+          )}
         </div>
 
         {/* Live Countdown */}
-        <button
-          type="button"
-          onClick={() => doomsdayEntry && onSelectTitle(doomsdayEntry)}
-          title="Inspect Avengers: Doomsday"
-          className="grid grid-cols-4 gap-2 sm:gap-3 text-left cursor-pointer group"
-        >
-          {[
-            { label: "Days", val: countdown.d },
-            { label: "Hrs", val: countdown.h },
-            { label: "Min", val: countdown.m },
-            { label: "Sec", val: countdown.s },
-          ].map((unit) => (
-            <div
-              key={unit.label}
-              className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-center min-w-[64px] group-hover:border-[var(--accent)] transition-colors"
-            >
-              <p className="font-display text-2xl sm:text-3xl text-[var(--text)] tabular-nums">
-                {String(unit.val).padStart(2, "0")}
-              </p>
-              <p className="font-mono text-[9px] uppercase tracking-widest text-[var(--muted)]">
-                {unit.label}
+        <div className="flex flex-col lg:items-end gap-2">
+          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--muted)]">
+            {isDoomsdayOut
+              ? "Countdown to Avengers: Secret Wars"
+              : "Countdown to Avengers: Doomsday"}
+          </span>
+          <button
+            type="button"
+            onClick={() =>
+              countdownTargetTitle && onSelectTitle(countdownTargetTitle)
+            }
+            title={`Inspect ${countdownTargetTitle?.title ?? "Upcoming Event"}`}
+            className="grid grid-cols-4 gap-2 sm:gap-3 text-left cursor-pointer group"
+          >
+            {[
+              { label: "Days", val: countdown.d },
+              { label: "Hrs", val: countdown.h },
+              { label: "Min", val: countdown.m },
+              { label: "Sec", val: countdown.s },
+            ].map((unit) => (
+              <div
+                key={unit.label}
+                className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-center min-w-[64px] group-hover:border-[var(--accent)] transition-colors"
+              >
+                <p className="font-display text-2xl sm:text-3xl text-[var(--text)] tabular-nums">
+                  {String(unit.val).padStart(2, "0")}
+                </p>
+                <p className="font-mono text-[9px] uppercase tracking-widest text-[var(--muted)]">
+                  {unit.label}
+                </p>
+              </div>
+            ))}
+          </button>
+        </div>
+      </div>
+
+      {/* Now Playing Spotlight Strip once Doomsday is Released */}
+      {isDoomsdayOut && doomsdayEntry && (
+        <div className="mb-8 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            {doomsdayEntry.posterUrl && (
+              <div className="relative h-20 w-14 shrink-0 overflow-hidden rounded-[6px] border border-white/15">
+                <Image
+                  src={doomsdayEntry.posterUrl}
+                  alt={`${doomsdayEntry.title} poster`}
+                  fill
+                  sizes="56px"
+                  className="object-cover"
+                />
+              </div>
+            )}
+            <div className="space-y-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 px-2.5 py-0.5 font-mono text-[11px] font-medium text-emerald-400">
+                  <Film className="h-3 w-3" />
+                  In Theatres Now
+                </span>
+                <span className="font-mono text-xs text-[var(--muted)] tabular-nums">
+                  Released {doomsdayEntry.releaseDate} · Phase 6 ({phase6Stats.watched}/{phase6Stats.total} watched)
+                </span>
+              </div>
+              <h3 className="font-display text-2xl uppercase text-[var(--text)]">
+                {doomsdayEntry.title}
+              </h3>
+              <p className="text-xs sm:text-sm text-[var(--muted)] line-clamp-1">
+                {doomsdayEntry.spoilerFreeBlurb}
               </p>
             </div>
-          ))}
-        </button>
-      </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => toggleWatched(doomsdayEntry.id)}
+              className={`inline-flex items-center gap-1.5 rounded-[8px] border px-4 py-2 text-sm font-medium transition-colors cursor-pointer ${
+                isDoomsdayWatched
+                  ? "border-emerald-500/45 bg-emerald-500/15 text-[var(--watched-text)]"
+                  : "border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--text)] hover:border-[var(--accent)]"
+              }`}
+            >
+              <Check className="h-4 w-4" />
+              <span>{isDoomsdayWatched ? "Watched" : "Mark Watched"}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onSelectTitle(doomsdayEntry)}
+              className="inline-flex items-center gap-1.5 rounded-[8px] bg-[var(--accent)] px-4 py-2 text-sm font-medium text-white hover:opacity-90 transition-opacity cursor-pointer"
+            >
+              <Sparkles className="h-4 w-4" />
+              <span>Rate &amp; Details</span>
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Tier Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
@@ -298,7 +420,9 @@ export function DoomsdayPlanner({
             scope: "essential" as PlannerTier,
             label: "Essential Path",
             data: tierHours.essential,
-            desc: "Must-watch films & series for Doomsday",
+            desc: isDoomsdayOut
+              ? "Must-watch films & series before Secret Wars"
+              : "Must-watch films & series for Doomsday",
           },
           {
             key: "recommended" as const,

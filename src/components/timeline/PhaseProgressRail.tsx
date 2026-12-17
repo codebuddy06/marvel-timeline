@@ -78,8 +78,8 @@ const RAIL_STOPS: RailStop[] = [
   {
     id: "doomsday",
     selector: "#road-to-doomsday",
-    short: "DOOM",
-    label: "Doomsday",
+    short: "WARS",
+    label: "Secret Wars",
     color: "#db2777",
     dividerBefore: true,
   },

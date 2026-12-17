@@ -65,7 +65,7 @@ export function Navbar({ watchedTotalIds, totalCatalogCount }: NavbarProps) {
             onClick={() => scrollTo("#road-to-doomsday", -72)}
             className="hover:text-white transition-colors cursor-pointer"
           >
-            Doomsday
+            Secret Wars
           </button>
           <button
             type="button"

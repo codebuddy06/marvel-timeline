@@ -16,8 +16,8 @@ const FAQS = [
   },
   {
     num: "03",
-    q: "What can I skip before Avengers: Doomsday?",
-    a: "Switch the Watch Order to Essential Path or use the Road to Doomsday Catch-Up Planner above and set Scope to Essential Only—it filters out side stories and calculates your exact daily schedule.",
+    q: "What can I skip to catch up for Secret Wars?",
+    a: "Switch the Watch Order to Essential Path or use the Road to Avengers: Secret Wars Catch-Up Planner above and set Scope to Essential Only—it filters out side stories and builds a day-by-day schedule including Doomsday.",
   },
   {
     num: "04",
@@ -101,7 +101,7 @@ export function FaqAndDropList() {
           </h3>
           <p className="text-xs sm:text-sm leading-relaxed text-[var(--muted)]">
             Get notified when Phase 6 release dates shift on TMDB or when
-            Avengers: Doomsday tickets open.
+            Avengers: Secret Wars tickets open.
           </p>
 
           {subscribed ? (

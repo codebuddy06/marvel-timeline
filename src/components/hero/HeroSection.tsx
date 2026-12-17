@@ -514,7 +514,9 @@ export function HeroSection({ ready, catalog, onSelectTitle }: HeroSectionProps)
           <div className="inline-flex items-center rounded-md bg-white/10 px-3 py-1.5 font-mono text-[13px] sm:text-[14px] text-white tabular-nums backdrop-blur-sm">
             {doomsdayDays > 0
               ? `Doomsday in ${doomsdayDays} days · you've watched ${watchedCount} of ${mcuTitles.length}`
-              : `Doomsday is out · ${watchedCount} of ${mcuTitles.length} watched`}
+              : heroLineContext.nextTitle && heroLineContext.nextN
+                ? `Doomsday is in theatres · ${heroLineContext.nextTitle} in ${heroLineContext.nextN}d · ${watchedCount}/${mcuTitles.length} watched`
+                : `Doomsday is out · ${watchedCount} of ${mcuTitles.length} watched`}
           </div>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -534,7 +536,7 @@ export function HeroSection({ ready, catalog, onSelectTitle }: HeroSectionProps)
               onClick={() => scrollTo("#road-to-doomsday", -72)}
               className="inline-flex items-center gap-2 rounded-lg bg-white/12 px-5 py-3 text-[14px] sm:text-[15px] font-medium text-white transition-colors hover:bg-white/20 cursor-pointer"
             >
-              Road to Doomsday
+              {doomsdayDays > 0 ? "Road to Doomsday" : "Road to Secret Wars"}
             </button>
           </div>
         </div>
