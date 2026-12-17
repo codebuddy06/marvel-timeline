@@ -130,7 +130,7 @@ export function PhaseTitleCard({
       <div
         ref={sheenRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-[-10%] left-1/2 -translate-x-1/2 w-[44vw] max-w-[520px] -skew-x-12 backdrop-blur-[1.5px]"
+        className="pointer-events-none absolute inset-y-[-10%] left-1/2 -translate-x-1/2 w-[44vw] max-w-[520px] -skew-x-12 will-change-transform"
         style={{
           background: `linear-gradient(90deg, transparent 0%, ${meta.color}12 30%, rgba(255,255,255,0.065) 50%, ${meta.color}14 70%, transparent 100%)`,
           maskImage:

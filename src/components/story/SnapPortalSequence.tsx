@@ -85,23 +85,6 @@ export function SnapPortalSequence({
     };
     window.addEventListener("resize", handleResize, { passive: true });
 
-    const spawnSnapDust = () => {
-      const colors = ["#d4a34a", "#a855f7", "#cbd5e1", "#c83e37"];
-      const burst: DustParticle[] = [];
-      for (let i = 0; i < 95; i++) {
-        burst.push({
-          x: width * (0.25 + Math.random() * 0.5),
-          y: height * (0.2 + Math.random() * 0.45),
-          vx: (Math.random() - 0.15) * 2.2,
-          vy: -(Math.random() * 1.4 + 0.35),
-          size: Math.random() * 2.4 + 0.8,
-          alpha: Math.random() * 0.8 + 0.2,
-          color: colors[i % colors.length],
-        });
-      }
-      particles = burst;
-    };
-
     const render = () => {
       ctx.clearRect(0, 0, width, height);
       for (let i = particles.length - 1; i >= 0; i--) {
@@ -120,9 +103,32 @@ export function SnapPortalSequence({
         ctx.fill();
       }
       ctx.globalAlpha = 1;
-      rafId = window.requestAnimationFrame(render);
+      if (particles.length > 0) {
+        rafId = window.requestAnimationFrame(render);
+      } else {
+        rafId = 0;
+      }
     };
-    rafId = window.requestAnimationFrame(render);
+
+    const spawnSnapDust = () => {
+      const colors = ["#d4a34a", "#a855f7", "#cbd5e1", "#c83e37"];
+      const burst: DustParticle[] = [];
+      for (let i = 0; i < 95; i++) {
+        burst.push({
+          x: width * (0.25 + Math.random() * 0.5),
+          y: height * (0.2 + Math.random() * 0.45),
+          vx: (Math.random() - 0.15) * 2.2,
+          vy: -(Math.random() * 1.4 + 0.35),
+          size: Math.random() * 2.4 + 0.8,
+          alpha: Math.random() * 0.8 + 0.2,
+          color: colors[i % colors.length],
+        });
+      }
+      particles = burst;
+      if (rafId === 0) {
+        rafId = window.requestAnimationFrame(render);
+      }
+    };
 
     const st = ScrollTrigger.create({
       trigger: sectionRef.current,

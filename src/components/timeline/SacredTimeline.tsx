@@ -190,13 +190,24 @@ export function SacredTimeline({
           ) ?? []
         );
 
-        const syncDotsToLine = () => {
+        let dotThresholds: number[] = [];
+
+        const measureDots = () => {
           if (!spineLineRef.current) return;
-          const lineBottom = spineLineRef.current.getBoundingClientRect().bottom;
-          for (const dot of dots) {
+          const spineRect = spineLineRef.current.parentElement?.getBoundingClientRect();
+          if (!spineRect || spineRect.height <= 0) return;
+          dotThresholds = dots.map((dot) => {
             const rect = dot.getBoundingClientRect();
             const dotCenter = rect.top + rect.height / 2;
-            const reached = lineBottom >= dotCenter;
+            return (dotCenter - spineRect.top) / spineRect.height;
+          });
+        };
+
+        const syncDotsToLine = (progress: number) => {
+          for (let i = 0; i < dots.length; i++) {
+            const dot = dots[i];
+            const threshold = dotThresholds[i] ?? 1;
+            const reached = progress >= threshold;
             const wasLit = dot.dataset.lit === "1";
             if (reached === wasLit) continue;
 
@@ -218,6 +229,8 @@ export function SacredTimeline({
           }
         };
 
+        measureDots();
+
         gsap.fromTo(
           spineLineRef.current,
           { scaleY: 0 },
@@ -229,11 +242,11 @@ export function SacredTimeline({
               start: "top 65%",
               end: "bottom 75%",
               scrub: true,
-              onUpdate: syncDotsToLine,
+              onRefresh: measureDots,
+              onUpdate: (self) => syncDotsToLine(self.progress),
             },
           }
         );
-        syncDotsToLine();
       }
 
       [1, 2, 3, 4, 5, 6].forEach((phaseNum) => {
@@ -383,7 +396,7 @@ export function SacredTimeline({
                   type="button"
                   onClick={() => setOpenPhase(phase)}
                   aria-label={`Open ${meta.label} movies and series`}
-                  className="inline-flex items-center gap-3 rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-5 py-2 backdrop-blur-xl hover:border-[var(--accent)] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-3 rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-5 py-2 hover:border-[var(--accent)] transition-colors cursor-pointer"
                   style={{
                     boxShadow: `0 0 24px -10px ${meta.glow}`,
                   }}
@@ -570,7 +583,7 @@ export function SacredTimeline({
               type="button"
               onClick={() => setXmenOpen((o) => !o)}
               aria-expanded={xmenOpen}
-              className="w-full flex items-center justify-between rounded-2xl border border-amber-400/35 bg-[var(--surface)] px-6 py-4 text-left backdrop-blur-xl hover:border-amber-400 transition-colors cursor-pointer"
+              className="w-full flex items-center justify-between rounded-2xl border border-amber-400/35 bg-[var(--surface)] px-6 py-4 text-left hover:border-amber-400 transition-colors cursor-pointer"
             >
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-amber-400">
@@ -659,7 +672,7 @@ export function SacredTimeline({
               type="button"
               onClick={() => setLegacyOpen((o) => !o)}
               aria-expanded={legacyOpen}
-              className="w-full flex items-center justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-6 py-4 text-left backdrop-blur-xl hover:border-[var(--accent)] transition-colors cursor-pointer"
+              className="w-full flex items-center justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-6 py-4 text-left hover:border-[var(--accent)] transition-colors cursor-pointer"
             >
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--muted)]">

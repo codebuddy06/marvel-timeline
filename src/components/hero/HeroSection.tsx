@@ -329,8 +329,7 @@ export function HeroSection({ ready, catalog, onSelectTitle }: HeroSectionProps)
 
       if (!prefersReducedMotion && backdropWrapRef.current) {
         gsap.to(backdropWrapRef.current, {
-          scale: 1.15,
-          filter: "blur(4px)",
+          scale: 1.12,
           ease: "none",
           scrollTrigger: {
             trigger: sectionRef.current,

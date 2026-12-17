@@ -63,31 +63,17 @@ export function SmoothScrollProvider({
       return;
     }
 
+    ScrollTrigger.config({ ignoreMobileResize: true });
+
     const lenisInstance = new Lenis({
-      lerp: 0.11,
+      lerp: 0.085,
       smoothWheel: true,
-      wheelMultiplier: 1.05,
-      touchMultiplier: 1.3,
-      prevent: (node) => {
-        if (node === document.documentElement || node === document.body) {
-          return false;
-        }
-        if (
-          node.hasAttribute("data-lenis-prevent") ||
-          node.getAttribute("role") === "dialog" ||
-          node.getAttribute("aria-modal") === "true"
-        ) {
-          return true;
-        }
-        const style = window.getComputedStyle(node);
-        const overflowY = style.overflowY;
-        return (
-          (overflowY === "auto" ||
-            overflowY === "scroll" ||
-            overflowY === "overlay") &&
-          node.scrollHeight > node.clientHeight
-        );
-      },
+      syncTouch: false,
+      wheelMultiplier: 1.0,
+      prevent: (node) =>
+        node.hasAttribute("data-lenis-prevent") ||
+        node.getAttribute("role") === "dialog" ||
+        node.getAttribute("aria-modal") === "true",
     });
 
     lenisRef.current = lenisInstance;
@@ -104,7 +90,7 @@ export function SmoothScrollProvider({
     };
 
     gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(500, 33);
+    gsap.ticker.lagSmoothing(0);
 
     // Keep Lenis max scroll & ScrollTrigger synced if sections expand/collapse or finish layout
     let resizeRaf = 0;

@@ -58,17 +58,27 @@ html {
 }
 
 body {
+  position: relative;
   background-color: var(--bg);
-  background-image:
-    radial-gradient(ellipse 80% 55% at 50% 0%, var(--phase-tint), transparent 70%),
-    radial-gradient(ellipse 65% 50% at 85% 85%, var(--phase-tint), transparent 72%);
-  background-attachment: fixed;
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.6;
   overflow-x: clip;
   transition: background-color 600ms var(--ease-expo), color 450ms var(--ease-expo);
+}
+
+/* GPU-composited ambient layer instead of background-attachment: fixed repainting on scroll */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  transform: translateZ(0);
+  background-image:
+    radial-gradient(ellipse 80% 55% at 50% 0%, var(--phase-tint), transparent 70%),
+    radial-gradient(ellipse 65% 50% at 85% 85%, var(--phase-tint), transparent 72%);
 }
 
 .font-display {
@@ -86,15 +96,19 @@ body {
   0% {
     transform: translate3d(0, 0, 0);
   }
+
   25% {
     transform: translate3d(-2%, 2%, 0);
   }
+
   50% {
     transform: translate3d(2%, -1%, 0);
   }
+
   75% {
     transform: translate3d(-1%, -2%, 0);
   }
+
   100% {
     transform: translate3d(1%, 1%, 0);
   }
@@ -111,6 +125,7 @@ body {
   0% {
     transform: scale(1);
   }
+
   100% {
     transform: scale(1.08);
   }
@@ -121,22 +136,28 @@ body {
 }
 
 .cinema-vignette {
-  background: radial-gradient(
-    ellipse 88% 82% at 50% 45%,
-    transparent 52%,
-    rgba(0, 0, 0, 0.34) 100%
-  );
+  background: radial-gradient(ellipse 88% 82% at 50% 45%,
+      transparent 52%,
+      rgba(0, 0, 0, 0.34) 100%);
 }
 
 .timeline-node-card {
   contain: layout style;
 }
 
+@media (pointer: coarse) {
+  .film-grain {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+
   .film-grain,
   .animate-ken-burns {
     animation: none !important;
   }
+
   *,
   *::before,
   *::after {

@@ -48,7 +48,13 @@ export function HeroDustCanvas() {
     }));
 
     let rafId = 0;
+    let isVisible = true;
+
     const render = () => {
+      if (!isVisible) {
+        rafId = 0;
+        return;
+      }
       ctx.clearRect(0, 0, width, height);
       for (const m of motes) {
         m.x += m.vx;
@@ -60,23 +66,41 @@ export function HeroDustCanvas() {
         if (m.x < -10) m.x = width + 10;
         if (m.x > width + 10) m.x = -10;
 
-        ctx.save();
         if (m.blurred) {
-          ctx.shadowBlur = 8;
-          ctx.shadowColor = "rgba(180, 215, 255, 0.55)";
+          ctx.fillStyle = `rgba(180, 215, 255, ${m.alpha * 0.35})`;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r * 2.2, 0, Math.PI * 2);
+          ctx.fill();
         }
         ctx.fillStyle = `rgba(240, 232, 220, ${m.alpha})`;
         ctx.beginPath();
         ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
         ctx.fill();
-        ctx.restore();
       }
       rafId = window.requestAnimationFrame(render);
     };
+
+    const obs =
+      typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            (entries) => {
+              const visible = Boolean(entries[0]?.isIntersecting);
+              if (visible === isVisible) return;
+              isVisible = visible;
+              if (isVisible && rafId === 0) {
+                rafId = window.requestAnimationFrame(render);
+              }
+            },
+            { threshold: 0 }
+          )
+        : null;
+    obs?.observe(canvas);
+
     rafId = window.requestAnimationFrame(render);
 
     return () => {
-      window.cancelAnimationFrame(rafId);
+      obs?.disconnect();
+      if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener("resize", resize);
     };
   }, [prefersReducedMotion]);

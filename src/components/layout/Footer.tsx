@@ -30,11 +30,10 @@ export function Footer() {
               type="button"
               onClick={() => setFocusMode(!focusMode)}
               aria-pressed={focusMode}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer ${
-                focusMode
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer ${focusMode
                   ? "border-[var(--accent)] bg-[var(--accent)] text-white"
                   : "border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--text)] hover:border-[var(--accent)]"
-              }`}
+                }`}
             >
               <EyeOff className="h-3.5 w-3.5" />
               <span>{focusMode ? "Focus Mode: On" : "Focus Mode"}</span>

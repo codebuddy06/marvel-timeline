@@ -93,6 +93,7 @@ export function HolographicInspector({
       {title && (
         <motion.aside
           key={title.id}
+          data-lenis-prevent
           aria-label={`Details for ${title.title}`}
           initial={
             prefersReducedMotion
