@@ -12,7 +12,6 @@ interface RotatingHeroHeadlineProps {
   onTogglePause: () => void;
   onPrev: () => void;
   onNext: () => void;
-  onHoverChange: (hovered: boolean) => void;
   prefersReducedMotion: boolean;
   registerElements: (els: Partial<HeroRotationElements>) => void;
 }
@@ -24,7 +23,6 @@ export function RotatingHeroHeadline({
   onTogglePause,
   onPrev,
   onNext,
-  onHoverChange,
   prefersReducedMotion,
   registerElements,
 }: RotatingHeroHeadlineProps) {
@@ -43,11 +41,7 @@ export function RotatingHeroHeadline({
   }, [registerElements]);
 
   return (
-    <div
-      className="relative"
-      onPointerEnter={() => onHoverChange(true)}
-      onPointerLeave={() => onHoverChange(false)}
-    >
+    <div className="relative">
       {/* Static, visually hidden H1 for SEO and screen readers */}
       <h1 className="sr-only">Every Marvel story in one cut.</h1>
 
@@ -99,22 +93,20 @@ export function RotatingHeroHeadline({
         </div>
       </div>
 
-      {/* Progress bar + Prev / Pause / Next controls */}
-      <div className="mt-2.5 flex items-center gap-2.5">
-        <div className="relative h-[2px] flex-1 max-w-[200px] overflow-hidden bg-white/10">
-          <div
-            ref={progressRef}
-            className="h-full w-full origin-left bg-[var(--accent)] opacity-60"
-            style={{ transform: prefersReducedMotion ? "scaleX(0)" : undefined }}
-          />
-        </div>
-
+      {/* Visually hidden controls for keyboard/screen-reader access while keeping hero auto-changing */}
+      <div className="sr-only focus-within:not-sr-only focus-within:mt-2 focus-within:flex focus-within:items-center focus-within:gap-2">
+        <div
+          ref={progressRef}
+          aria-hidden="true"
+          className="h-[2px] w-24 origin-left bg-[var(--accent)] opacity-60"
+          style={{ transform: prefersReducedMotion ? "scaleX(0)" : undefined }}
+        />
         <div className="flex items-center gap-1">
           <button
             type="button"
             aria-label="Previous headline"
             onClick={onPrev}
-            className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-white/10 text-white/80 transition-colors hover:bg-white/20 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] cursor-pointer"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-white/10 text-white/80 hover:bg-white/20 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] cursor-pointer"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
           </button>
@@ -128,7 +120,7 @@ export function RotatingHeroHeadline({
                 : "Pause rotating headlines"
             }
             onClick={onTogglePause}
-            className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-white/10 text-white/80 transition-colors hover:bg-white/20 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] cursor-pointer"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-white/10 text-white/80 hover:bg-white/20 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] cursor-pointer"
           >
             {isManuallyPaused ? (
               <Play className="h-3.5 w-3.5 fill-current" />
@@ -141,7 +133,7 @@ export function RotatingHeroHeadline({
             type="button"
             aria-label="Next headline"
             onClick={onNext}
-            className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-white/10 text-white/80 transition-colors hover:bg-white/20 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] cursor-pointer"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-white/10 text-white/80 hover:bg-white/20 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] cursor-pointer"
           >
             <ChevronRight className="h-3.5 w-3.5" />
           </button>

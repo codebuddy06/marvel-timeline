@@ -498,7 +498,6 @@ export function HeroSection({ ready, catalog, onSelectTitle }: HeroSectionProps)
             onTogglePause={togglePause}
             onPrev={prev}
             onNext={next}
-            onHoverChange={setHovered}
             prefersReducedMotion={prefersReducedMotion}
             registerElements={registerElements}
           />
