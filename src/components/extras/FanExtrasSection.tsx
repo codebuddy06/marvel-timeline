@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Download, RotateCcw, Shuffle, Trash2, X } from "lucide-react";
 import type { EnrichedMcuTitle } from "@/lib/mcu";
 import { PosterArt } from "@/components/posters/PosterArt";
@@ -65,7 +66,17 @@ export function FanExtrasSection({ catalog }: { catalog: EnrichedMcuTitle[] }) {
     id: string;
     fromTier: TierKey | null;
   } | null>(null);
+  const [hoveredTier, setHoveredTier] = useState<TierKey | null>(null);
+  const [hoveredCardId, setHoveredCardId] = useState<string | null>(null);
   const [activeTierBrush, setActiveTierBrush] = useState<TierKey>("S");
+
+  const clearDrag = () => {
+    setDragState(null);
+    setHoveredTier(null);
+    setHoveredCardId(null);
+  };
+
+  const draggedItem = dragState ? catalogById.get(dragState.id) ?? null : null;
 
   useEffect(() => {
     const raf = window.requestAnimationFrame(() => {
@@ -198,7 +209,7 @@ export function FanExtrasSection({ catalog }: { catalog: EnrichedMcuTitle[] }) {
 
     const draggedId = dragState.id;
     const fromTier = dragState.fromTier;
-    setDragState(null);
+    clearDrag();
 
     setBuckets((prev) => {
       const next: TierBuckets = {
@@ -337,26 +348,58 @@ export function FanExtrasSection({ catalog }: { catalog: EnrichedMcuTitle[] }) {
         </div>
 
         {/* Tier Rows (S, A, B, C, D, F + DUMP) */}
-        <div className="space-y-2">
+        <div className="space-y-2.5">
           {TIERS.map((tier) => {
             const items = buckets[tier.key]
               .map((id) => catalogById.get(id))
               .filter((t): t is EnrichedMcuTitle => Boolean(t));
+            const isAttracted = Boolean(dragState && hoveredTier === tier.key);
+            const isOtherDimmed = Boolean(
+              dragState && hoveredTier && hoveredTier !== tier.key
+            );
 
             return (
               <div
                 key={tier.key}
-                onDragOver={(e) => e.preventDefault()}
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  if (dragState && hoveredTier !== tier.key) {
+                    setHoveredTier(tier.key);
+                  }
+                }}
+                onDragLeave={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+                    if (hoveredTier === tier.key) setHoveredTier(null);
+                    setHoveredCardId(null);
+                  }
+                }}
                 onDrop={() => {
                   if (dragState) {
                     assignToTier(dragState.id, tier.key);
-                    setDragState(null);
+                    clearDrag();
                   }
                 }}
-                className="flex items-stretch rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)]/60 overflow-hidden min-h-[64px]"
+                style={{
+                  borderColor: isAttracted ? tier.color : undefined,
+                  boxShadow: isAttracted
+                    ? `0 0 28px -6px ${tier.color}88`
+                    : undefined,
+                  background: isAttracted
+                    ? `linear-gradient(90deg, ${tier.color}26 0%, ${tier.color}0d 55%, rgba(16,18,26,0.75) 100%)`
+                    : undefined,
+                }}
+                className={`flex items-stretch rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)]/60 overflow-hidden min-h-[68px] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] origin-center ${
+                  isAttracted
+                    ? "scale-[1.018] -translate-y-0.5 z-10"
+                    : isOtherDimmed
+                      ? "opacity-55 scale-[0.992]"
+                      : ""
+                }`}
               >
                 <div
-                  className="w-16 shrink-0 flex flex-col items-center justify-center font-display text-xl text-black select-none"
+                  className={`shrink-0 flex flex-col items-center justify-center font-display text-xl text-black select-none transition-all duration-200 ${
+                    isAttracted ? "w-20" : "w-16"
+                  }`}
                   style={{ backgroundColor: tier.color }}
                 >
                   {tier.key === "DUMP" ? (
@@ -370,69 +413,137 @@ export function FanExtrasSection({ catalog }: { catalog: EnrichedMcuTitle[] }) {
                 </div>
 
                 <div className="flex-1 flex flex-wrap items-center gap-2.5 p-2.5">
-                  {items.length === 0 && tier.key === "DUMP" && (
+                  {items.length === 0 && tier.key === "DUMP" && !isAttracted && (
                     <span className="text-xs text-[var(--muted)] px-1">
                       Drop skipped or unwanted movies &amp; series here
                     </span>
                   )}
 
-                  {items.map((item, idx) => (
-                    <div
-                      key={item.id}
-                      draggable
-                      onDragStart={() =>
-                        setDragState({ id: item.id, fromTier: tier.key })
-                      }
-                      onDragEnd={() => setDragState(null)}
-                      onDragOver={(e) => e.preventDefault()}
-                      onDrop={(e) => handleDropOnCard(tier.key, item.id, e)}
-                      title={`${item.title} — drag onto another card to swap or use controls`}
-                      className="group relative w-14 sm:w-16 shrink-0 rounded-lg overflow-hidden cursor-grab active:cursor-grabbing ring-1 ring-white/10"
-                    >
-                      <PosterArt title={item} compact watched />
+                  {items.map((item, idx) => {
+                    const isCardTarget = Boolean(
+                      dragState &&
+                        dragState.id !== item.id &&
+                        hoveredCardId === item.id
+                    );
+                    const isBeingDragged = dragState?.id === item.id;
 
-                      {/* Quick controls overlay: move left / right / remove back to pool */}
-                      <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-black/80 px-1 py-0.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            moveWithinTier(tier.key, item.id, -1);
-                          }}
-                          disabled={idx === 0}
-                          aria-label={`Move ${item.title} left`}
-                          className="p-0.5 text-white/80 hover:text-white disabled:opacity-25 cursor-pointer"
-                        >
-                          <ArrowLeft className="h-3 w-3" />
-                        </button>
+                    return (
+                      <motion.div
+                        key={item.id}
+                        layout
+                        transition={{
+                          type: "spring",
+                          stiffness: 420,
+                          damping: 30,
+                        }}
+                        draggable
+                        onDragStart={() =>
+                          setDragState({ id: item.id, fromTier: tier.key })
+                        }
+                        onDragEnd={clearDrag}
+                        onDragOver={(e) => {
+                          e.preventDefault();
+                          if (dragState && hoveredTier !== tier.key) {
+                            setHoveredTier(tier.key);
+                          }
+                          if (
+                            dragState &&
+                            dragState.id !== item.id &&
+                            hoveredCardId !== item.id
+                          ) {
+                            setHoveredCardId(item.id);
+                          }
+                        }}
+                        onDragLeave={() => {
+                          if (hoveredCardId === item.id) {
+                            setHoveredCardId(null);
+                          }
+                        }}
+                        onDrop={(e) => handleDropOnCard(tier.key, item.id, e)}
+                        title={`${item.title} — drag onto another card to swap or use controls`}
+                        style={{
+                          boxShadow: isCardTarget
+                            ? `0 0 18px ${tier.color}`
+                            : undefined,
+                        }}
+                        className={`group relative w-14 sm:w-16 shrink-0 rounded-lg overflow-hidden cursor-grab active:cursor-grabbing ring-1 transition-transform duration-150 ${
+                          isCardTarget
+                            ? "scale-110 -translate-y-1 ring-2 ring-white z-20"
+                            : isBeingDragged
+                              ? "opacity-40 scale-95 ring-white/10"
+                              : "ring-white/10"
+                        }`}
+                      >
+                        <PosterArt title={item} compact watched />
 
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            removeFromTiers(item.id);
-                          }}
-                          aria-label={`Remove ${item.title} from ${tier.label}`}
-                          className="p-0.5 text-red-400 hover:text-red-300 cursor-pointer"
-                        >
-                          <X className="h-3 w-3" />
-                        </button>
+                        {/* Quick controls overlay: move left / right / remove back to pool */}
+                        <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-black/80 px-1 py-0.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              moveWithinTier(tier.key, item.id, -1);
+                            }}
+                            disabled={idx === 0}
+                            aria-label={`Move ${item.title} left`}
+                            className="p-0.5 text-white/80 hover:text-white disabled:opacity-25 cursor-pointer"
+                          >
+                            <ArrowLeft className="h-3 w-3" />
+                          </button>
 
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            moveWithinTier(tier.key, item.id, 1);
-                          }}
-                          disabled={idx === items.length - 1}
-                          aria-label={`Move ${item.title} right`}
-                          className="p-0.5 text-white/80 hover:text-white disabled:opacity-25 cursor-pointer"
-                        >
-                          <ArrowRight className="h-3 w-3" />
-                        </button>
-                      </div>
-                    </div>
-                  ))}
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              removeFromTiers(item.id);
+                            }}
+                            aria-label={`Remove ${item.title} from ${tier.label}`}
+                            className="p-0.5 text-red-400 hover:text-red-300 cursor-pointer"
+                          >
+                            <X className="h-3 w-3" />
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              moveWithinTier(tier.key, item.id, 1);
+                            }}
+                            disabled={idx === items.length - 1}
+                            aria-label={`Move ${item.title} right`}
+                            className="p-0.5 text-white/80 hover:text-white disabled:opacity-25 cursor-pointer"
+                          >
+                            <ArrowRight className="h-3 w-3" />
+                          </button>
+                        </div>
+                      </motion.div>
+                    );
+                  })}
+
+                  {/* Magnetic Landing Slot Preview when hovering row with a held movie */}
+                  {isAttracted &&
+                    draggedItem &&
+                    dragState?.fromTier !== tier.key &&
+                    !hoveredCardId && (
+                      <motion.div
+                        initial={{ opacity: 0, scale: 0.72, x: -8 }}
+                        animate={{ opacity: 0.85, scale: 1, x: 0 }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 420,
+                          damping: 26,
+                        }}
+                        className="relative w-14 sm:w-16 shrink-0 rounded-lg overflow-hidden ring-2 pointer-events-none"
+                        style={{
+                          boxShadow: `0 0 20px -2px ${tier.color}`,
+                          border: `1.5px solid ${tier.color}`,
+                        }}
+                      >
+                        <div className="opacity-55">
+                          <PosterArt title={draggedItem} compact watched />
+                        </div>
+                      </motion.div>
+                    )}
                 </div>
               </div>
             );
@@ -479,7 +590,7 @@ export function FanExtrasSection({ catalog }: { catalog: EnrichedMcuTitle[] }) {
                     onDragStart={() =>
                       setDragState({ id: item.id, fromTier: null })
                     }
-                    onDragEnd={() => setDragState(null)}
+                    onDragEnd={clearDrag}
                     title={`Assign ${item.title} to ${activeTierBrush}`}
                     aria-label={`Assign ${item.title} to ${activeTierBrush}`}
                     onClick={() => assignToTier(item.id, activeTierBrush)}
