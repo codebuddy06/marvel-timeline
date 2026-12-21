@@ -347,22 +347,24 @@ export function SacredTimeline({
           className="pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-screen z-0 overflow-clip"
         >
           <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
-            <Image
-              src={activeBackdropUrl}
-              alt=""
-              fill
-              sizes="100vw"
-              loading="lazy"
-              className="object-cover transition-opacity duration-500"
-              style={{ opacity: "var(--card-backdrop-op)" }}
-            />
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  "radial-gradient(ellipse 85% 75% at 50% 45%, transparent 15%, var(--bg) 82%), linear-gradient(180deg, var(--bg) 0%, transparent 18%, transparent 82%, var(--bg) 100%)",
-              }}
-            />
+            <div className="relative h-full w-full">
+              <Image
+                src={activeBackdropUrl}
+                alt=""
+                fill
+                sizes="100vw"
+                loading="lazy"
+                className="object-cover transition-opacity duration-500"
+                style={{ opacity: "var(--card-backdrop-op)" }}
+              />
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "radial-gradient(ellipse 85% 75% at 50% 45%, transparent 15%, var(--bg) 82%), linear-gradient(180deg, var(--bg) 0%, transparent 18%, transparent 82%, var(--bg) 100%)",
+                }}
+              />
+            </div>
           </div>
         </div>
       )}
