@@ -210,7 +210,7 @@ export function SnapPortalSequence({
     <section
       id="snap-portal-sequence"
       ref={sectionRef}
-      className="relative overflow-hidden border-t border-[var(--border)] px-5 sm:px-10 pt-24 pb-0"
+      className="relative z-10 overflow-hidden border-t border-[var(--border)] px-5 sm:px-10 pt-24 pb-0"
     >
       <canvas
         ref={canvasRef}
@@ -310,7 +310,7 @@ export function SnapPortalSequence({
           <div className="relative mt-12 w-full max-w-4xl py-8">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[300px] w-[300px] sm:h-[420px] sm:w-[420px] rounded-full border border-amber-400/40 animate-slow-spin"
+              className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[300px] w-[300px] sm:h-[420px] sm:w-[420px] rounded-full border border-[var(--accent-secondary)]/55 animate-slow-spin"
               style={{
                 boxShadow:
                   "0 0 60px -12px rgba(212, 163, 74, 0.35), inset 0 0 40px -15px rgba(212, 163, 74, 0.25)",
@@ -318,7 +318,7 @@ export function SnapPortalSequence({
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[240px] w-[240px] sm:h-[340px] sm:w-[340px] rounded-full border border-dashed border-amber-300/45 animate-slow-spin-reverse"
+              className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[240px] w-[240px] sm:h-[340px] sm:w-[340px] rounded-full border border-dashed border-[var(--accent-secondary)]/55 animate-slow-spin-reverse"
             />
 
             <div className="relative z-10 grid grid-cols-3 sm:grid-cols-6 gap-3 sm:gap-4">

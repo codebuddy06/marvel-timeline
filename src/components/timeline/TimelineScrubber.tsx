@@ -211,7 +211,7 @@ export function TimelineScrubber({
     items: EnrichedMcuTitle[]
   ) => (
     <div className="flex items-stretch border-b border-[var(--border)] last:border-b-0">
-      <div className="sticky left-0 z-20 w-36 sm:w-44 shrink-0 border-r border-[var(--border)] bg-[var(--surface-elevated)]/95 px-3 py-3 backdrop-blur-md flex items-center gap-2">
+      <div className="sticky left-0 z-20 w-36 sm:w-44 shrink-0 border-r border-[var(--border)] bg-[var(--surface-elevated)] px-3 py-3 flex items-center gap-2">
         {icon}
         <div className="min-w-0">
           <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--text)] truncate">
@@ -274,9 +274,9 @@ export function TimelineScrubber({
       id="timeline-scrubber"
       ref={sectionRef}
       aria-label="Multi-track timeline scrubber"
-      className="relative mx-auto w-full max-w-7xl px-5 sm:px-10 py-14"
+      className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-10 py-14"
     >
-      <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] backdrop-blur-xl overflow-hidden shadow-2xl">
+      <div className="rounded-3xl border border-[var(--border)] bg-[var(--card-solid)] overflow-hidden shadow-[0_20px_50px_-24px_rgba(15,23,42,0.18)]">
         {/* Top Scrubber Toolbar */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] px-5 py-4">
           <div>

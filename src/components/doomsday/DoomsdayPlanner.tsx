@@ -288,13 +288,13 @@ export function DoomsdayPlanner({
   return (
     <section
       id="road-to-doomsday"
-      className="mx-auto w-full max-w-6xl px-5 sm:px-10 py-20 border-t border-[var(--border)]"
+      className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-10 py-20 border-t border-[var(--border)]"
     >
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
         <div>
           <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--accent)]">
             {isDoomsdayOut && (
-              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="h-2 w-2 rounded-full bg-[var(--watched-text)] animate-pulse" />
             )}
             <span>
               {isDoomsdayOut
@@ -354,10 +354,10 @@ export function DoomsdayPlanner({
 
       {/* Now Playing Spotlight Strip once Doomsday is Released */}
       {isDoomsdayOut && doomsdayEntry && (
-        <div className="mb-8 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="mb-8 rounded-2xl border border-[var(--border)] bg-[var(--card-solid)] p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-[0_12px_30px_-16px_rgba(15,23,42,0.14)]">
           <div className="flex items-center gap-4">
             {doomsdayEntry.posterUrl && (
-              <div className="relative h-20 w-14 shrink-0 overflow-hidden rounded-[6px] border border-white/15">
+              <div className="relative h-20 w-14 shrink-0 overflow-hidden rounded-[6px] border border-[var(--border)] bg-[#141720]">
                 <Image
                   src={doomsdayEntry.posterUrl}
                   alt={`${doomsdayEntry.title} poster`}
@@ -369,7 +369,7 @@ export function DoomsdayPlanner({
             )}
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/35 px-2.5 py-0.5 font-mono text-[11px] font-medium text-emerald-400">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-600/35 px-2.5 py-0.5 font-mono text-[11px] font-medium text-[var(--watched-text)]">
                   <Film className="h-3 w-3" />
                   In Theatres Now
                 </span>

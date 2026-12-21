@@ -18,49 +18,76 @@ const emptySubscribe = () => () => { };
 
 const PHASE_ACCENTS: Record<
   number,
-  { label: string; years: string; darkAccent: string; lightAccent: string; glow: string }
+  {
+    label: string;
+    years: string;
+    darkAccent: string;
+    darkSecondary: string;
+    lightAccent: string;
+    lightSecondary: string;
+    glow: string;
+    lightGlow: string;
+  }
 > = {
   1: {
     label: "Phase 1",
     years: "2008 – 2012",
     darkAccent: "#c83e37",
-    lightAccent: "#b3332d",
+    darkSecondary: "#d4a34a",
+    lightAccent: "#c8232c",
+    lightSecondary: "#d97706",
     glow: "rgba(200, 62, 55, 0.3)",
+    lightGlow: "rgba(200, 35, 44, 0.22)",
   },
   2: {
     label: "Phase 2",
     years: "2013 – 2015",
     darkAccent: "#3b82c4",
-    lightAccent: "#0284c7",
+    darkSecondary: "#6366f1",
+    lightAccent: "#0369a1",
+    lightSecondary: "#4f46e5",
     glow: "rgba(59, 130, 196, 0.28)",
+    lightGlow: "rgba(3, 105, 161, 0.22)",
   },
   3: {
     label: "Phase 3",
     years: "2016 – 2019",
     darkAccent: "#8b5cf6",
-    lightAccent: "#7c3aed",
+    darkSecondary: "#ec4899",
+    lightAccent: "#6d28d9",
+    lightSecondary: "#c026d3",
     glow: "rgba(139, 92, 246, 0.3)",
+    lightGlow: "rgba(109, 40, 217, 0.22)",
   },
   4: {
     label: "Phase 4",
     years: "2021 – 2022",
     darkAccent: "#14b8a6",
-    lightAccent: "#0d9488",
+    darkSecondary: "#06b6d4",
+    lightAccent: "#0f766e",
+    lightSecondary: "#0284c7",
     glow: "rgba(20, 184, 166, 0.28)",
+    lightGlow: "rgba(15, 118, 110, 0.22)",
   },
   5: {
     label: "Phase 5",
     years: "2023 – 2025",
     darkAccent: "#d97724",
+    darkSecondary: "#eab308",
     lightAccent: "#c2410c",
+    lightSecondary: "#d97706",
     glow: "rgba(217, 119, 36, 0.28)",
+    lightGlow: "rgba(194, 65, 12, 0.22)",
   },
   6: {
     label: "Phase 6 · Doomsday Horizon",
     years: "2025 – 2027",
     darkAccent: "#db2777",
+    darkSecondary: "#818cf8",
     lightAccent: "#be185d",
+    lightSecondary: "#4f46e5",
     glow: "rgba(219, 39, 119, 0.32)",
+    lightGlow: "rgba(190, 24, 93, 0.22)",
   },
 };
 
@@ -100,7 +127,8 @@ export function SacredTimeline({
     () => false
   );
 
-  const theme = useWatchStore((s) => s.theme);
+  const themeRef = useRef(useWatchStore.getState().theme);
+  const activePhaseRef = useRef(activePhaseNum);
   const orderMode = useWatchStore((s) => s.orderMode);
   const setOrderMode = useWatchStore((s) => s.setOrderMode);
   const characterFilter = useWatchStore((s) => s.characterFilter);
@@ -164,23 +192,42 @@ export function SacredTimeline({
     return phases;
   }, [orderedTitles]);
 
+  const applyAccent = (phaseNum: number, mode = themeRef.current) => {
+    const root = document.documentElement;
+    const palette = PHASE_ACCENTS[phaseNum] ?? PHASE_ACCENTS[1];
+    const isDark = mode === "dark-cosmic";
+    const accent = isDark ? palette.darkAccent : palette.lightAccent;
+    const secondary = isDark ? palette.darkSecondary : palette.lightSecondary;
+    root.style.setProperty("--accent", accent);
+    root.style.setProperty("--accent-secondary", secondary);
+    root.style.setProperty("--glow", isDark ? palette.glow : palette.lightGlow);
+    root.style.setProperty(
+      "--phase-tint",
+      isDark ? `${palette.darkAccent}22` : `${palette.lightAccent}18`
+    );
+    root.style.setProperty(
+      "--phase-tint-2",
+      isDark ? `${palette.darkSecondary}16` : `${palette.lightSecondary}14`
+    );
+  };
+
+  // Subscribe directly to store theme so toggling themes never re-renders all 88 timeline cards
+  useEffect(() => {
+    const syncTheme = (nextTheme: typeof themeRef.current) => {
+      themeRef.current = nextTheme;
+      applyAccent(activePhaseRef.current, nextTheme);
+    };
+    syncTheme(useWatchStore.getState().theme);
+    const unsub = useWatchStore.subscribe((state, prev) => {
+      if (state.theme !== prev.theme) {
+        syncTheme(state.theme);
+      }
+    });
+    return unsub;
+  }, []);
+
   useEffect(() => {
     if (!containerRef.current) return;
-    const root = document.documentElement;
-
-    const applyAccent = (phaseNum: number) => {
-      const palette = PHASE_ACCENTS[phaseNum] ?? PHASE_ACCENTS[1];
-      const accent =
-        theme === "dark-cosmic" ? palette.darkAccent : palette.lightAccent;
-      root.style.setProperty("--accent", accent);
-      root.style.setProperty("--glow", palette.glow);
-      root.style.setProperty(
-        "--phase-tint",
-        theme === "dark-cosmic"
-          ? `${palette.darkAccent}22`
-          : `${palette.lightAccent}16`
-      );
-    };
 
     const ctx = gsap.context(() => {
       if (spineLineRef.current && !prefersReducedMotion) {
@@ -222,7 +269,7 @@ export function SacredTimeline({
               dot.style.boxShadow = `0 0 6px 0px ${color}`;
               dot.style.transform = "";
             } else {
-              dot.style.backgroundColor = watched ? color : "var(--bg)";
+              dot.style.backgroundColor = watched ? color : "var(--card-solid)";
               dot.style.boxShadow = selected ? `0 0 8px 0px ${glow}` : "none";
               dot.style.transform = "";
             }
@@ -257,10 +304,12 @@ export function SacredTimeline({
           start: "top 55%",
           end: "bottom 45%",
           onEnter: () => {
+            activePhaseRef.current = phaseNum;
             setActivePhaseNum(phaseNum);
             applyAccent(phaseNum);
           },
           onEnterBack: () => {
+            activePhaseRef.current = phaseNum;
             setActivePhaseNum(phaseNum);
             applyAccent(phaseNum);
           },
@@ -269,7 +318,7 @@ export function SacredTimeline({
     }, containerRef);
 
     return () => ctx.revert();
-  }, [theme, prefersReducedMotion, groupedPhases.length]);
+  }, [prefersReducedMotion, groupedPhases.length]);
 
   const activeBackdropUrl = useMemo(() => {
     if (hoveredBackdrop) return hoveredBackdrop;
@@ -289,38 +338,41 @@ export function SacredTimeline({
     <section
       id="sacred-timeline"
       ref={containerRef}
-      className="relative mx-auto w-full max-w-6xl px-5 sm:px-10 pb-28"
+      className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-10 pb-28"
     >
-      {/* Ambient Crossfading TMDB Backdrop Layer */}
+      {/* Full-bleed sticky TMDB backdrop strictly bounded vertically inside SacredTimeline */}
       {activeBackdropUrl && (
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-0 z-0 overflow-hidden transition-opacity duration-700"
+          className="pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 w-screen z-0 overflow-clip"
         >
-          <Image
-            key={activeBackdropUrl}
-            src={activeBackdropUrl}
-            alt=""
-            fill
-            sizes="100vw"
-            loading="lazy"
-            className="object-cover opacity-[0.13] transition-opacity duration-700"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "radial-gradient(ellipse 85% 75% at 50% 45%, transparent 15%, var(--bg) 82%), linear-gradient(180deg, var(--bg) 0%, transparent 18%, transparent 82%, var(--bg) 100%)",
-            }}
-          />
+          <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
+            <Image
+              src={activeBackdropUrl}
+              alt=""
+              fill
+              sizes="100vw"
+              loading="lazy"
+              className="object-cover transition-opacity duration-500"
+              style={{ opacity: "var(--card-backdrop-op)" }}
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "radial-gradient(ellipse 85% 75% at 50% 45%, transparent 15%, var(--bg) 82%), linear-gradient(180deg, var(--bg) 0%, transparent 18%, transparent 82%, var(--bg) 100%)",
+              }}
+            />
+          </div>
         </div>
       )}
       {/* Sticky Order Mode Sub-Bar inside Timeline */}
-      <div className="sticky top-20 z-30 mb-10 flex flex-wrap items-center justify-center gap-2">
+      <div className="sticky top-20 z-30 mb-10 flex items-center justify-center">
         <div
           role="group"
           aria-label="Timeline watch order"
-          className="inline-flex flex-wrap items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface)]/95 p-1 backdrop-blur-xl shadow-lg"
+          className="inline-flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] p-1"
+          style={{ boxShadow: "var(--pill-shadow)" }}
         >
           {(["release", "chronological", "essential", "character"] as const).map(
             (mode) => (
@@ -328,7 +380,7 @@ export function SacredTimeline({
                 key={mode}
                 type="button"
                 onClick={() => setOrderMode(mode)}
-                className={`rounded-full px-3.5 py-1.5 text-[14px] font-medium capitalize transition-colors cursor-pointer ${orderMode === mode
+                className={`shrink-0 rounded-full px-2.5 sm:px-3.5 py-1 sm:py-1.5 text-[12px] sm:text-[14px] font-medium capitalize transition-colors cursor-pointer ${orderMode === mode
                   ? "bg-[var(--accent)] text-white"
                   : "text-[var(--muted)] hover:text-[var(--text)]"
                   }`}
@@ -376,8 +428,7 @@ export function SacredTimeline({
       <div className="relative z-10 space-y-16 sm:space-y-24 pt-6">
         {groupedPhases.map(({ phase, items }) => {
           const meta = PHASE_ACCENTS[phase];
-          const phaseColor =
-            theme === "dark-cosmic" ? meta.darkAccent : meta.lightAccent;
+          const phaseColor = `var(--phase-${phase})`;
 
           const flagship =
             catalog.find((t) => t.id === FLAGSHIP_BY_PHASE[phase]) ?? items[0];
@@ -448,9 +499,9 @@ export function SacredTimeline({
                             borderColor: phaseColor,
                             backgroundColor: isWatched
                               ? phaseColor
-                              : "var(--bg)",
+                              : "var(--card-solid)",
                             boxShadow: isSelected
-                              ? `0 0 8px 0px ${meta.glow}`
+                              ? `0 0 8px 0px ${phaseColor}`
                               : "none",
                           }}
                         />
@@ -476,16 +527,20 @@ export function SacredTimeline({
                               onSelectTitle(item);
                             }
                           }}
-                          className={`group relative overflow-hidden flex items-center gap-4 rounded-2xl border p-3.5 sm:p-4 transition-colors duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 ${isSnapped ? "opacity-25 scale-[0.97]" : ""
+                          className={`group relative overflow-hidden flex items-center gap-4 rounded-2xl border p-3.5 sm:p-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--holo-text)] ${isSnapped ? "opacity-25 scale-[0.97]" : ""
                             } ${isSelected
-                              ? "border-cyan-300/60 bg-[var(--surface-elevated)] shadow-[0_0_24px_-12px_var(--holo)]"
+                              ? "border-[var(--holo-text)] bg-[var(--surface-elevated)] shadow-[0_14px_32px_-12px_var(--holo)]"
                               : "border-[var(--border)] bg-[var(--card-solid)] hover:border-[var(--accent)]"
                             }`}
+                          style={{
+                            boxShadow: isSelected ? undefined : "var(--card-shadow)",
+                          }}
                         >
                           {item.backdropUrl && (
                             <div
                               aria-hidden="true"
-                              className="pointer-events-none absolute inset-0 opacity-[0.12] group-hover:opacity-[0.26] transition-opacity duration-500"
+                              className="pointer-events-none absolute inset-0 transition-opacity duration-300 group-hover:opacity-20"
+                              style={{ opacity: "var(--card-backdrop-op)" }}
                             >
                               <Image
                                 src={item.backdropUrl}
@@ -495,7 +550,7 @@ export function SacredTimeline({
                                 loading="lazy"
                                 className="object-cover object-center"
                               />
-                              <div className="absolute inset-0 bg-gradient-to-r from-[var(--bg)] via-[var(--bg)]/80 to-transparent" />
+                              <div className="absolute inset-0 bg-gradient-to-r from-[var(--card-solid)] via-[var(--card-solid)]/85 to-transparent" />
                             </div>
                           )}
                           <div className="relative z-10 w-16 sm:w-20 shrink-0">
@@ -583,10 +638,11 @@ export function SacredTimeline({
               type="button"
               onClick={() => setXmenOpen((o) => !o)}
               aria-expanded={xmenOpen}
-              className="w-full flex items-center justify-between rounded-2xl border border-amber-400/35 bg-[var(--surface)] px-6 py-4 text-left hover:border-amber-400 transition-colors cursor-pointer"
+              className="w-full flex items-center justify-between rounded-2xl border border-amber-500/35 bg-[var(--card-solid)] px-6 py-4 text-left hover:border-amber-500 transition-colors cursor-pointer"
+              style={{ boxShadow: "var(--card-shadow)" }}
             >
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-amber-400">
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--warn-text)]">
                   Parallel Universe · {xmenTitles.length} Films &amp; Series
                 </p>
                 <p className="mt-1 font-display text-2xl uppercase text-[var(--text)]">
@@ -594,7 +650,7 @@ export function SacredTimeline({
                 </p>
               </div>
               <ChevronDown
-                className={`h-5 w-5 text-amber-400 transition-transform duration-300 ${xmenOpen ? "rotate-180" : ""
+                className={`h-5 w-5 text-[var(--warn-text)] transition-transform duration-300 ${xmenOpen ? "rotate-180" : ""
                   }`}
               />
             </button>
@@ -742,8 +798,7 @@ export function SacredTimeline({
           const group = groupedPhases.find((g) => g.phase === openPhase);
           const meta = PHASE_ACCENTS[openPhase];
           if (!group || !meta) return null;
-          const phaseColor =
-            theme === "dark-cosmic" ? meta.darkAccent : meta.lightAccent;
+          const phaseColor = `var(--phase-${openPhase})`;
           const watchedInPhase = mounted
             ? group.items.filter((t) => progressById[t.id]?.watched).length
             : 0;

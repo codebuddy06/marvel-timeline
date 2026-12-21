@@ -289,10 +289,10 @@ export function FanExtrasSection({ catalog }: { catalog: EnrichedMcuTitle[] }) {
   return (
     <section
       id="fan-extras"
-      className="mx-auto w-full max-w-6xl px-5 sm:px-10 py-20 border-t border-[var(--border)] space-y-16"
+      className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-10 py-20 border-t border-[var(--border)] space-y-16"
     >
       {/* S-F + Dump Tier-List Maker */}
-      <div className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8 space-y-5">
+      <div className="rounded-3xl border border-[var(--border)] bg-[var(--card-solid)] p-6 sm:p-8 space-y-5 shadow-[0_14px_36px_-18px_rgba(15,23,42,0.14)]">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--accent)]">
@@ -316,8 +316,8 @@ export function FanExtrasSection({ catalog }: { catalog: EnrichedMcuTitle[] }) {
                     t.key === "DUMP" ? "px-2" : "w-6"
                   } ${
                     activeTierBrush === t.key
-                      ? "ring-2 ring-white text-black"
-                      : "opacity-75 text-black"
+                      ? "ring-2 ring-[var(--text)] ring-offset-1 ring-offset-[var(--bg)] text-black"
+                      : "opacity-80 hover:opacity-100 text-black"
                   }`}
                   style={{ backgroundColor: t.color }}
                 >
@@ -385,10 +385,10 @@ export function FanExtrasSection({ catalog }: { catalog: EnrichedMcuTitle[] }) {
                     ? `0 0 28px -6px ${tier.color}88`
                     : undefined,
                   background: isAttracted
-                    ? `linear-gradient(90deg, ${tier.color}26 0%, ${tier.color}0d 55%, rgba(16,18,26,0.75) 100%)`
+                    ? `linear-gradient(90deg, ${tier.color}28 0%, ${tier.color}0e 55%, var(--surface-elevated) 100%)`
                     : undefined,
                 }}
-                className={`flex items-stretch rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)]/60 overflow-hidden min-h-[68px] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] origin-center ${
+                className={`flex items-stretch rounded-xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden min-h-[68px] transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] origin-center ${
                   isAttracted
                     ? "scale-[1.018] -translate-y-0.5 z-10"
                     : isOtherDimmed
@@ -468,10 +468,10 @@ export function FanExtrasSection({ catalog }: { catalog: EnrichedMcuTitle[] }) {
                         }}
                         className={`group relative w-14 sm:w-16 shrink-0 rounded-lg overflow-hidden cursor-grab active:cursor-grabbing ring-1 transition-transform duration-150 ${
                           isCardTarget
-                            ? "scale-110 -translate-y-1 ring-2 ring-white z-20"
+                            ? "scale-110 -translate-y-1 ring-2 ring-[var(--text)] z-20"
                             : isBeingDragged
-                              ? "opacity-40 scale-95 ring-white/10"
-                              : "ring-white/10"
+                              ? "opacity-40 scale-95 ring-[var(--border)]"
+                              : "ring-[var(--border)]"
                         }`}
                       >
                         <PosterArt title={item} compact watched />

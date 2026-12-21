@@ -91,7 +91,7 @@ export function HomeExperience({
 
       <WatchTrackerHud catalog={catalog} onSelectTitle={setSelectedTitle} />
 
-      <main className="flex-1">
+      <main className="relative z-10 flex-1">
         <HeroSection
           ready={preloaderDone}
           catalog={catalog}

@@ -25,13 +25,19 @@ export function Navbar({ watchedTotalIds, totalCatalogCount }: NavbarProps) {
     () => false
   );
 
-  const isDark = theme === "dark-cosmic";
+  const isDark = !mounted || theme === "dark-cosmic";
   const watchedCount = mounted
     ? watchedTotalIds.filter((id) => progressById[id]?.watched).length
     : 0;
 
   return (
-    <header className="fixed top-0 inset-x-0 z-40 h-[4.5vh] sm:h-[6vh] min-h-[44px] flex items-center bg-black/80 backdrop-blur-md border-b border-white/10 px-4 sm:px-8">
+    <header
+      className={`fixed top-0 inset-x-0 z-40 h-[4.5vh] sm:h-[6vh] min-h-[44px] flex items-center border-b px-4 sm:px-8 ${
+        isDark
+          ? "bg-black/82 border-white/10 text-white"
+          : "bg-white/92 border-slate-900/10 text-slate-900 shadow-[0_1px_12px_rgba(15,23,42,0.06)]"
+      }`}
+    >
       <nav
         aria-label="Primary navigation"
         className="mx-auto w-full max-w-7xl flex items-center justify-between gap-4"
@@ -44,7 +50,11 @@ export function Navbar({ watchedTotalIds, totalCatalogCount }: NavbarProps) {
           }}
           className="flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-sm pr-2"
         >
-          <span className="font-display text-lg sm:text-xl uppercase tracking-wide text-white">
+          <span
+            className={`font-display text-lg sm:text-xl uppercase tracking-wide ${
+              isDark ? "text-white" : "text-slate-950"
+            }`}
+          >
             Multiverse
           </span>
           <span className="font-serif-italic text-xl sm:text-2xl text-[var(--accent)]">
@@ -52,25 +62,35 @@ export function Navbar({ watchedTotalIds, totalCatalogCount }: NavbarProps) {
           </span>
         </a>
 
-        <div className="hidden md:flex items-center gap-8 text-[15px] font-medium text-white/80">
+        <div
+          className={`hidden md:flex items-center gap-8 text-[15px] font-medium ${
+            isDark ? "text-white/80" : "text-slate-600"
+          }`}
+        >
           <button
             type="button"
             onClick={() => scrollTo("#sacred-timeline", -72)}
-            className="hover:text-white transition-colors cursor-pointer"
+            className={`transition-colors cursor-pointer ${
+              isDark ? "hover:text-white" : "hover:text-slate-950"
+            }`}
           >
             Timeline
           </button>
           <button
             type="button"
             onClick={() => scrollTo("#road-to-doomsday", -72)}
-            className="hover:text-white transition-colors cursor-pointer"
+            className={`transition-colors cursor-pointer ${
+              isDark ? "hover:text-white" : "hover:text-slate-950"
+            }`}
           >
             Secret Wars
           </button>
           <button
             type="button"
             onClick={() => scrollTo("#fan-extras", -72)}
-            className="hover:text-white transition-colors cursor-pointer"
+            className={`transition-colors cursor-pointer ${
+              isDark ? "hover:text-white" : "hover:text-slate-950"
+            }`}
           >
             Extras
           </button>
@@ -81,7 +101,9 @@ export function Navbar({ watchedTotalIds, totalCatalogCount }: NavbarProps) {
             type="button"
             onClick={() => scrollTo("#my-ratings", -72)}
             title={`${watchedTotalIds.length} MCU · ${totalCatalogCount} total`}
-            className="font-mono text-[13px] font-medium text-white/90 hover:text-[var(--accent)] transition-colors tabular-nums cursor-pointer"
+            className={`font-mono text-[13px] font-medium hover:text-[var(--accent)] transition-colors tabular-nums cursor-pointer ${
+              isDark ? "text-white/90" : "text-slate-800"
+            }`}
           >
             {watchedCount}/{watchedTotalIds.length}
           </button>
@@ -90,7 +112,11 @@ export function Navbar({ watchedTotalIds, totalCatalogCount }: NavbarProps) {
             type="button"
             onClick={toggleTheme}
             aria-label={`Switch to ${isDark ? "Bright Glow" : "Dark Cosmic"} theme`}
-            className="relative flex items-center rounded-full border border-white/15 bg-white/5 p-0.5 text-xs text-white transition-colors hover:border-[var(--accent)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            className={`relative flex items-center rounded-full border p-0.5 text-xs transition-colors hover:border-[var(--accent)] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
+              isDark
+                ? "border-white/15 bg-white/5 text-white"
+                : "border-slate-900/15 bg-slate-900/[0.06] text-slate-800"
+            }`}
           >
             <span className="relative grid h-5 w-10 grid-cols-2 items-center rounded-full p-0.5">
               <motion.span
@@ -104,14 +130,18 @@ export function Navbar({ watchedTotalIds, totalCatalogCount }: NavbarProps) {
               <span className="relative z-10 grid place-items-center">
                 <Moon
                   className={`h-3 w-3 ${
-                    isDark ? "text-white" : "text-white/50"
+                    isDark
+                      ? "text-white"
+                      : "text-slate-500"
                   }`}
                 />
               </span>
               <span className="relative z-10 grid place-items-center">
                 <Sun
                   className={`h-3 w-3 ${
-                    !isDark ? "text-white" : "text-white/50"
+                    !isDark
+                      ? "text-white"
+                      : "text-white/50"
                   }`}
                 />
               </span>

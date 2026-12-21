@@ -65,7 +65,7 @@ export function RotatingHeroHeadline({
         ))}
 
         {/* Active animated headline */}
-        <div className="col-start-1 row-start-1 font-display uppercase tracking-tight text-[clamp(2.1rem,8.2vw,3.25rem)] sm:text-[clamp(3.25rem,min(8.5vw,14.5vh),9rem)] text-white leading-[0.9]">
+        <div className="col-start-1 row-start-1 font-display uppercase tracking-tight text-[clamp(2.1rem,8.2vw,3.25rem)] sm:text-[clamp(3.25rem,min(8.5vw,14.5vh),9rem)] text-[var(--text)] leading-[0.9]">
           <div className="overflow-hidden">
             <span
               ref={line1Ref}
@@ -106,7 +106,7 @@ export function RotatingHeroHeadline({
             type="button"
             aria-label="Previous headline"
             onClick={onPrev}
-            className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-white/10 text-white/80 hover:bg-white/20 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] cursor-pointer"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[var(--surface-elevated)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] cursor-pointer"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
           </button>
@@ -120,7 +120,7 @@ export function RotatingHeroHeadline({
                 : "Pause rotating headlines"
             }
             onClick={onTogglePause}
-            className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-white/10 text-white/80 hover:bg-white/20 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] cursor-pointer"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[var(--surface-elevated)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] cursor-pointer"
           >
             {isManuallyPaused ? (
               <Play className="h-3.5 w-3.5 fill-current" />
@@ -133,7 +133,7 @@ export function RotatingHeroHeadline({
             type="button"
             aria-label="Next headline"
             onClick={onNext}
-            className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-white/10 text-white/80 hover:bg-white/20 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] cursor-pointer"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[var(--surface-elevated)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] cursor-pointer"
           >
             <ChevronRight className="h-3.5 w-3.5" />
           </button>

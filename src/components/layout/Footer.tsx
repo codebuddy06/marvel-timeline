@@ -12,7 +12,7 @@ export function Footer() {
   const toggleSound = useWatchStore((s) => s.toggleSound);
 
   return (
-    <footer className="relative border-t border-[var(--border)] bg-[var(--surface)] px-5 sm:px-10 py-12">
+    <footer className="relative z-10 border-t border-[var(--border)] bg-[var(--surface-elevated)] px-5 sm:px-10 py-12">
       <div className="mx-auto max-w-6xl flex flex-col gap-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div>

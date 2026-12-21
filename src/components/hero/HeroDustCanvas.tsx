@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
+import { useWatchStore } from "@/store/useWatchStore";
 
 interface DustMote {
   x: number;
@@ -56,6 +57,7 @@ export function HeroDustCanvas() {
         return;
       }
       ctx.clearRect(0, 0, width, height);
+      const isLight = useWatchStore.getState().theme === "bright-glow";
       for (const m of motes) {
         m.x += m.vx;
         m.y += m.vy;
@@ -67,12 +69,16 @@ export function HeroDustCanvas() {
         if (m.x > width + 10) m.x = -10;
 
         if (m.blurred) {
-          ctx.fillStyle = `rgba(180, 215, 255, ${m.alpha * 0.35})`;
+          ctx.fillStyle = isLight
+            ? `rgba(217, 119, 6, ${m.alpha * 0.25})`
+            : `rgba(180, 215, 255, ${m.alpha * 0.35})`;
           ctx.beginPath();
           ctx.arc(m.x, m.y, m.r * 2.2, 0, Math.PI * 2);
           ctx.fill();
         }
-        ctx.fillStyle = `rgba(240, 232, 220, ${m.alpha})`;
+        ctx.fillStyle = isLight
+          ? `rgba(15, 23, 42, ${m.alpha * 0.26})`
+          : `rgba(240, 232, 220, ${m.alpha})`;
         ctx.beginPath();
         ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
         ctx.fill();

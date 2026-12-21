@@ -57,10 +57,10 @@ export const PHASE_THEMES: PhaseTheme[] = [
       glow: "rgba(239, 68, 68, 0.45)",
     },
     bright: {
-      bg: "#fdf6f4",
-      accent: "#dc2626",
+      bg: "#fdf4f4",
+      accent: "#c8232c",
       accentSecondary: "#d97706",
-      glow: "rgba(220, 38, 38, 0.25)",
+      glow: "rgba(200, 35, 44, 0.22)",
     },
   },
   {
@@ -87,10 +87,10 @@ export const PHASE_THEMES: PhaseTheme[] = [
       glow: "rgba(56, 189, 248, 0.45)",
     },
     bright: {
-      bg: "#f2f8fd",
-      accent: "#0284c7",
-      accentSecondary: "#2563eb",
-      glow: "rgba(2, 132, 199, 0.24)",
+      bg: "#f2f7fd",
+      accent: "#0369a1",
+      accentSecondary: "#4f46e5",
+      glow: "rgba(3, 105, 161, 0.22)",
     },
   },
   {
@@ -117,10 +117,10 @@ export const PHASE_THEMES: PhaseTheme[] = [
       glow: "rgba(168, 85, 247, 0.48)",
     },
     bright: {
-      bg: "#f7f3fd",
-      accent: "#9333ea",
-      accentSecondary: "#6d28d9",
-      glow: "rgba(147, 51, 234, 0.24)",
+      bg: "#f6f3fd",
+      accent: "#6d28d9",
+      accentSecondary: "#c026d3",
+      glow: "rgba(109, 40, 217, 0.22)",
     },
   },
   {
@@ -147,10 +147,10 @@ export const PHASE_THEMES: PhaseTheme[] = [
       glow: "rgba(20, 184, 166, 0.45)",
     },
     bright: {
-      bg: "#f1fbf9",
-      accent: "#0d9488",
-      accentSecondary: "#0891b2",
-      glow: "rgba(13, 148, 136, 0.24)",
+      bg: "#f0fbf8",
+      accent: "#0f766e",
+      accentSecondary: "#0284c7",
+      glow: "rgba(15, 118, 110, 0.22)",
     },
   },
   {
@@ -177,10 +177,10 @@ export const PHASE_THEMES: PhaseTheme[] = [
       glow: "rgba(249, 115, 22, 0.48)",
     },
     bright: {
-      bg: "#fef7f0",
-      accent: "#ea580c",
+      bg: "#fff7f0",
+      accent: "#c2410c",
       accentSecondary: "#d97706",
-      glow: "rgba(234, 88, 12, 0.25)",
+      glow: "rgba(194, 65, 12, 0.22)",
     },
   },
   {
@@ -207,10 +207,10 @@ export const PHASE_THEMES: PhaseTheme[] = [
       glow: "rgba(236, 72, 153, 0.55)",
     },
     bright: {
-      bg: "#fdf2f8",
-      accent: "#db2777",
-      accentSecondary: "#be185d",
-      glow: "rgba(219, 39, 119, 0.26)",
+      bg: "#fdf2f7",
+      accent: "#be185d",
+      accentSecondary: "#4f46e5",
+      glow: "rgba(190, 24, 93, 0.22)",
     },
   },
 ];

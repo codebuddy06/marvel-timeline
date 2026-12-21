@@ -3,9 +3,9 @@
 :root,
 [data-theme="dark-cosmic"] {
   --bg: #07070a;
-  --surface: rgba(14, 15, 21, 0.88);
-  --surface-elevated: rgba(20, 22, 30, 0.96);
-  --card-solid: rgba(14, 15, 21, 0.94);
+  --surface: rgba(14, 15, 21, 0.90);
+  --surface-elevated: rgba(20, 22, 30, 0.97);
+  --card-solid: rgba(14, 15, 21, 0.95);
   --text: #f4f2ed;
   --muted: #b8bbc8;
   --border: rgba(255, 255, 255, 0.11);
@@ -13,28 +13,50 @@
   --accent-secondary: #d4a34a;
   --glow: rgba(217, 56, 41, 0.28);
   --phase-tint: rgba(217, 56, 41, 0.08);
+  --phase-tint-2: rgba(212, 163, 74, 0.06);
   --holo: rgba(94, 212, 232, 0.38);
   --holo-text: #7dd3fc;
   --watched-text: #6ee7b7;
+  --warn-text: #fbbf24;
+  --phase-1: #c83e37;
+  --phase-2: #3b82c4;
+  --phase-3: #8b5cf6;
+  --phase-4: #14b8a6;
+  --phase-5: #d97724;
+  --phase-6: #db2777;
+  --card-shadow: none;
+  --card-backdrop-op: 0.12;
+  --pill-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.45);
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
   color-scheme: dark;
 }
 
 [data-theme="bright-glow"] {
-  --bg: #f4f2ec;
-  --surface: rgba(255, 255, 255, 0.88);
-  --surface-elevated: rgba(255, 255, 255, 0.96);
-  --card-solid: rgba(255, 255, 255, 0.94);
-  --text: #121318;
-  --muted: #454856;
-  --border: rgba(18, 19, 24, 0.12);
-  --accent: #b3332d;
-  --accent-secondary: #9a6515;
-  --glow: rgba(179, 51, 45, 0.18);
-  --phase-tint: rgba(179, 51, 45, 0.08);
-  --holo: rgba(14, 116, 144, 0.28);
-  --holo-text: #0e7490;
+  --bg: #f6f7fb;
+  --surface: rgba(255, 255, 255, 0.92);
+  --surface-elevated: #ffffff;
+  --card-solid: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: rgba(15, 23, 42, 0.10);
+  --accent: #c8232c;
+  --accent-secondary: #d97706;
+  --glow: rgba(200, 35, 44, 0.22);
+  --phase-tint: rgba(200, 35, 44, 0.09);
+  --phase-tint-2: rgba(217, 119, 6, 0.07);
+  --holo: rgba(3, 105, 161, 0.24);
+  --holo-text: #0369a1;
   --watched-text: #047857;
+  --warn-text: #b45309;
+  --phase-1: #c8232c;
+  --phase-2: #0369a1;
+  --phase-3: #6d28d9;
+  --phase-4: #0f766e;
+  --phase-5: #c2410c;
+  --phase-6: #be185d;
+  --card-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.12);
+  --card-backdrop-op: 0.07;
+  --pill-shadow: 0 10px 28px -10px rgba(15, 23, 42, 0.16);
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
   color-scheme: light;
 }
@@ -65,10 +87,17 @@ body {
   font-size: 16px;
   line-height: 1.6;
   overflow-x: clip;
-  transition: background-color 600ms var(--ease-expo), color 450ms var(--ease-expo);
+  transition: background-color 280ms ease-out, color 220ms ease-out;
 }
 
-/* GPU-composited ambient layer instead of background-attachment: fixed repainting on scroll */
+/* Freeze child CSS transitions for 2 frames on theme switch to eliminate 500+ node cascade stutter */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
+
+/* GPU-composited dual-tone ambient glow layer */
 body::before {
   content: "";
   position: fixed;
@@ -78,7 +107,7 @@ body::before {
   transform: translateZ(0);
   background-image:
     radial-gradient(ellipse 80% 55% at 50% 0%, var(--phase-tint), transparent 70%),
-    radial-gradient(ellipse 65% 50% at 85% 85%, var(--phase-tint), transparent 72%);
+    radial-gradient(ellipse 68% 52% at 88% 85%, var(--phase-tint-2), transparent 72%);
 }
 
 .font-display {
@@ -92,33 +121,15 @@ body::before {
   font-weight: 400;
 }
 
-@keyframes grain-step {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-
-  25% {
-    transform: translate3d(-2%, 2%, 0);
-  }
-
-  50% {
-    transform: translate3d(2%, -1%, 0);
-  }
-
-  75% {
-    transform: translate3d(-1%, -2%, 0);
-  }
-
-  100% {
-    transform: translate3d(1%, 1%, 0);
-  }
+/* Lightweight subtle micro-texture in Dark Cosmic; disabled in Bright Glow for crisp clarity & 60fps */
+.film-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.25) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+  opacity: 0.032;
 }
 
-.film-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
-  opacity: 0.05;
-  mix-blend-mode: overlay;
-  animation: grain-step 0.33s steps(4) infinite;
+[data-theme="bright-glow"] .film-grain {
+  display: none;
 }
 
 @keyframes ken-burns-slow {
@@ -137,8 +148,14 @@ body::before {
 
 .cinema-vignette {
   background: radial-gradient(ellipse 88% 82% at 50% 45%,
-      transparent 52%,
-      rgba(0, 0, 0, 0.34) 100%);
+      transparent 55%,
+      rgba(0, 0, 0, 0.32) 100%);
+}
+
+[data-theme="bright-glow"] .cinema-vignette {
+  background: radial-gradient(ellipse 92% 88% at 50% 45%,
+      transparent 66%,
+      var(--phase-tint-2) 100%);
 }
 
 .timeline-node-card {

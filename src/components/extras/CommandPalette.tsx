@@ -156,7 +156,7 @@ export function CommandPalette({
                       setOpen(false);
                       scrollTo("#sacred-timeline", -48);
                     }}
-                    className="w-full flex items-center justify-between rounded-xl px-3 py-2 text-left text-sm text-[var(--text)] hover:bg-white/[0.06] cursor-pointer"
+                    className="w-full flex items-center justify-between rounded-xl px-3 py-2 text-left text-sm text-[var(--text)] hover:bg-[var(--accent)]/10 cursor-pointer"
                   >
                     <span>{item.title}</span>
                     <span className="font-mono text-[10px] text-[var(--muted)]">
@@ -179,7 +179,7 @@ export function CommandPalette({
                         setOpen(false);
                         scrollTo(jump.target, -48);
                       }}
-                      className="w-full flex items-center justify-between rounded-xl px-3 py-2 text-left text-xs font-mono text-[var(--muted)] hover:text-[var(--text)] hover:bg-white/[0.06] cursor-pointer"
+                      className="w-full flex items-center justify-between rounded-xl px-3 py-2 text-left text-xs font-mono text-[var(--muted)] hover:text-[var(--text)] hover:bg-[var(--accent)]/10 cursor-pointer"
                     >
                       <span>{jump.label}</span>
                       <ArrowRight className="h-3.5 w-3.5" />

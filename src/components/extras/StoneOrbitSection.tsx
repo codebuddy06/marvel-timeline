@@ -344,7 +344,7 @@ export function StoneOrbitSection({ catalog }: StoneOrbitSectionProps) {
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-center overflow-hidden select-none"
         >
-          <span className="font-display text-[clamp(4.5rem,17vw,15rem)] leading-none whitespace-nowrap text-white/[0.035]">
+          <span className="font-display text-[clamp(4.5rem,17vw,15rem)] leading-none whitespace-nowrap text-[var(--text)]/[0.045]">
             {activeStone.name}
           </span>
         </div>
@@ -416,7 +416,7 @@ export function StoneOrbitSection({ catalog }: StoneOrbitSectionProps) {
 
             {/* Thin progress bar in stone colour */}
             <div className="space-y-1.5">
-              <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--border)]">
                 <div
                   className="h-full rounded-full transition-all duration-500"
                   style={{
@@ -460,10 +460,10 @@ export function StoneOrbitSection({ catalog }: StoneOrbitSectionProps) {
                   aria-selected={isActive}
                   aria-label={`${stone.name} (${state.status})`}
                   onClick={() => jumpToStone(idx)}
-                  className={`inline-flex items-center gap-2 rounded-[8px] px-3 py-2 text-sm font-medium transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
+                  className={`inline-flex items-center gap-2 rounded-[8px] px-3 py-2 text-sm font-medium border transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
                     isActive
-                      ? "bg-white/14 text-[var(--text)]"
-                      : "bg-white/[0.04] text-[var(--muted)] hover:bg-white/[0.08] hover:text-[var(--text)]"
+                      ? "border-[var(--accent)] bg-[var(--surface-elevated)] text-[var(--text)] shadow-sm"
+                      : "border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:border-[var(--accent)]/50 hover:text-[var(--text)]"
                   }`}
                 >
                   <span
@@ -503,7 +503,7 @@ export function StoneOrbitSection({ catalog }: StoneOrbitSectionProps) {
                       style={{
                         backgroundColor: filled
                           ? stone.colour
-                          : "rgba(255,255,255,0.08)",
+                          : "var(--border)",
                         boxShadow: filled ? `0 0 10px ${stone.colour}` : "none",
                       }}
                     />

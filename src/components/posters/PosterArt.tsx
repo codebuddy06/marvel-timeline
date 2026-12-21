@@ -20,10 +20,10 @@ export function PosterArt({
 
   return (
     <div
-      className={`relative aspect-[2/3] overflow-hidden rounded-lg border border-white/15 select-none transition-all duration-500 ${
+      className={`relative aspect-[2/3] overflow-hidden rounded-lg border border-[var(--border)] select-none transition-[filter,opacity] duration-200 ${
         watched
           ? "saturate-100 brightness-100"
-          : "saturate-[0.42] brightness-[0.8]"
+          : "saturate-[0.45] brightness-[0.84]"
       } ${className}`}
       style={{
         background: `linear-gradient(155deg, ${posterMeta.bgFrom} 0%, ${posterMeta.bgTo} 100%)`,

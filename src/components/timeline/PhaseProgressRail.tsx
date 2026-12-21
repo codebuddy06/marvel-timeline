@@ -133,7 +133,7 @@ export function PhaseProgressRail() {
       aria-label="Page section and phase navigation rail"
       className="group/rail fixed right-4 xl:right-7 top-1/2 -translate-y-1/2 z-30 hidden lg:flex flex-col items-end"
     >
-      <nav className="rounded-2xl border border-[var(--border)] bg-[var(--surface)]/88 px-2 py-2.5 backdrop-blur-xl flex flex-col gap-1 shadow-lg">
+      <nav className="rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)] px-2 py-2.5 flex flex-col gap-1 shadow-[0_12px_30px_-10px_rgba(15,23,42,0.18)]">
         {RAIL_STOPS.map((stop) => {
           const isCurrent = activeId === stop.id;
           return (

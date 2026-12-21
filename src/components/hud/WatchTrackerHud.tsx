@@ -113,7 +113,7 @@ export function WatchTrackerHud({
             onClick={() => setExpanded(true)}
             aria-label={`Watch progress ${stats.pct}%. Expand tracker`}
             title={`${stats.hoursWatched}h watched · ${stats.hoursRemaining}h left`}
-            className="grid h-12 w-12 place-items-center rounded-full border border-[var(--border)] bg-[var(--surface-elevated)]/92 backdrop-blur-2xl shadow-2xl hover:border-[var(--accent)] transition-transform hover:scale-105 cursor-pointer"
+            className="grid h-12 w-12 place-items-center rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] shadow-[0_10px_28px_-8px_rgba(15,23,42,0.22)] hover:border-[var(--accent)] transition-transform hover:scale-105 cursor-pointer"
           >
             <div className="relative h-9 w-9 grid place-items-center">
               <svg className="h-9 w-9 -rotate-90" viewBox="0 0 36 36">
@@ -148,7 +148,7 @@ export function WatchTrackerHud({
             initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="flex items-center gap-3 rounded-full border border-[var(--border)] bg-[var(--surface-elevated)]/92 px-3.5 py-2 backdrop-blur-2xl shadow-2xl"
+            className="flex items-center gap-3 rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-3.5 py-2 shadow-[0_12px_32px_-8px_rgba(15,23,42,0.22)]"
           >
             {/* Progress Ring (click to fold back into circle) */}
             <button

@@ -70,7 +70,7 @@ export function MyRatingsSection({
   return (
     <section
       id="my-ratings"
-      className="mx-auto w-full max-w-6xl px-5 sm:px-10 py-16 border-t border-[var(--border)]"
+      className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-10 py-16 border-t border-[var(--border)]"
     >
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
         <div>

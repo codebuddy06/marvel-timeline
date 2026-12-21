@@ -41,7 +41,7 @@ export function FaqAndDropList() {
   return (
     <section
       id="faq-section"
-      className="mx-auto w-full max-w-6xl px-5 sm:px-10 py-20 border-t border-[var(--border)] grid grid-cols-1 lg:grid-cols-12 gap-12"
+      className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-10 py-20 border-t border-[var(--border)] grid grid-cols-1 lg:grid-cols-12 gap-12"
     >
       {/* Numbered FAQ Accordion */}
       <div className="lg:col-span-7 space-y-6">

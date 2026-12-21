@@ -25,13 +25,13 @@ gsap.registerPlugin(ScrollTrigger);
 
 const emptySubscribe = () => () => {};
 
-const PHASE_TINT_COLORS: Record<number, string> = {
-  1: "#d93829",
-  2: "#3b82c4",
-  3: "#8b5cf6",
-  4: "#14b8a6",
-  5: "#d97724",
-  6: "#db2777",
+const PHASE_TINT_COLORS: Record<number, { dark: string; light: string; secondary: string }> = {
+  1: { dark: "#d93829", light: "#c8232c", secondary: "#d97706" },
+  2: { dark: "#3b82c4", light: "#0369a1", secondary: "#4f46e5" },
+  3: { dark: "#8b5cf6", light: "#6d28d9", secondary: "#c026d3" },
+  4: { dark: "#14b8a6", light: "#0f766e", secondary: "#0284c7" },
+  5: { dark: "#d97724", light: "#c2410c", secondary: "#d97706" },
+  6: { dark: "#db2777", light: "#be185d", secondary: "#4f46e5" },
 };
 
 function formatTimecode(minutes: number): string {
@@ -69,10 +69,12 @@ export function HeroSection({ ready, catalog, onSelectTitle }: HeroSectionProps)
     () => true,
     () => false
   );
+  const theme = useWatchStore((s) => s.theme);
   const progressById = useWatchStore((s) => s.progressById);
   const orderMode = useWatchStore((s) => s.orderMode);
   const characterFilter = useWatchStore((s) => s.characterFilter);
   const { scrollTo, prefersReducedMotion } = useSmoothScroll();
+  const isLight = hasMounted && theme === "bright-glow";
 
   const mcuTitles = useMemo(
     () => catalog.filter((t) => !t.isLegacy && !t.isXMen),
@@ -405,7 +407,8 @@ export function HeroSection({ ready, catalog, onSelectTitle }: HeroSectionProps)
     onSelectTitle?.(movie);
   };
 
-  const phaseTint = PHASE_TINT_COLORS[movie.phase] ?? "#d93829";
+  const phaseCombo = PHASE_TINT_COLORS[movie.phase] ?? PHASE_TINT_COLORS[1];
+  const phaseTint = isLight ? phaseCombo.light : phaseCombo.dark;
   const backdropTransitionMs = prefersReducedMotion ? 300 : 900;
 
   return (
@@ -414,27 +417,13 @@ export function HeroSection({ ready, catalog, onSelectTitle }: HeroSectionProps)
       ref={sectionRef}
       className="relative min-h-[100svh] flex flex-col justify-between overflow-hidden pt-16 sm:pt-20 pb-[calc(max(3.5vh,36px)+24px)] sm:pb-[calc(max(6vh,40px)+24px)] px-5 sm:px-10"
     >
-      {/* Inline SVG Teal-Orange Colour Grade */}
-      <svg className="sr-only" width="0" height="0" aria-hidden="true">
-        <defs>
-          <filter id="teal-orange-grade">
-            <feColorMatrix
-              type="matrix"
-              values="1.12 0.04 -0.06 0 0.02
-                      0.02 1.02 0.04 0 0.00
-                     -0.06 0.06 1.10 0 0.03
-                      0    0    0    1 0"
-            />
-          </filter>
-        </defs>
-      </svg>
-
-      {/* Dual Stacked Backdrop Layers (900ms crossfade + Ken Burns reset) */}
+      {/* Dual Stacked Backdrop Layers (GPU contrast/saturation without heavy SVG filter pass) */}
       <div
         ref={backdropWrapRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden will-change-transform"
-        style={{ filter: "url(#teal-orange-grade)" }}
+        className={`pointer-events-none absolute inset-0 overflow-hidden will-change-transform ${
+          isLight ? "saturate-[1.16] contrast-[1.03]" : "saturate-[1.12] contrast-[1.08]"
+        }`}
       >
         {backdropState.slots.map((slot, idx) => {
           const isActive = backdropState.activeSlot === idx;
@@ -444,7 +433,7 @@ export function HeroSection({ ready, catalog, onSelectTitle }: HeroSectionProps)
               key={`${idx}-${slot.id}-${slot.gen}`}
               className="absolute inset-0 transition-opacity ease-in-out"
               style={{
-                opacity: isActive ? 0.58 : 0,
+                opacity: isActive ? (isLight ? 0.34 : 0.58) : 0,
                 transitionDuration: `${backdropTransitionMs}ms`,
               }}
             >
@@ -462,11 +451,13 @@ export function HeroSection({ ready, catalog, onSelectTitle }: HeroSectionProps)
           );
         })}
 
-        {/* ~8% Movie Phase Tint + Heavy Readability Vignette */}
+        {/* Phase Chromatic Wash + Theme-Matched Readability Veil */}
         <div
-          className="absolute inset-0 transition-colors duration-700"
+          className="absolute inset-0"
           style={{
-            background: `radial-gradient(ellipse 80% 70% at 62% 45%, ${phaseTint}14, transparent 72%), linear-gradient(95deg, rgba(7,7,10,0.92) 12%, rgba(7,7,10,0.58) 58%, rgba(7,7,10,0.82) 100%), linear-gradient(180deg, rgba(7,7,10,0.75) 0%, transparent 25%, transparent 70%, rgba(7,7,10,0.94) 100%)`,
+            background: isLight
+              ? `radial-gradient(ellipse 68% 62% at 72% 46%, ${phaseTint}24 0%, ${phaseCombo.secondary}14 45%, transparent 74%), linear-gradient(95deg, rgba(246,247,251,0.96) 14%, rgba(246,247,251,0.72) 56%, rgba(246,247,251,0.88) 100%), linear-gradient(180deg, rgba(246,247,251,0.78) 0%, transparent 26%, transparent 70%, rgba(246,247,251,0.97) 100%)`
+              : `radial-gradient(ellipse 80% 70% at 62% 45%, ${phaseTint}16, transparent 72%), linear-gradient(95deg, rgba(7,7,10,0.92) 12%, rgba(7,7,10,0.58) 58%, rgba(7,7,10,0.82) 100%), linear-gradient(180deg, rgba(7,7,10,0.75) 0%, transparent 25%, transparent 70%, rgba(7,7,10,0.94) 100%)`,
           }}
         />
       </div>
@@ -474,15 +465,18 @@ export function HeroSection({ ready, catalog, onSelectTitle }: HeroSectionProps)
       {/* Depth-of-field dust particles */}
       <HeroDustCanvas />
 
-      {/* Horizontal Anamorphic Blue-White Lens-Flare Streak (behind headline) */}
+      {/* Horizontal Anamorphic Light-Flare Streak */}
       <div
         ref={flareRef}
         aria-hidden="true"
         className="pointer-events-none absolute top-[34%] left-0 right-0 h-[1px] z-10 opacity-0"
         style={{
-          background:
-            "linear-gradient(90deg, transparent 0%, rgba(125,211,252,0.7) 35%, rgba(240,249,255,1) 50%, rgba(125,211,252,0.7) 65%, transparent 100%)",
-          boxShadow: "0 0 18px 2px rgba(125,211,252,0.35)",
+          background: isLight
+            ? `linear-gradient(90deg, transparent 0%, ${phaseTint}66 35%, ${phaseCombo.secondary}aa 50%, ${phaseTint}66 65%, transparent 100%)`
+            : "linear-gradient(90deg, transparent 0%, rgba(125,211,252,0.7) 35%, rgba(240,249,255,1) 50%, rgba(125,211,252,0.7) 65%, transparent 100%)",
+          boxShadow: isLight
+            ? `0 0 18px 2px ${phaseTint}35`
+            : "0 0 18px 2px rgba(125,211,252,0.35)",
         }}
       />
 
@@ -501,17 +495,23 @@ export function HeroSection({ ready, catalog, onSelectTitle }: HeroSectionProps)
             registerElements={registerElements}
           />
 
-          <p className="text-base sm:text-lg font-medium text-white">
+          <p className="text-base sm:text-lg font-medium text-[var(--text)]">
             Every Marvel story in one cut.
           </p>
 
-          <p className="max-w-xl text-sm sm:text-base leading-snug sm:leading-relaxed text-[#c9ccd6]">
+          <p className="max-w-xl text-sm sm:text-base leading-snug sm:leading-relaxed text-[var(--muted)]">
             Every film, series and special in the right order. Mark what
             you&apos;ve watched and we&apos;ll plan the rest.
           </p>
 
           {/* Live Data Chip */}
-          <div className="inline-flex items-center rounded-md bg-white/10 px-3 py-1.5 font-mono text-[13px] sm:text-[14px] text-white tabular-nums backdrop-blur-sm">
+          <div
+            className={`inline-flex items-center rounded-md border px-3 py-1.5 font-mono text-[13px] sm:text-[14px] tabular-nums ${
+              isLight
+                ? "border-slate-900/12 bg-white/85 text-slate-900 shadow-sm"
+                : "border-white/10 bg-white/10 text-white"
+            }`}
+          >
             {doomsdayDays > 0
               ? `Doomsday in ${doomsdayDays} days · you've watched ${watchedCount} of ${mcuTitles.length}`
               : heroLineContext.nextTitle && heroLineContext.nextN
@@ -524,7 +524,11 @@ export function HeroSection({ ready, catalog, onSelectTitle }: HeroSectionProps)
               <button
                 type="button"
                 onClick={() => scrollTo("#sacred-timeline", -72)}
-                className="inline-flex items-center gap-2.5 rounded-lg bg-white px-5 py-3 text-[14px] sm:text-[15px] font-medium text-[#07070a] transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
+                className={`inline-flex items-center gap-2.5 rounded-lg px-5 py-3 text-[14px] sm:text-[15px] font-medium transition-transform duration-300 hover:scale-[1.03] active:scale-[0.98] cursor-pointer ${
+                  isLight
+                    ? "bg-slate-900 text-white shadow-[0_10px_24px_-8px_rgba(15,23,42,0.4)] hover:bg-slate-800"
+                    : "bg-white text-[#07070a]"
+                }`}
               >
                 <Play className="h-4 w-4 fill-current" />
                 <span>Continue: {nextUnwatched.title}</span>
@@ -534,7 +538,11 @@ export function HeroSection({ ready, catalog, onSelectTitle }: HeroSectionProps)
             <button
               type="button"
               onClick={() => scrollTo("#road-to-doomsday", -72)}
-              className="inline-flex items-center gap-2 rounded-lg bg-white/12 px-5 py-3 text-[14px] sm:text-[15px] font-medium text-white transition-colors hover:bg-white/20 cursor-pointer"
+              className={`inline-flex items-center gap-2 rounded-lg border px-5 py-3 text-[14px] sm:text-[15px] font-medium transition-colors cursor-pointer ${
+                isLight
+                  ? "border-slate-900/15 bg-white/90 text-slate-900 hover:border-[var(--accent)] hover:bg-white shadow-sm"
+                  : "border-transparent bg-white/12 text-white hover:bg-white/20"
+              }`}
             >
               {doomsdayDays > 0 ? "Road to Doomsday" : "Road to Secret Wars"}
             </button>
@@ -561,7 +569,13 @@ export function HeroSection({ ready, catalog, onSelectTitle }: HeroSectionProps)
                 transform: `perspective(900px) rotateX(${posterTilt.rx}deg) rotateY(${posterTilt.ry}deg)`,
               }}
             >
-              <div className="relative aspect-[2/3] w-full overflow-hidden rounded-[8px] bg-[#111218] shadow-[0_30px_50px_-15px_rgba(0,0,0,0.85)]">
+              <div
+                className={`relative aspect-[2/3] w-full overflow-hidden rounded-[8px] ${
+                  isLight
+                    ? "bg-white ring-1 ring-slate-900/10 shadow-[0_24px_45px_-16px_rgba(15,23,42,0.28)]"
+                    : "bg-[#111218] shadow-[0_30px_50px_-15px_rgba(0,0,0,0.85)]"
+                }`}
+              >
                 {movie.posterUrl && failedPosterId !== movie.id ? (
                   <Image
                     src={movie.posterUrl}
@@ -578,7 +592,7 @@ export function HeroSection({ ready, catalog, onSelectTitle }: HeroSectionProps)
 
                 {/* Corner badge for @nextUnwatched or pre-release @doomsday */}
                 {badgeText && (
-                  <span className="absolute top-3 left-3 z-10 rounded-md bg-black/75 px-2.5 py-1 font-mono text-[12px] font-medium text-white backdrop-blur-md border border-white/15">
+                  <span className="absolute top-3 left-3 z-10 rounded-md bg-slate-950/82 px-2.5 py-1 font-mono text-[12px] font-medium text-white border border-white/15">
                     {badgeText}
                   </span>
                 )}
@@ -599,12 +613,14 @@ export function HeroSection({ ready, catalog, onSelectTitle }: HeroSectionProps)
               {/* Soft Floor Shadow */}
               <div
                 aria-hidden="true"
-                className="mx-auto mt-3 h-3 w-4/5 rounded-full bg-black/70 blur-md"
+                className={`mx-auto mt-3 h-3 w-4/5 rounded-full blur-md ${
+                  isLight ? "bg-slate-900/20" : "bg-black/70"
+                }`}
               />
             </button>
           </div>
 
-          <p className="mt-1.5 max-w-[min(58vw,260px)] lg:max-w-[clamp(280px,23.5vw,460px)] truncate font-mono text-[14px] text-[#c9ccd6] tabular-nums">
+          <p className="mt-1.5 max-w-[min(58vw,260px)] lg:max-w-[clamp(280px,23.5vw,460px)] truncate font-mono text-[14px] text-[var(--muted)] tabular-nums">
             {movie.title} · {movie.year} · Phase {movie.phase}
           </p>
         </div>
@@ -616,21 +632,35 @@ export function HeroSection({ ready, catalog, onSelectTitle }: HeroSectionProps)
       {/* Bottom Cinema Bar (retracting on scroll) */}
       <div
         ref={bottomBarRef}
-        className="fixed bottom-0 inset-x-0 z-30 h-[36px] sm:h-[6vh] min-h-[36px] sm:min-h-[40px] flex items-center bg-black/85 border-t border-white/10 px-4 sm:px-8"
+        className={`fixed bottom-0 inset-x-0 z-30 h-[36px] sm:h-[6vh] min-h-[36px] sm:min-h-[40px] flex items-center border-t px-4 sm:px-8 ${
+          isLight
+            ? "bg-white/92 border-slate-900/10 text-slate-800 shadow-[0_-1px_12px_rgba(15,23,42,0.05)]"
+            : "bg-black/85 border-white/10 text-white/85"
+        }`}
       >
-        <div className="mx-auto w-full max-w-[1400px] flex items-center justify-between text-[13px] sm:text-[14px] text-white/85">
+        <div
+          className={`mx-auto w-full max-w-[1400px] flex items-center justify-between text-[13px] sm:text-[14px] ${
+            isLight ? "text-slate-800" : "text-white/85"
+          }`}
+        >
           <span ref={timecodeRef} className="font-mono tabular-nums">
             00:00:00:00
           </span>
 
-          <span className="font-mono tabular-nums text-white/75">
+          <span
+            className={`font-mono tabular-nums ${
+              isLight ? "text-slate-600" : "text-white/75"
+            }`}
+          >
             {mcuTitles.length} MCU · {catalog.length} total
           </span>
 
           <button
             type="button"
             onClick={() => scrollTo("#sacred-timeline", -72)}
-            className="inline-flex items-center gap-1.5 text-white hover:text-[var(--accent)] transition-colors cursor-pointer"
+            className={`inline-flex items-center gap-1.5 hover:text-[var(--accent)] transition-colors cursor-pointer ${
+              isLight ? "text-slate-900" : "text-white"
+            }`}
           >
             <span>Scroll</span>
             <ArrowDown className="h-4 w-4" />
