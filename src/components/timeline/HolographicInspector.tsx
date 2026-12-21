@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -50,7 +50,61 @@ export function HolographicInspector({
   const setRating = useWatchStore((s) => s.setRating);
   const incrementRewatch = useWatchStore((s) => s.incrementRewatch);
   const toggleCreditsSeen = useWatchStore((s) => s.toggleCreditsSeen);
+  const panelRef = useRef<HTMLElement | null>(null);
+  const pointerStartRef = useRef<{
+    x: number;
+    y: number;
+    startedInside: boolean;
+  } | null>(null);
   const { scrollTo, prefersReducedMotion } = useSmoothScroll();
+
+  useEffect(() => {
+    if (!title) return;
+
+    const handlePointerDown = (e: PointerEvent) => {
+      const target = e.target as Node | null;
+      pointerStartRef.current = {
+        x: e.clientX,
+        y: e.clientY,
+        startedInside: Boolean(target && panelRef.current?.contains(target)),
+      };
+    };
+
+    const handleDocumentClick = (e: MouseEvent) => {
+      const target = e.target as Node | null;
+      const start = pointerStartRef.current;
+      pointerStartRef.current = null;
+
+      if (!target) return;
+      if (panelRef.current?.contains(target)) return;
+      if (target instanceof Element && target.closest('[role="dialog"]')) return;
+      if (start?.startedInside) return;
+      if (
+        start &&
+        (e.clientX !== 0 || e.clientY !== 0) &&
+        Math.hypot(e.clientX - start.x, e.clientY - start.y) > 12
+      ) {
+        return;
+      }
+
+      onClose();
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !document.querySelector('[role="dialog"]')) {
+        onClose();
+      }
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown, true);
+    document.addEventListener("click", handleDocumentClick, true);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown, true);
+      document.removeEventListener("click", handleDocumentClick, true);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [title, onClose]);
 
   const orderedList = useMemo(() => {
     const list = allTitles.filter((t) => !t.isLegacy && !t.isXMen);
@@ -92,6 +146,7 @@ export function HolographicInspector({
     <AnimatePresence mode="wait">
       {title && (
         <motion.aside
+          ref={panelRef}
           key={title.id}
           data-lenis-prevent
           aria-label={`Details for ${title.title}`}
@@ -278,7 +333,7 @@ export function HolographicInspector({
                       title={`${member.name} on TMDB`}
                       className="group/cast text-center min-w-0 block cursor-pointer"
                     >
-                      <div className="relative mx-auto h-11 w-11 overflow-hidden rounded-full border border-[var(--border)] bg-white/5 group-hover/cast:border-[var(--accent)] transition-colors">
+                      <div className="relative mx-auto h-11 w-11 overflow-hidden rounded-full border border-[var(--border)] bg-[var(--surface)] group-hover/cast:border-[var(--accent)] transition-colors">
                         {member.profileUrl ? (
                           <Image
                             src={member.profileUrl}
@@ -390,7 +445,7 @@ export function HolographicInspector({
                       className={`h-6 rounded-md font-mono text-[10px] transition-all cursor-pointer ${
                         active
                           ? "bg-[var(--accent)] text-white"
-                          : "bg-white/[0.06] text-[var(--muted)] hover:bg-white/[0.12] hover:text-[var(--text)]"
+                          : "bg-[var(--border)] text-[var(--muted)] hover:bg-[var(--accent)]/15 hover:text-[var(--text)]"
                       }`}
                     >
                       {num}
