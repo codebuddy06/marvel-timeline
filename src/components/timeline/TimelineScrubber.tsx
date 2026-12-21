@@ -12,7 +12,11 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Flip } from "gsap/Flip";
 import { Check, Film, Layers, Sparkles, Tv, ZoomIn } from "lucide-react";
-import type { EnrichedMcuTitle } from "@/lib/mcu";
+import {
+  ORDER_MODE_DETAILS,
+  sortByReleaseDate,
+  type EnrichedMcuTitle,
+} from "@/lib/mcu";
 import { PosterArt } from "@/components/posters/PosterArt";
 import { useWatchStore, type OrderMode } from "@/store/useWatchStore";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
@@ -82,12 +86,16 @@ export function TimelineScrubber({
       );
     }
     if (orderMode === "essential") {
-      return main.filter((t) => t.watchPriority === "essential");
+      return main
+        .filter((t) => t.watchPriority === "essential")
+        .sort(sortByReleaseDate);
     }
     if (orderMode === "character" && characterFilter !== "all") {
-      return main.filter((t) => t.characters.includes(characterFilter));
+      return main
+        .filter((t) => t.characters.includes(characterFilter))
+        .sort(sortByReleaseDate);
     }
-    return main;
+    return [...main].sort(sortByReleaseDate);
   }, [catalog, orderMode, characterFilter]);
 
   const handleOrderChange = (mode: OrderMode) => {
@@ -281,11 +289,14 @@ export function TimelineScrubber({
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] px-5 py-4">
           <div>
             <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">
-              Multi-Track Scrubber
+              Multi-Track Scrubber · {ORDER_MODE_DETAILS[orderMode].label}
             </p>
             <h2 className="mt-0.5 font-display text-2xl sm:text-3xl uppercase text-[var(--text)]">
               Sacred Timeline Studio
             </h2>
+            <p className="mt-0.5 text-xs text-[var(--muted)]">
+              {ORDER_MODE_DETAILS[orderMode].headline}
+            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">

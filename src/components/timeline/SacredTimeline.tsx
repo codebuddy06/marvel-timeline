@@ -4,9 +4,24 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Check, ChevronDown, Maximize2, X } from "lucide-react";
+import {
+  ArrowDown,
+  Check,
+  ChevronDown,
+  Maximize2,
+  Sparkles,
+  UserCheck,
+  X,
+} from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { CHARACTER_PATHS, type EnrichedMcuTitle } from "@/lib/mcu";
+import {
+  CHARACTER_PATHS,
+  CHRONOLOGICAL_ERAS,
+  ORDER_MODE_DETAILS,
+  sortByReleaseDate,
+  type EnrichedMcuTitle,
+} from "@/lib/mcu";
+import { CHARACTER_DOSSIERS } from "@/lib/characters";
 import { PosterCard3D } from "@/components/posters/PosterCard3D";
 import { PhaseTitleCard } from "@/components/timeline/PhaseTitleCard";
 import { useWatchStore } from "@/store/useWatchStore";
@@ -100,6 +115,173 @@ const FLAGSHIP_BY_PHASE: Record<number, string> = {
   6: "avengers-doomsday",
 };
 
+interface TimelineCardRowProps {
+  item: EnrichedMcuTitle;
+  domId: string;
+  isLeft: boolean;
+  phaseColor: string;
+  phaseGlow: string;
+  metaLabel: string;
+  isWatched: boolean;
+  isSnapped: boolean;
+  isSelected: boolean;
+  onSelectTitle: (title: EnrichedMcuTitle) => void;
+  onExpandModal: (title: EnrichedMcuTitle) => void;
+  onToggleWatched: (id: string) => void;
+  onHoverBackdrop: (url: string | null) => void;
+}
+
+function TimelineCardRow({
+  item,
+  domId,
+  isLeft,
+  phaseColor,
+  phaseGlow,
+  metaLabel,
+  isWatched,
+  isSnapped,
+  isSelected,
+  onSelectTitle,
+  onExpandModal,
+  onToggleWatched,
+  onHoverBackdrop,
+}: TimelineCardRowProps) {
+  return (
+    <div
+      id={domId}
+      className="timeline-node-card relative grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_56px_minmax(0,1fr)] items-center gap-4 pl-12 md:pl-0"
+    >
+      {/* Center Spine Node Dot */}
+      <div className="absolute left-7 -translate-x-1/2 md:static md:translate-x-0 md:order-2 flex items-center justify-center">
+        <button
+          type="button"
+          data-spine-dot
+          data-phase-color={phaseColor}
+          data-phase-glow={phaseGlow}
+          data-watched={isWatched ? "1" : "0"}
+          data-selected={isSelected ? "1" : "0"}
+          onClick={() => onSelectTitle(item)}
+          aria-label={`Inspect ${item.title}`}
+          className="relative z-10 h-3.5 w-3.5 rounded-full border-2 transition-all duration-300 hover:scale-125 cursor-pointer"
+          style={{
+            borderColor: phaseColor,
+            backgroundColor: isWatched ? phaseColor : "var(--card-solid)",
+            boxShadow: isSelected ? `0 0 8px 0px ${phaseColor}` : "none",
+          }}
+        />
+      </div>
+
+      {/* Movie Card */}
+      <div className={isLeft ? "md:order-1 md:pr-4" : "md:order-3 md:pl-4"}>
+        <article
+          onClick={() => onSelectTitle(item)}
+          onPointerEnter={() =>
+            item.backdropUrl && onHoverBackdrop(item.backdropUrl)
+          }
+          onPointerLeave={() => onHoverBackdrop(null)}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              onSelectTitle(item);
+            }
+          }}
+          className={`group relative overflow-hidden flex items-center gap-4 rounded-2xl border p-3.5 sm:p-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--holo-text)] ${
+            isSnapped ? "opacity-25 scale-[0.97]" : ""
+          } ${
+            isSelected
+              ? "border-[var(--holo-text)] bg-[var(--surface-elevated)] shadow-[0_14px_32px_-12px_var(--holo)]"
+              : "border-[var(--border)] bg-[var(--card-solid)] hover:border-[var(--accent)]"
+          }`}
+          style={{
+            boxShadow: isSelected ? undefined : "var(--card-shadow)",
+          }}
+        >
+          {item.backdropUrl && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 transition-opacity duration-300 group-hover:opacity-20"
+              style={{ opacity: "var(--card-backdrop-op)" }}
+            >
+              <Image
+                src={item.backdropUrl}
+                alt=""
+                fill
+                sizes="(max-width: 768px) 90vw, 460px"
+                loading="lazy"
+                className="object-cover object-center"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-[var(--card-solid)] via-[var(--card-solid)]/85 to-transparent" />
+            </div>
+          )}
+          <div className="relative z-10 w-16 sm:w-20 shrink-0">
+            <PosterCard3D
+              title={item}
+              compact
+              watched={isWatched}
+              phaseColor={phaseColor}
+            />
+          </div>
+
+          <div className="relative z-10 min-w-0 flex-1 space-y-1.5">
+            <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">
+              <span>{metaLabel}</span>
+              <span className="capitalize">{item.watchPriority}</span>
+            </div>
+
+            <h3 className="font-display text-xl sm:text-2xl uppercase leading-tight text-[var(--text)] truncate">
+              {item.title}
+            </h3>
+
+            <p className="text-xs text-[var(--muted)] line-clamp-2">
+              {item.spoilerFreeBlurb}
+            </p>
+
+            <div className="pt-1.5 flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onToggleWatched(item.id);
+                  onSelectTitle(item);
+                }}
+                aria-pressed={isWatched}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors cursor-pointer ${
+                  isWatched
+                    ? "border-emerald-500/45 bg-emerald-500/15 text-[var(--watched-text)]"
+                    : "border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--muted)] hover:text-[var(--text)] hover:border-[var(--accent)]"
+                }`}
+              >
+                <Check className="h-3 w-3" />
+                <span>{isWatched ? "Watched" : "Mark Watched"}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onExpandModal(item);
+                }}
+                aria-label={`Open full details for ${item.title}`}
+                className="ml-auto inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-[var(--muted)] hover:text-[var(--text)] cursor-pointer"
+              >
+                <Maximize2 className="h-3 w-3" />
+                <span className="hidden sm:inline">Details</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div
+        aria-hidden="true"
+        className={`hidden md:block ${isLeft ? "md:order-3" : "md:order-1"}`}
+      />
+    </div>
+  );
+}
+
 interface SacredTimelineProps {
   catalog: EnrichedMcuTitle[];
   selectedId: string | null;
@@ -173,12 +355,16 @@ export function SacredTimeline({
       return list.sort((a, b) => a.chronologicalIndex - b.chronologicalIndex);
     }
     if (orderMode === "essential") {
-      return list.filter((item) => item.watchPriority === "essential");
+      return list
+        .filter((item) => item.watchPriority === "essential")
+        .sort(sortByReleaseDate);
     }
     if (orderMode === "character" && characterFilter !== "all") {
-      return list.filter((item) => item.characters.includes(characterFilter));
+      return list
+        .filter((item) => item.characters.includes(characterFilter))
+        .sort(sortByReleaseDate);
     }
-    return list;
+    return list.sort(sortByReleaseDate);
   }, [mainTitles, orderMode, characterFilter]);
 
   const groupedPhases = useMemo(() => {
@@ -192,9 +378,67 @@ export function SacredTimeline({
     return phases;
   }, [orderedTitles]);
 
-  const applyAccent = (phaseNum: number, mode = themeRef.current) => {
+  const chronologicalEraSections = useMemo(() => {
+    if (orderMode !== "chronological") return [];
+    return CHRONOLOGICAL_ERAS.map((era, idx) => ({
+      era,
+      phaseColorIndex: Math.min(6, idx + 1),
+      items: orderedTitles.filter(
+        (t) =>
+          t.chronologicalIndex >= era.minIndex &&
+          t.chronologicalIndex <= era.maxIndex
+      ),
+    })).filter((section) => section.items.length > 0);
+  }, [orderedTitles, orderMode]);
+
+  const characterSections = useMemo(() => {
+    if (orderMode !== "character") return [];
+    const selectedDossiers =
+      characterFilter === "all"
+        ? CHARACTER_DOSSIERS
+        : CHARACTER_DOSSIERS.filter((d) => d.id === characterFilter);
+
+    return selectedDossiers
+      .map((dossier) => {
+        const items = mainTitles
+          .filter((t) => t.characters.includes(dossier.id))
+          .sort(sortByReleaseDate);
+        const flagship =
+          catalog.find((t) => t.id === dossier.flagshipId) ?? items[0] ?? null;
+        return { dossier, items, flagship };
+      })
+      .filter((s) => s.items.length > 0);
+  }, [mainTitles, catalog, orderMode, characterFilter]);
+
+  const activeAccentSourceRef = useRef<{
+    darkAccent: string;
+    darkSecondary: string;
+    lightAccent: string;
+    lightSecondary: string;
+    glow: string;
+    lightGlow: string;
+  }>({
+    darkAccent: PHASE_ACCENTS[1].darkAccent,
+    darkSecondary: PHASE_ACCENTS[1].darkSecondary,
+    lightAccent: PHASE_ACCENTS[1].lightAccent,
+    lightSecondary: PHASE_ACCENTS[1].lightSecondary,
+    glow: PHASE_ACCENTS[1].glow,
+    lightGlow: PHASE_ACCENTS[1].lightGlow,
+  });
+
+  const applyCustomAccent = (
+    palette: {
+      darkAccent: string;
+      darkSecondary: string;
+      lightAccent: string;
+      lightSecondary: string;
+      glow: string;
+      lightGlow: string;
+    },
+    mode = themeRef.current
+  ) => {
+    activeAccentSourceRef.current = palette;
     const root = document.documentElement;
-    const palette = PHASE_ACCENTS[phaseNum] ?? PHASE_ACCENTS[1];
     const isDark = mode === "dark-cosmic";
     const accent = isDark ? palette.darkAccent : palette.lightAccent;
     const secondary = isDark ? palette.darkSecondary : palette.lightSecondary;
@@ -211,11 +455,16 @@ export function SacredTimeline({
     );
   };
 
+  const applyAccent = (phaseNum: number, mode = themeRef.current) => {
+    const palette = PHASE_ACCENTS[phaseNum] ?? PHASE_ACCENTS[1];
+    applyCustomAccent(palette, mode);
+  };
+
   // Subscribe directly to store theme so toggling themes never re-renders all 88 timeline cards
   useEffect(() => {
     const syncTheme = (nextTheme: typeof themeRef.current) => {
       themeRef.current = nextTheme;
-      applyAccent(activePhaseRef.current, nextTheme);
+      applyCustomAccent(activeAccentSourceRef.current, nextTheme);
     };
     syncTheme(useWatchStore.getState().theme);
     const unsub = useWatchStore.subscribe((state, prev) => {
@@ -226,8 +475,26 @@ export function SacredTimeline({
     return unsub;
   }, []);
 
+  const sectionTriggerKey = `${orderMode}:${characterFilter}:${groupedPhases.length}:${chronologicalEraSections.length}:${characterSections.length}`;
+
   useEffect(() => {
     if (!containerRef.current) return;
+
+    if (orderMode === "character") {
+      const firstChar = characterSections[0]?.dossier;
+      if (firstChar) {
+        applyCustomAccent({
+          darkAccent: firstChar.accentDark,
+          darkSecondary: firstChar.secondaryColor,
+          lightAccent: firstChar.accentLight,
+          lightSecondary: firstChar.secondaryColor,
+          glow: `${firstChar.accentDark}48`,
+          lightGlow: `${firstChar.accentLight}34`,
+        });
+      }
+    } else {
+      applyAccent(activePhaseRef.current);
+    }
 
     const ctx = gsap.context(() => {
       if (spineLineRef.current && !prefersReducedMotion) {
@@ -296,29 +563,56 @@ export function SacredTimeline({
         );
       }
 
-      [1, 2, 3, 4, 5, 6].forEach((phaseNum) => {
-        const anchor = document.querySelector(`#timeline-phase-${phaseNum}`);
-        if (!anchor) return;
-        ScrollTrigger.create({
-          trigger: anchor,
-          start: "top 55%",
-          end: "bottom 45%",
-          onEnter: () => {
-            activePhaseRef.current = phaseNum;
-            setActivePhaseNum(phaseNum);
-            applyAccent(phaseNum);
-          },
-          onEnterBack: () => {
-            activePhaseRef.current = phaseNum;
-            setActivePhaseNum(phaseNum);
-            applyAccent(phaseNum);
-          },
+      if (orderMode === "character") {
+        characterSections.forEach(({ dossier }) => {
+          const anchor = document.querySelector(`#character-section-${dossier.id}`);
+          if (!anchor) return;
+          const charPalette = {
+            darkAccent: dossier.accentDark,
+            darkSecondary: dossier.secondaryColor,
+            lightAccent: dossier.accentLight,
+            lightSecondary: dossier.secondaryColor,
+            glow: `${dossier.accentDark}48`,
+            lightGlow: `${dossier.accentLight}34`,
+          };
+          ScrollTrigger.create({
+            trigger: anchor,
+            start: "top 55%",
+            end: "bottom 45%",
+            onEnter: () => applyCustomAccent(charPalette),
+            onEnterBack: () => applyCustomAccent(charPalette),
+          });
         });
-      });
+      } else {
+        [1, 2, 3, 4, 5, 6].forEach((phaseNum) => {
+          const anchor = document.querySelector(
+            orderMode === "chronological"
+              ? `#timeline-era-${phaseNum}`
+              : `#timeline-phase-${phaseNum}`
+          );
+          if (!anchor) return;
+          ScrollTrigger.create({
+            trigger: anchor,
+            start: "top 55%",
+            end: "bottom 45%",
+            onEnter: () => {
+              activePhaseRef.current = phaseNum;
+              setActivePhaseNum(phaseNum);
+              applyAccent(phaseNum);
+            },
+            onEnterBack: () => {
+              activePhaseRef.current = phaseNum;
+              setActivePhaseNum(phaseNum);
+              applyAccent(phaseNum);
+            },
+          });
+        });
+      }
     }, containerRef);
 
     return () => ctx.revert();
-  }, [prefersReducedMotion, groupedPhases.length]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [prefersReducedMotion, sectionTriggerKey]);
 
   const activeBackdropUrl = useMemo(() => {
     if (hoveredBackdrop) return hoveredBackdrop;
@@ -333,6 +627,45 @@ export function SacredTimeline({
   }, [hoveredBackdrop, selectedId, catalog, mainTitles, activePhaseNum]);
 
   let globalIndex = 0;
+  const seenCardIds = new Set<string>();
+  const activeModeInfo = ORDER_MODE_DETAILS[orderMode];
+
+  const renderNodeRow = (
+    item: EnrichedMcuTitle,
+    colorToken: string,
+    glowColor: string,
+    metaLabel: string,
+    keyPrefix: string
+  ) => {
+    const isLeft = globalIndex % 2 === 0;
+    globalIndex++;
+    const isWatched = mounted ? Boolean(progressById[item.id]?.watched) : false;
+    const isSnapped = mounted && !isWatched && snappedIds.includes(item.id);
+    const isSelected = selectedId === item.id;
+    const domId = seenCardIds.has(item.id)
+      ? `${keyPrefix}-${item.id}`
+      : `timeline-card-${item.id}`;
+    seenCardIds.add(item.id);
+
+    return (
+      <TimelineCardRow
+        key={`${keyPrefix}-${item.id}`}
+        item={item}
+        domId={domId}
+        isLeft={isLeft}
+        phaseColor={colorToken}
+        phaseGlow={glowColor}
+        metaLabel={metaLabel}
+        isWatched={isWatched}
+        isSnapped={isSnapped}
+        isSelected={isSelected}
+        onSelectTitle={onSelectTitle}
+        onExpandModal={onExpandModal}
+        onToggleWatched={toggleWatched}
+        onHoverBackdrop={setHoveredBackdrop}
+      />
+    );
+  };
 
   return (
     <section
@@ -369,7 +702,7 @@ export function SacredTimeline({
         </div>
       )}
       {/* Sticky Order Mode Sub-Bar inside Timeline */}
-      <div className="sticky top-20 z-30 mb-10 flex items-center justify-center">
+      <div className="sticky top-20 z-30 mb-6 flex items-center justify-center">
         <div
           role="group"
           aria-label="Timeline watch order"
@@ -394,22 +727,69 @@ export function SacredTimeline({
         </div>
       </div>
 
-      {/* Character Path Filter Bar when Character mode is active */}
+      {/* Mode Context Strip — clarifies what the active order does */}
+      <div className="relative z-20 mx-auto mb-8 max-w-3xl">
+        <div
+          className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-2xl border border-[var(--border)] bg-[var(--card-solid)] px-4 sm:px-5 py-3"
+          style={{ boxShadow: "var(--card-shadow)" }}
+        >
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
+                {activeModeInfo.label}
+              </span>
+              <span className="text-xs font-medium text-[var(--text)]">
+                · {activeModeInfo.headline}
+              </span>
+            </div>
+            <p className="mt-0.5 text-xs text-[var(--muted)]">
+              {activeModeInfo.summary}
+            </p>
+          </div>
+          <span className="shrink-0 font-mono text-[11px] text-[var(--muted)] tabular-nums">
+            {orderMode === "character"
+              ? `${characterSections.length} hero chapters`
+              : `${orderedTitles.length} titles`}
+          </span>
+        </div>
+      </div>
+
+      {/* Character Roster Selector Strip when Character mode is active */}
       {orderMode === "character" && (
-        <div className="relative z-20 mb-10 flex flex-wrap items-center justify-center gap-2">
-          {CHARACTER_PATHS.map((cp) => (
-            <button
-              key={cp.id}
-              type="button"
-              onClick={() => setCharacterFilter(cp.id)}
-              className={`rounded-full border px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer ${characterFilter === cp.id
-                ? "border-[var(--accent)] bg-[var(--accent)] text-white"
-                : "border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--text)]"
-                }`}
-            >
-              {cp.label}
-            </button>
-          ))}
+        <div className="relative z-20 mb-10 flex flex-col items-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            {CHARACTER_PATHS.map((cp) => (
+              <button
+                key={cp.id}
+                type="button"
+                onClick={() => setCharacterFilter(cp.id)}
+                className={`rounded-full border px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors cursor-pointer ${characterFilter === cp.id
+                  ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                  : "border-[var(--border)] bg-[var(--card-solid)] text-[var(--muted)] hover:border-[var(--accent)] hover:text-[var(--text)]"
+                  }`}
+              >
+                {cp.label}
+              </button>
+            ))}
+          </div>
+
+          {characterFilter === "all" && characterSections.length > 1 && (
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-[var(--muted)]">
+              <span className="font-mono text-[10px] uppercase tracking-wider">
+                Jump in scroll:
+              </span>
+              {characterSections.map(({ dossier }) => (
+                <button
+                  key={`jump-${dossier.id}`}
+                  type="button"
+                  onClick={() => scrollTo(`#character-section-${dossier.id}`, -150)}
+                  className="font-medium hover:text-[var(--accent)] transition-colors cursor-pointer"
+                >
+                  {dossier.order} {dossier.name}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       )}
 
@@ -428,210 +808,287 @@ export function SacredTimeline({
       </div>
 
       <div className="relative z-10 space-y-16 sm:space-y-24 pt-6">
-        {groupedPhases.map(({ phase, items }) => {
-          const meta = PHASE_ACCENTS[phase];
-          const phaseColor = `var(--phase-${phase})`;
+        {orderMode === "character" ? (
+          characterSections.map(({ dossier, items, flagship }, sectionIdx) => {
+            const charColor = `var(--char-${dossier.id})`;
+            const watchedInArc = mounted
+              ? items.filter((t) => progressById[t.id]?.watched).length
+              : 0;
+            const nextSection = characterSections[sectionIdx + 1] ?? null;
 
-          const flagship =
-            catalog.find((t) => t.id === FLAGSHIP_BY_PHASE[phase]) ?? items[0];
-
-          return (
-            <div
-              key={phase}
-              id={`timeline-phase-${phase}`}
-              className="relative space-y-10 sm:space-y-14"
-            >
-              <PhaseTitleCard phase={phase} flagship={flagship} />
-
-              {/* Phase Marker sitting cleanly on the spine */}
-              <div className="relative flex items-center md:justify-center pl-10 md:pl-0">
-                <button
-                  type="button"
-                  onClick={() => setOpenPhase(phase)}
-                  aria-label={`Open ${meta.label} movies and series`}
-                  className="inline-flex items-center gap-3 rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-5 py-2 hover:border-[var(--accent)] transition-colors cursor-pointer"
+            return (
+              <div
+                key={dossier.id}
+                id={`character-section-${dossier.id}`}
+                className="relative scroll-mt-36 sm:scroll-mt-40 space-y-10 sm:space-y-14"
+              >
+                {/* Dedicated Character Dossier Chapter Header */}
+                <div
+                  className="relative overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--card-solid)] p-5 sm:p-8"
                   style={{
-                    boxShadow: `0 0 24px -10px ${meta.glow}`,
+                    boxShadow: "var(--card-shadow)",
+                    borderColor: `color-mix(in srgb, ${charColor} 32%, var(--border))`,
                   }}
                 >
-                  <span
-                    className="h-2.5 w-2.5 rounded-full"
-                    style={{ backgroundColor: phaseColor }}
-                  />
-                  <span className="font-display text-lg sm:text-xl uppercase tracking-wider text-[var(--text)]">
-                    {meta.label}
-                  </span>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--muted)]">
-                    {meta.years}
-                  </span>
-                </button>
-              </div>
-
-              {/* Alternating Left / Right Movie Nodes */}
-              <div className="space-y-8 sm:space-y-12">
-                {items.map((item) => {
-                  const isLeft = globalIndex % 2 === 0;
-                  globalIndex++;
-                  const isWatched = mounted
-                    ? Boolean(progressById[item.id]?.watched)
-                    : false;
-                  const isSnapped =
-                    mounted && !isWatched && snappedIds.includes(item.id);
-                  const isSelected = selectedId === item.id;
-
-                  return (
+                  {flagship?.backdropUrl && (
                     <div
-                      key={item.id}
-                      id={`timeline-card-${item.id}`}
-                      className="timeline-node-card relative grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_56px_minmax(0,1fr)] items-center gap-4 pl-12 md:pl-0"
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0"
+                      style={{ opacity: "var(--card-backdrop-op)" }}
                     >
-                      {/* Center Spine Node Dot */}
-                      <div className="absolute left-7 -translate-x-1/2 md:static md:translate-x-0 md:order-2 flex items-center justify-center">
+                      <Image
+                        src={flagship.backdropUrl}
+                        alt=""
+                        fill
+                        sizes="(max-width: 1152px) 100vw, 1152px"
+                        loading="lazy"
+                        className="object-cover object-center"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-r from-[var(--card-solid)] via-[var(--card-solid)]/88 to-[var(--card-solid)]/65" />
+                    </div>
+                  )}
+
+                  {/* Giant Background Numerals */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-6 top-2 font-display text-[5.5rem] sm:text-[8.5rem] leading-none text-[var(--text)]/[0.045] select-none"
+                  >
+                    {dossier.order}
+                  </span>
+
+                  <div className="relative z-10 grid grid-cols-1 sm:grid-cols-[120px_1fr] md:grid-cols-[148px_1fr] gap-5 sm:gap-7 items-center">
+                    {/* Flagship Character Poster */}
+                    <div className="w-28 sm:w-full mx-auto sm:mx-0">
+                      {flagship ? (
                         <button
                           type="button"
-                          data-spine-dot
-                          data-phase-color={phaseColor}
-                          data-phase-glow={meta.glow}
-                          data-watched={isWatched ? "1" : "0"}
-                          data-selected={isSelected ? "1" : "0"}
-                          onClick={() => onSelectTitle(item)}
-                          aria-label={`Inspect ${item.title}`}
-                          className="relative z-10 h-3.5 w-3.5 rounded-full border-2 transition-all duration-300 hover:scale-125 cursor-pointer"
-                          style={{
-                            borderColor: phaseColor,
-                            backgroundColor: isWatched
-                              ? phaseColor
-                              : "var(--card-solid)",
-                            boxShadow: isSelected
-                              ? `0 0 8px 0px ${phaseColor}`
-                              : "none",
-                          }}
-                        />
-                      </div>
-
-                      {/* Movie Card */}
-                      <div
-                        className={
-                          isLeft ? "md:order-1 md:pr-4" : "md:order-3 md:pl-4"
-                        }
-                      >
-                        <article
-                          onClick={() => onSelectTitle(item)}
-                          onPointerEnter={() =>
-                            item.backdropUrl && setHoveredBackdrop(item.backdropUrl)
-                          }
-                          onPointerLeave={() => setHoveredBackdrop(null)}
-                          role="button"
-                          tabIndex={0}
-                          onKeyDown={(e) => {
-                            if (e.key === "Enter" || e.key === " ") {
-                              e.preventDefault();
-                              onSelectTitle(item);
+                          onClick={() => onSelectTitle(flagship)}
+                          aria-label={`Inspect ${flagship.title}`}
+                          className="w-full block text-left cursor-pointer"
+                        >
+                          <PosterCard3D
+                            title={flagship}
+                            watched={
+                              mounted
+                                ? Boolean(progressById[flagship.id]?.watched)
+                                : false
                             }
-                          }}
-                          className={`group relative overflow-hidden flex items-center gap-4 rounded-2xl border p-3.5 sm:p-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--holo-text)] ${isSnapped ? "opacity-25 scale-[0.97]" : ""
-                            } ${isSelected
-                              ? "border-[var(--holo-text)] bg-[var(--surface-elevated)] shadow-[0_14px_32px_-12px_var(--holo)]"
-                              : "border-[var(--border)] bg-[var(--card-solid)] hover:border-[var(--accent)]"
-                            }`}
+                            phaseColor={charColor}
+                          />
+                        </button>
+                      ) : null}
+                    </div>
+
+                    {/* Character Role & Details */}
+                    <div className="min-w-0 space-y-3">
+                      <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em]">
+                        <span
+                          className="inline-flex items-center gap-1.5 rounded-full border bg-[var(--surface-elevated)] px-2.5 py-0.5 font-semibold"
                           style={{
-                            boxShadow: isSelected ? undefined : "var(--card-shadow)",
+                            borderColor: charColor,
+                            color: charColor,
                           }}
                         >
-                          {item.backdropUrl && (
-                            <div
-                              aria-hidden="true"
-                              className="pointer-events-none absolute inset-0 transition-opacity duration-300 group-hover:opacity-20"
-                              style={{ opacity: "var(--card-backdrop-op)" }}
-                            >
-                              <Image
-                                src={item.backdropUrl}
-                                alt=""
-                                fill
-                                sizes="(max-width: 768px) 90vw, 460px"
-                                loading="lazy"
-                                className="object-cover object-center"
-                              />
-                              <div className="absolute inset-0 bg-gradient-to-r from-[var(--card-solid)] via-[var(--card-solid)]/85 to-transparent" />
-                            </div>
-                          )}
-                          <div className="relative z-10 w-16 sm:w-20 shrink-0">
-                            <PosterCard3D
-                              title={item}
-                              compact
-                              watched={isWatched}
-                              phaseColor={phaseColor}
-                            />
-                          </div>
-
-                          <div className="relative z-10 min-w-0 flex-1 space-y-1.5">
-                            <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">
-                              <span>
-                                {item.year} · {item.type}
-                                {!item.isReleased ? " · Upcoming" : ""}
-                              </span>
-                              <span className="capitalize">
-                                {item.watchPriority}
-                              </span>
-                            </div>
-
-                            <h3 className="font-display text-xl sm:text-2xl uppercase leading-tight text-[var(--text)] truncate">
-                              {item.title}
-                            </h3>
-
-                            <p className="text-xs text-[var(--muted)] line-clamp-2">
-                              {item.spoilerFreeBlurb}
-                            </p>
-
-                            <div className="pt-1.5 flex flex-wrap items-center gap-2">
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  toggleWatched(item.id);
-                                  onSelectTitle(item);
-                                }}
-                                aria-pressed={isWatched}
-                                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors cursor-pointer ${isWatched
-                                  ? "border-emerald-500/45 bg-emerald-500/15 text-[var(--watched-text)]"
-                                  : "border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--muted)] hover:text-[var(--text)] hover:border-[var(--accent)]"
-                                  }`}
-                              >
-                                <Check className="h-3 w-3" />
-                                <span>
-                                  {isWatched ? "Watched" : "Mark Watched"}
-                                </span>
-                              </button>
-
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  onExpandModal(item);
-                                }}
-                                aria-label={`Open full details for ${item.title}`}
-                                className="ml-auto inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-[var(--muted)] hover:text-[var(--text)] cursor-pointer"
-                              >
-                                <Maximize2 className="h-3 w-3" />
-                                <span className="hidden sm:inline">Details</span>
-                              </button>
-                            </div>
-                          </div>
-                        </article>
+                          <UserCheck className="h-3 w-3" />
+                          Hero {dossier.order}
+                        </span>
+                        <span className="text-[var(--muted)]">{dossier.roleTag}</span>
+                        <span className="text-[var(--muted)]">· {dossier.era}</span>
                       </div>
 
-                      <div
-                        aria-hidden="true"
-                        className={`hidden md:block ${isLeft ? "md:order-3" : "md:order-1"
-                          }`}
-                      />
+                      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                        <h3 className="font-display text-3xl sm:text-5xl uppercase leading-none text-[var(--text)]">
+                          {dossier.name}
+                        </h3>
+                        <span
+                          className="font-serif-italic text-2xl sm:text-3xl"
+                          style={{ color: charColor }}
+                        >
+                          {dossier.alias}
+                        </span>
+                      </div>
+
+                      <p className="text-sm sm:text-[15px] leading-relaxed text-[var(--muted)] max-w-3xl">
+                        {dossier.roleInMarvel}
+                      </p>
+
+                      {/* Key Milestones in the MCU */}
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-2 pt-1">
+                        {dossier.milestones.map((m) => (
+                          <div
+                            key={m}
+                            className="flex items-start gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs text-[var(--text)]"
+                          >
+                            <Sparkles
+                              className="h-3.5 w-3.5 shrink-0 mt-0.5"
+                              style={{ color: charColor }}
+                            />
+                            <span>{m}</span>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs font-mono text-[var(--muted)]">
+                        <span>
+                          Status:{" "}
+                          <strong className="font-medium text-[var(--text)]">
+                            {dossier.status}
+                          </strong>
+                        </span>
+                        <span>
+                          {watchedInArc}/{items.length} appearances watched
+                        </span>
+                      </div>
                     </div>
-                  );
-                })}
+                  </div>
+                </div>
+
+                {/* Character Arc Films along Timeline Spine */}
+                <div className="space-y-8 sm:space-y-12">
+                  {items.map((item) =>
+                    renderNodeRow(
+                      item,
+                      charColor,
+                      `${dossier.accentDark}48`,
+                      `${item.year} · ${item.type} · Phase ${item.phase}${!item.isReleased ? " · Upcoming" : ""}`,
+                      `char-${dossier.id}`
+                    )
+                  )}
+                </div>
+
+                {/* Section Footer: jump to next character OR show all characters */}
+                <div className="relative z-10 flex justify-center pt-2">
+                  {characterFilter !== "all" ? (
+                    <button
+                      type="button"
+                      onClick={() => setCharacterFilter("all")}
+                      className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card-solid)] px-4 py-2 font-mono text-xs uppercase tracking-wider text-[var(--text)] hover:border-[var(--accent)] transition-colors cursor-pointer"
+                    >
+                      Show All Hero Chapters
+                    </button>
+                  ) : nextSection ? (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        scrollTo(`#character-section-${nextSection.dossier.id}`, -150)
+                      }
+                      className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card-solid)] px-4 py-2 font-mono text-xs uppercase tracking-wider text-[var(--muted)] hover:border-[var(--accent)] hover:text-[var(--text)] transition-colors cursor-pointer"
+                    >
+                      <span>
+                        Up Next: {nextSection.dossier.order} {nextSection.dossier.name}
+                      </span>
+                      <ArrowDown className="h-3.5 w-3.5" />
+                    </button>
+                  ) : null}
+                </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })
+        ) : orderMode === "chronological" ? (
+          chronologicalEraSections.map(({ era, phaseColorIndex, items }) => {
+            const eraColor = `var(--phase-${phaseColorIndex})`;
+            const meta = PHASE_ACCENTS[phaseColorIndex];
+            return (
+              <div
+                key={era.id}
+                id={`timeline-era-${phaseColorIndex}`}
+                className="relative scroll-mt-36 sm:scroll-mt-40 space-y-10 sm:space-y-14"
+              >
+                {/* Chronological In-Universe Era Marker */}
+                <div className="relative flex flex-col items-center pl-10 md:pl-0 text-center">
+                  <div
+                    className="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 rounded-2xl border border-[var(--border)] bg-[var(--card-solid)] px-5 py-3"
+                    style={{ boxShadow: "var(--card-shadow)" }}
+                  >
+                    <span
+                      className="h-2.5 w-2.5 rounded-full"
+                      style={{ backgroundColor: eraColor }}
+                    />
+                    <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
+                      Era {era.eraNumber}
+                    </span>
+                    <span className="font-display text-xl sm:text-2xl uppercase tracking-wider text-[var(--text)]">
+                      {era.label}
+                    </span>
+                    <span className="font-mono text-xs text-[var(--muted)]">
+                      ({era.years})
+                    </span>
+                  </div>
+                  <p className="mt-2 max-w-xl text-xs sm:text-sm text-[var(--muted)]">
+                    {era.description}
+                  </p>
+                </div>
+
+                <div className="space-y-8 sm:space-y-12">
+                  {items.map((item) =>
+                    renderNodeRow(
+                      item,
+                      eraColor,
+                      meta.glow,
+                      `In-Universe ${item.inUniverseYear} · ${item.type}`,
+                      `era-${era.id}`
+                    )
+                  )}
+                </div>
+              </div>
+            );
+          })
+        ) : (
+          groupedPhases.map(({ phase, items }) => {
+            const meta = PHASE_ACCENTS[phase];
+            const phaseColor = `var(--phase-${phase})`;
+
+            const flagship =
+              catalog.find((t) => t.id === FLAGSHIP_BY_PHASE[phase]) ?? items[0];
+
+            return (
+              <div
+                key={phase}
+                id={`timeline-phase-${phase}`}
+                className="relative space-y-10 sm:space-y-14"
+              >
+                <PhaseTitleCard phase={phase} flagship={flagship} />
+
+                {/* Phase Marker sitting cleanly on the spine */}
+                <div className="relative flex items-center md:justify-center pl-10 md:pl-0">
+                  <button
+                    type="button"
+                    onClick={() => setOpenPhase(phase)}
+                    aria-label={`Open ${meta.label} movies and series`}
+                    className="inline-flex items-center gap-3 rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-5 py-2 hover:border-[var(--accent)] transition-colors cursor-pointer"
+                    style={{
+                      boxShadow: `0 0 24px -10px ${meta.glow}`,
+                    }}
+                  >
+                    <span
+                      className="h-2.5 w-2.5 rounded-full"
+                      style={{ backgroundColor: phaseColor }}
+                    />
+                    <span className="font-display text-lg sm:text-xl uppercase tracking-wider text-[var(--text)]">
+                      {meta.label}
+                    </span>
+                    <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--muted)]">
+                      {meta.years}
+                    </span>
+                  </button>
+                </div>
+
+                {/* Alternating Left / Right Movie Nodes */}
+                <div className="space-y-8 sm:space-y-12">
+                  {items.map((item) =>
+                    renderNodeRow(
+                      item,
+                      phaseColor,
+                      meta.glow,
+                      `${orderMode === "release" && item.releaseDate !== "TBA" ? item.releaseDate : item.year} · ${item.type}${!item.isReleased ? " · Upcoming" : ""}`,
+                      `phase-${phase}`
+                    )
+                  )}
+                </div>
+              </div>
+            );
+          })
+        )}
 
         {/* X-Men Universe (Earth-10005 & Animated '92) */}
         {xmenTitles.length > 0 && (
