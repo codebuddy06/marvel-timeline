@@ -222,6 +222,7 @@ export function FanExtrasSection({ catalog }: { catalog: EnrichedMcuTitle[] }) {
   const [hoveredTier, setHoveredTier] = useState<string | null>(null);
   const [hoveredCardId, setHoveredCardId] = useState<string | null>(null);
   const [activeTierBrush, setActiveTierBrush] = useState<string>("S");
+  const [poppedTierId, setPoppedTierId] = useState<string | null>(null);
   const [shuffleFx, setShuffleFx] = useState<{
     phase: "idle" | "lifting" | "settling";
     gen: number;
@@ -237,6 +238,20 @@ export function FanExtrasSection({ catalog }: { catalog: EnrichedMcuTitle[] }) {
   useEffect(() => {
     return () => clearShuffleTimers();
   }, []);
+
+  useEffect(() => {
+    if (!poppedTierId) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPoppedTierId(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [poppedTierId]);
+
+  const handleSelectTierPill = (tierId: string) => {
+    setActiveTierBrush(tierId);
+    setPoppedTierId((prev) => (prev === tierId ? null : tierId));
+  };
 
   const handleMagicReshuffle = () => {
     clearShuffleTimers();
@@ -828,28 +843,45 @@ export function FanExtrasSection({ catalog }: { catalog: EnrichedMcuTitle[] }) {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {/* Active Click-Assign Brush (supports custom tier names & colors) */}
-            <div className="flex flex-wrap items-center gap-1 rounded-full border border-[var(--border)] p-1 max-w-full">
+            {/* Active Click-Assign Brush & Pop-Out Showcase Trigger (supports custom tier names & colors) */}
+            <div className="flex flex-wrap items-center gap-1.5 rounded-full border border-[var(--border)] p-1 max-w-full">
               {tiers.map((t) => {
                 const ink = getReadableInk(t.color);
                 const isSingle = t.label.trim().length <= 2;
+                const count = (buckets[t.id] ?? []).length;
+                const isPopped = poppedTierId === t.id;
                 return (
-                  <button
+                  <motion.button
                     key={t.id}
                     type="button"
-                    onClick={() => setActiveTierBrush(t.id)}
-                    title={`Tap poster to assign to ${t.label}`}
-                    className={`h-6 rounded-full font-mono text-[11px] font-bold cursor-pointer transition-all ${
+                    whileTap={prefersReducedMotion ? undefined : { scale: 0.9 }}
+                    onClick={() => handleSelectTierPill(t.id)}
+                    aria-expanded={isPopped}
+                    aria-label={`${t.label} tier (${count} titles) — pop out movies`}
+                    title={`Click to pop out ${t.label} movies & set quick-assign brush (${count})`}
+                    className={`relative h-6 rounded-full font-mono text-[11px] font-bold cursor-pointer transition-all ${
                       isSingle ? "w-6" : "px-2 max-w-[92px] truncate"
                     } ${
-                      effectiveBrushId === t.id
-                        ? "ring-2 ring-[var(--text)] ring-offset-1 ring-offset-[var(--bg)] opacity-100"
-                        : "opacity-80 hover:opacity-100"
+                      isPopped || effectiveBrushId === t.id
+                        ? "ring-2 ring-[var(--text)] ring-offset-1 ring-offset-[var(--bg)] opacity-100 scale-105"
+                        : "opacity-85 hover:opacity-100"
                     }`}
-                    style={{ backgroundColor: t.color, color: ink }}
+                    style={{
+                      backgroundColor: t.color,
+                      color: ink,
+                      boxShadow: isPopped ? `0 0 14px ${t.color}` : undefined,
+                    }}
                   >
-                    {t.label}
-                  </button>
+                    <span>{t.label}</span>
+                    {count > 0 && (
+                      <span
+                        style={{ borderColor: t.color }}
+                        className="pointer-events-none absolute -top-1.5 -right-1.5 min-w-[15px] h-[15px] px-1 rounded-full border bg-[var(--surface-elevated)] text-[var(--text)] font-mono text-[9px] font-bold leading-none flex items-center justify-center tabular-nums shadow-sm"
+                      >
+                        {count}
+                      </span>
+                    )}
+                  </motion.button>
                 );
               })}
             </div>
@@ -944,6 +976,206 @@ export function FanExtrasSection({ catalog }: { catalog: EnrichedMcuTitle[] }) {
           )}
         </AnimatePresence>
 
+        {/* Pop-Out Tier Showcase (triggered when clicking any tier pill or row badge) */}
+        <AnimatePresence mode="wait">
+          {poppedTierId &&
+            (() => {
+              const poppedTier = tiers.find((t) => t.id === poppedTierId);
+              if (!poppedTier) return null;
+              const poppedItems = (buckets[poppedTier.id] ?? [])
+                .map((id) => catalogById.get(id))
+                .filter((t): t is EnrichedMcuTitle => Boolean(t));
+              const poppedInk = getReadableInk(poppedTier.color);
+
+              return (
+                <motion.div
+                  key={`popout-${poppedTier.id}`}
+                  role="region"
+                  aria-label={`${poppedTier.label} tier popped-out showcase`}
+                  initial={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : { opacity: 0, scale: 0.94, y: -12 }
+                  }
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={
+                    prefersReducedMotion
+                      ? { opacity: 0, transition: { duration: 0.12 } }
+                      : {
+                          opacity: 0,
+                          scale: 0.95,
+                          y: -8,
+                          transition: { duration: 0.15, ease: "easeOut" },
+                        }
+                  }
+                  transition={
+                    prefersReducedMotion
+                      ? { duration: 0.14 }
+                      : { type: "spring", stiffness: 420, damping: 25 }
+                  }
+                  style={{
+                    borderColor: poppedTier.color,
+                    boxShadow: `0 22px 46px -14px ${poppedTier.color}66`,
+                    background: `linear-gradient(135deg, ${poppedTier.color}22 0%, ${poppedTier.color}0a 55%, var(--surface-elevated) 100%)`,
+                  }}
+                  className="rounded-2xl border-2 p-4 sm:p-5 space-y-4"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span
+                        className="inline-flex items-center justify-center rounded-xl px-3 py-1 font-display text-lg sm:text-xl uppercase shrink-0"
+                        style={{
+                          backgroundColor: poppedTier.color,
+                          color: poppedInk,
+                        }}
+                      >
+                        {poppedTier.label}
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold text-[var(--text)]">
+                          {poppedItems.length > 0
+                            ? `${poppedItems.length} ${poppedItems.length === 1 ? "title" : "titles"} in ${poppedTier.label}`
+                            : `${poppedTier.label} is currently empty`}
+                        </p>
+                        <p className="text-xs text-[var(--muted)]">
+                          Active brush — tap any deck poster below to pop it right in
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      {poppedItems.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => clearSingleTier(poppedTier.id)}
+                          className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-3 py-1 text-xs text-[var(--muted)] hover:text-[var(--text)] cursor-pointer"
+                        >
+                          <Eraser className="h-3.5 w-3.5" />
+                          <span>Clear row</span>
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setPoppedTierId(null)}
+                        aria-label="Close tier pop-out"
+                        className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-3 py-1 text-xs font-medium text-[var(--text)] hover:border-[var(--accent)] cursor-pointer"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                        <span>Close</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {poppedItems.length > 0 ? (
+                    <div className="flex flex-wrap items-start gap-3 sm:gap-4">
+                      {poppedItems.map((item, idx) => (
+                        <motion.div
+                          key={`${poppedTier.id}-${item.id}`}
+                          layout
+                          initial={
+                            prefersReducedMotion
+                              ? { opacity: 0 }
+                              : {
+                                  opacity: 0,
+                                  scale: 0.45,
+                                  y: 26,
+                                  rotate: idx % 2 === 0 ? -6 : 6,
+                                }
+                          }
+                          animate={{ opacity: 1, scale: 1, y: 0, rotate: 0 }}
+                          exit={
+                            prefersReducedMotion
+                              ? { opacity: 0, transition: { duration: 0.1 } }
+                              : {
+                                  opacity: 0,
+                                  scale: 0.5,
+                                  y: 14,
+                                  transition: { duration: 0.12, ease: "easeOut" },
+                                }
+                          }
+                          transition={
+                            prefersReducedMotion
+                              ? { duration: 0.14 }
+                              : {
+                                  type: "spring",
+                                  stiffness: 430,
+                                  damping: 19,
+                                  delay: Math.min(idx * 0.045, 0.36),
+                                }
+                          }
+                          whileHover={
+                            prefersReducedMotion ? undefined : { y: -6, scale: 1.05 }
+                          }
+                          className="group w-20 sm:w-24 flex flex-col items-center"
+                        >
+                          <div
+                            className="relative w-full rounded-xl overflow-hidden border"
+                            style={{
+                              borderColor: `${poppedTier.color}99`,
+                              boxShadow: `0 14px 30px -10px ${poppedTier.color}75`,
+                            }}
+                          >
+                            <PosterArt title={item} compact watched />
+                            <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-black/80 px-1.5 py-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  moveWithinTier(poppedTier.id, item.id, -1)
+                                }
+                                disabled={idx === 0}
+                                aria-label={`Move ${item.title} left`}
+                                className="p-0.5 text-white/85 hover:text-white disabled:opacity-25 cursor-pointer"
+                              >
+                                <ArrowLeft className="h-3 w-3" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => removeFromTiers(item.id)}
+                                aria-label={`Remove ${item.title} from ${poppedTier.label}`}
+                                className="p-0.5 text-red-400 hover:text-red-300 cursor-pointer"
+                              >
+                                <X className="h-3 w-3" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  moveWithinTier(poppedTier.id, item.id, 1)
+                                }
+                                disabled={idx === poppedItems.length - 1}
+                                aria-label={`Move ${item.title} right`}
+                                className="p-0.5 text-white/85 hover:text-white disabled:opacity-25 cursor-pointer"
+                              >
+                                <ArrowRight className="h-3 w-3" />
+                              </button>
+                            </div>
+                          </div>
+                          <p className="mt-1.5 text-[11px] font-semibold leading-tight text-[var(--text)] line-clamp-2 text-center">
+                            {item.title}
+                          </p>
+                          <span className="font-mono text-[10px] text-[var(--muted)]">
+                            {item.year}
+                          </span>
+                        </motion.div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div
+                      className="rounded-xl border border-dashed px-4 py-5 text-center text-xs sm:text-sm text-[var(--muted)]"
+                      style={{ borderColor: `${poppedTier.color}70` }}
+                    >
+                      No movies or series in{" "}
+                      <strong className="text-[var(--text)]">
+                        {poppedTier.label}
+                      </strong>{" "}
+                      yet — click any poster in the deck below or drag one into
+                      this row.
+                    </div>
+                  )}
+                </motion.div>
+              );
+            })()}
+        </AnimatePresence>
+
         {/* Tier Rows */}
         <div className="space-y-2.5">
           {tiers.map((tier, tierIdx) => {
@@ -987,10 +1219,16 @@ export function FanExtrasSection({ catalog }: { catalog: EnrichedMcuTitle[] }) {
                   }
                 }}
                 style={{
-                  borderColor: isAttracted ? tier.color : undefined,
+                  borderColor: isAttracted
+                    ? tier.color
+                    : poppedTierId === tier.id
+                      ? tier.color
+                      : undefined,
                   boxShadow: isAttracted
                     ? `0 0 28px -6px ${tier.color}88`
-                    : undefined,
+                    : poppedTierId === tier.id
+                      ? `0 0 22px -10px ${tier.color}66`
+                      : undefined,
                   background: isAttracted
                     ? `linear-gradient(90deg, ${tier.color}28 0%, ${tier.color}0e 55%, var(--surface-elevated) 100%)`
                     : undefined,
@@ -1114,8 +1352,12 @@ export function FanExtrasSection({ catalog }: { catalog: EnrichedMcuTitle[] }) {
                 )}
 
                 <div className="flex items-stretch min-h-[68px]">
-                  <div
-                    className={`shrink-0 flex flex-col items-center justify-center px-2 py-1 font-display select-none text-center break-words transition-all duration-200 ${badgeTextClass} ${
+                  <button
+                    type="button"
+                    onClick={() => handleSelectTierPill(tier.id)}
+                    aria-label={`Pop out ${tier.label} tier movies`}
+                    title={`Click to pop out ${tier.label} movies (${items.length})`}
+                    className={`shrink-0 flex flex-col items-center justify-center px-2 py-1 font-display select-none text-center break-words transition-all duration-200 cursor-pointer hover:brightness-110 ${badgeTextClass} ${
                       isAttracted
                         ? "w-20 sm:w-28"
                         : labelLen > 3
@@ -1134,7 +1376,7 @@ export function FanExtrasSection({ catalog }: { catalog: EnrichedMcuTitle[] }) {
                     ) : (
                       <span>{tier.label}</span>
                     )}
-                  </div>
+                  </button>
 
                   <div className="flex-1 flex flex-wrap items-center gap-2.5 p-2.5">
                     {items.length === 0 && tier.isDump && !isAttracted && (
