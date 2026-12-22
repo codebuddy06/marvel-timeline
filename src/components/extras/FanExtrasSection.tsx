@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Download, RotateCcw, Shuffle, Trash2, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowLeft, ArrowRight, Download, RotateCcw, Shuffle, Sparkles, Trash2, X } from "lucide-react";
 import type { EnrichedMcuTitle } from "@/lib/mcu";
 import { PosterArt } from "@/components/posters/PosterArt";
+import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 
 type TierKey = "S" | "A" | "B" | "C" | "D" | "F" | "DUMP";
 
@@ -43,7 +44,33 @@ function shuffleIds(ids: string[]): string[] {
   return copy;
 }
 
+interface ShuffleFlight {
+  liftY: number;
+  swirlX: number;
+  tilt: number;
+  entryX: number;
+  entryY: number;
+  entryRot: number;
+  delay: number;
+}
+
+function createMagicFlights(count: number): ShuffleFlight[] {
+  return Array.from({ length: count }, (_, idx) => {
+    const dir = idx % 2 === 0 ? 1 : -1;
+    return {
+      liftY: -(26 + Math.random() * 34),
+      swirlX: dir * (55 + Math.random() * 130) + (Math.random() - 0.5) * 60,
+      tilt: (Math.random() - 0.5) * 30,
+      entryX: (Math.random() - 0.5) * 260,
+      entryY: -(24 + Math.random() * 44),
+      entryRot: (Math.random() - 0.5) * 26,
+      delay: Math.random() * 0.14,
+    };
+  });
+}
+
 export function FanExtrasSection({ catalog }: { catalog: EnrichedMcuTitle[] }) {
+  const { prefersReducedMotion } = useSmoothScroll();
   const mounted = useSyncExternalStore(
     emptySubscribe,
     () => true,
@@ -69,6 +96,56 @@ export function FanExtrasSection({ catalog }: { catalog: EnrichedMcuTitle[] }) {
   const [hoveredTier, setHoveredTier] = useState<TierKey | null>(null);
   const [hoveredCardId, setHoveredCardId] = useState<string | null>(null);
   const [activeTierBrush, setActiveTierBrush] = useState<TierKey>("S");
+  const [shuffleFx, setShuffleFx] = useState<{
+    phase: "idle" | "lifting" | "settling";
+    gen: number;
+    flights: ShuffleFlight[];
+  }>({ phase: "idle", gen: 0, flights: [] });
+  const shuffleTimersRef = useRef<number[]>([]);
+
+  const clearShuffleTimers = () => {
+    shuffleTimersRef.current.forEach((id) => window.clearTimeout(id));
+    shuffleTimersRef.current = [];
+  };
+
+  useEffect(() => {
+    return () => clearShuffleTimers();
+  }, []);
+
+  const handleMagicReshuffle = () => {
+    clearShuffleTimers();
+    if (prefersReducedMotion) {
+      setDeckOrder((prev) => shuffleIds(prev));
+      return;
+    }
+
+    // Compute next random deck up front so incoming posters preload during the 380ms levitation
+    const nextDeck = shuffleIds(deckOrder);
+    nextDeck.slice(0, SINGLE_ROW_VISIBLE_COUNT + 4).forEach((id) => {
+      const url = catalogById.get(id)?.posterUrl;
+      if (url && typeof window !== "undefined") {
+        const preloader = new window.Image();
+        preloader.src = url;
+      }
+    });
+
+    const flights = createMagicFlights(SINGLE_ROW_VISIBLE_COUNT);
+    const nextGen = shuffleFx.gen + 1;
+    setShuffleFx({ phase: "lifting", gen: nextGen, flights });
+
+    const swapTimer = window.setTimeout(() => {
+      setDeckOrder(nextDeck);
+      setShuffleFx({ phase: "settling", gen: nextGen, flights });
+    }, 380);
+
+    const idleTimer = window.setTimeout(() => {
+      setShuffleFx((curr) =>
+        curr.gen === nextGen ? { ...curr, phase: "idle" } : curr
+      );
+    }, 1050);
+
+    shuffleTimersRef.current = [swapTimer, idleTimer];
+  };
 
   const clearDrag = () => {
     setDragState(null);
@@ -551,7 +628,7 @@ export function FanExtrasSection({ catalog }: { catalog: EnrichedMcuTitle[] }) {
         </div>
 
         {/* Single-Row Random Pool (fills automatically as items are ranked) */}
-        <div className="space-y-3 pt-2 border-t border-[var(--border)]">
+        <div className="relative space-y-3 pt-2 border-t border-[var(--border)]">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-xs sm:text-sm text-[var(--muted)] tabular-nums">
               {remainingPool.length > 0
@@ -562,17 +639,45 @@ export function FanExtrasSection({ catalog }: { catalog: EnrichedMcuTitle[] }) {
             {remainingPool.length > 1 && (
               <button
                 type="button"
-                onClick={() => setDeckOrder((prev) => shuffleIds(prev))}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] px-3 py-1 font-mono text-[11px] text-[var(--muted)] hover:text-[var(--text)] cursor-pointer"
+                onClick={handleMagicReshuffle}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 font-mono text-[11px] transition-colors cursor-pointer ${
+                  shuffleFx.phase !== "idle"
+                    ? "border-[var(--accent)] bg-[var(--accent)]/15 text-[var(--text)]"
+                    : "border-[var(--border)] text-[var(--muted)] hover:border-[var(--accent)] hover:text-[var(--text)]"
+                }`}
               >
-                <Shuffle className="h-3 w-3" />
-                <span>Reshuffle deck</span>
+                {shuffleFx.phase !== "idle" ? (
+                  <Sparkles className="h-3.5 w-3.5 text-[var(--accent)] animate-spin" />
+                ) : (
+                  <Shuffle className="h-3 w-3" />
+                )}
+                <span>
+                  {shuffleFx.phase === "idle" ? "Reshuffle deck" : "Shuffling..."}
+                </span>
               </button>
             )}
           </div>
 
+          {/* Subtle arcane shimmer glow across deck while levitating & swapping */}
+          <AnimatePresence>
+            {shuffleFx.phase !== "idle" && (
+              <motion.div
+                aria-hidden="true"
+                initial={{ opacity: 0, scale: 0.94 }}
+                animate={{ opacity: 1, scale: 1.02 }}
+                exit={{ opacity: 0, scale: 0.98 }}
+                transition={{ duration: 0.3 }}
+                className="pointer-events-none absolute -inset-x-4 top-8 bottom-0 z-0 rounded-2xl"
+                style={{
+                  background:
+                    "radial-gradient(ellipse 75% 85% at 50% 45%, var(--phase-tint) 0%, var(--phase-tint-2) 45%, transparent 80%)",
+                }}
+              />
+            )}
+          </AnimatePresence>
+
           {visibleRow.length > 0 && (
-            <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 gap-2.5 sm:gap-3">
+            <div className="relative z-10 grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 gap-2.5 sm:gap-3 overflow-visible">
               {visibleRow.map((item, idx) => {
                 const visibilityClass =
                   idx >= 8
@@ -582,11 +687,16 @@ export function FanExtrasSection({ catalog }: { catalog: EnrichedMcuTitle[] }) {
                       : idx >= 4
                         ? "hidden sm:block"
                         : "";
+                const flight = shuffleFx.flights[idx];
+                const isLifting = shuffleFx.phase === "lifting" && flight;
+                const isSettling = shuffleFx.phase === "settling" && flight;
+
                 return (
-                  <button
+                  <motion.button
                     key={item.id}
+                    layout="position"
                     type="button"
-                    draggable
+                    draggable={shuffleFx.phase === "idle"}
                     onDragStart={() =>
                       setDragState({ id: item.id, fromTier: null })
                     }
@@ -594,13 +704,69 @@ export function FanExtrasSection({ catalog }: { catalog: EnrichedMcuTitle[] }) {
                     title={`Assign ${item.title} to ${activeTierBrush}`}
                     aria-label={`Assign ${item.title} to ${activeTierBrush}`}
                     onClick={() => assignToTier(item.id, activeTierBrush)}
-                    className={`group w-full text-left transition-transform hover:-translate-y-1 cursor-grab active:cursor-grabbing ${visibilityClass}`}
+                    initial={
+                      isSettling
+                        ? {
+                            x: flight.entryX,
+                            y: flight.entryY,
+                            rotate: flight.entryRot,
+                            scale: 0.82,
+                            opacity: 0.15,
+                          }
+                        : false
+                    }
+                    animate={
+                      isLifting
+                        ? {
+                            x: [0, flight.swirlX * 0.55, flight.swirlX],
+                            y: [0, flight.liftY, flight.liftY * 0.85],
+                            rotate: [0, flight.tilt, -flight.tilt * 0.65],
+                            scale: [1, 1.1, 0.96],
+                            opacity: [1, 0.96, 0.84],
+                          }
+                        : {
+                            x: 0,
+                            y: 0,
+                            rotate: 0,
+                            scale: 1,
+                            opacity: 1,
+                          }
+                    }
+                    transition={
+                      isLifting
+                        ? {
+                            duration: 0.38,
+                            ease: [0.22, 1, 0.36, 1],
+                          }
+                        : isSettling
+                          ? {
+                              type: "spring",
+                              stiffness: 230,
+                              damping: 19,
+                              mass: 0.85,
+                              delay: flight.delay,
+                            }
+                          : { duration: 0.2 }
+                    }
+                    whileHover={
+                      shuffleFx.phase === "idle" && !prefersReducedMotion
+                        ? { y: -5, scale: 1.03 }
+                        : undefined
+                    }
+                    style={{
+                      zIndex: isLifting || isSettling ? 30 + idx : undefined,
+                      boxShadow:
+                        isLifting || isSettling
+                          ? "0 18px 34px -10px var(--glow)"
+                          : undefined,
+                    }}
+                    className={`group relative w-full text-left rounded-lg cursor-grab active:cursor-grabbing will-change-transform ${visibilityClass}`}
                   >
                     <PosterArt title={item} compact watched />
                     <p className="mt-1 text-[11px] text-[var(--muted)] group-hover:text-[var(--text)] truncate text-center">
                       {item.title}
                     </p>
-                  </button>
+                  </motion.button>
                 );
               })}
             </div>
