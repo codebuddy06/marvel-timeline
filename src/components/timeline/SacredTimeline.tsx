@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { memo, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -21,7 +21,10 @@ import {
   sortByReleaseDate,
   type EnrichedMcuTitle,
 } from "@/lib/mcu";
-import { CHARACTER_DOSSIERS } from "@/lib/characters";
+import {
+  CHARACTER_DOSSIERS,
+  type CharacterDossier,
+} from "@/lib/characters";
 import { PosterCard3D } from "@/components/posters/PosterCard3D";
 import { PhaseTitleCard } from "@/components/timeline/PhaseTitleCard";
 import { useWatchStore } from "@/store/useWatchStore";
@@ -131,7 +134,7 @@ interface TimelineCardRowProps {
   onHoverBackdrop: (url: string | null) => void;
 }
 
-function TimelineCardRow({
+const TimelineCardRow = memo(function TimelineCardRow({
   item,
   domId,
   isLeft,
@@ -187,13 +190,11 @@ function TimelineCardRow({
               onSelectTitle(item);
             }
           }}
-          className={`group relative overflow-hidden flex items-center gap-4 rounded-2xl border p-3.5 sm:p-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--holo-text)] ${
-            isSnapped ? "opacity-25 scale-[0.97]" : ""
-          } ${
-            isSelected
+          className={`group relative overflow-hidden flex items-center gap-4 rounded-2xl border p-3.5 sm:p-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--holo-text)] ${isSnapped ? "opacity-25 scale-[0.97]" : ""
+            } ${isSelected
               ? "border-[var(--holo-text)] bg-[var(--surface-elevated)] shadow-[0_14px_32px_-12px_var(--holo)]"
               : "border-[var(--border)] bg-[var(--card-solid)] hover:border-[var(--accent)]"
-          }`}
+            }`}
           style={{
             boxShadow: isSelected ? undefined : "var(--card-shadow)",
           }}
@@ -247,11 +248,10 @@ function TimelineCardRow({
                   onSelectTitle(item);
                 }}
                 aria-pressed={isWatched}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors cursor-pointer ${
-                  isWatched
-                    ? "border-emerald-500/45 bg-emerald-500/15 text-[var(--watched-text)]"
-                    : "border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--muted)] hover:text-[var(--text)] hover:border-[var(--accent)]"
-                }`}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors cursor-pointer ${isWatched
+                  ? "border-emerald-500/45 bg-emerald-500/15 text-[var(--watched-text)]"
+                  : "border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--muted)] hover:text-[var(--text)] hover:border-[var(--accent)]"
+                  }`}
               >
                 <Check className="h-3 w-3" />
                 <span>{isWatched ? "Watched" : "Mark Watched"}</span>
@@ -280,7 +280,7 @@ function TimelineCardRow({
       />
     </div>
   );
-}
+});
 
 interface SacredTimelineProps {
   catalog: EnrichedMcuTitle[];
@@ -318,7 +318,8 @@ export function SacredTimeline({
   const progressById = useWatchStore((s) => s.progressById);
   const snappedIds = useWatchStore((s) => s.snappedIds);
   const toggleWatched = useWatchStore((s) => s.toggleWatched);
-  const { prefersReducedMotion, scrollTo } = useSmoothScroll();
+  const { prefersReducedMotion, scrollTo, isProgrammaticScrollRef } =
+    useSmoothScroll();
 
   useEffect(() => {
     if (openPhase === null) return;
@@ -575,12 +576,19 @@ export function SacredTimeline({
             glow: `${dossier.accentDark}48`,
             lightGlow: `${dossier.accentLight}34`,
           };
+          const syncChar = () => {
+            if (isProgrammaticScrollRef.current) {
+              activeAccentSourceRef.current = charPalette;
+              return;
+            }
+            applyCustomAccent(charPalette);
+          };
           ScrollTrigger.create({
             trigger: anchor,
             start: "top 55%",
             end: "bottom 45%",
-            onEnter: () => applyCustomAccent(charPalette),
-            onEnterBack: () => applyCustomAccent(charPalette),
+            onEnter: syncChar,
+            onEnterBack: syncChar,
           });
         });
       } else {
@@ -591,26 +599,37 @@ export function SacredTimeline({
               : `#timeline-phase-${phaseNum}`
           );
           if (!anchor) return;
+          const syncPhase = () => {
+            activePhaseRef.current = phaseNum;
+            if (isProgrammaticScrollRef.current) return;
+            setActivePhaseNum(phaseNum);
+            applyAccent(phaseNum);
+          };
           ScrollTrigger.create({
             trigger: anchor,
             start: "top 55%",
             end: "bottom 45%",
-            onEnter: () => {
-              activePhaseRef.current = phaseNum;
-              setActivePhaseNum(phaseNum);
-              applyAccent(phaseNum);
-            },
-            onEnterBack: () => {
-              activePhaseRef.current = phaseNum;
-              setActivePhaseNum(phaseNum);
-              applyAccent(phaseNum);
-            },
+            onEnter: syncPhase,
+            onEnterBack: syncPhase,
           });
         });
       }
     }, containerRef);
 
-    return () => ctx.revert();
+    const onJumpEnd = () => {
+      if (orderMode === "character") {
+        applyCustomAccent(activeAccentSourceRef.current);
+      } else {
+        setActivePhaseNum(activePhaseRef.current);
+        applyAccent(activePhaseRef.current);
+      }
+    };
+    window.addEventListener("multiverse:scroll-jump-end", onJumpEnd);
+
+    return () => {
+      window.removeEventListener("multiverse:scroll-jump-end", onJumpEnd);
+      ctx.revert();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [prefersReducedMotion, sectionTriggerKey]);
 
@@ -782,7 +801,7 @@ export function SacredTimeline({
                 <button
                   key={`jump-${dossier.id}`}
                   type="button"
-                  onClick={() => scrollTo(`#character-section-${dossier.id}`, -150)}
+                  onClick={() => scrollTo(`#character-section-${dossier.id}`, -92)}
                   className="font-medium hover:text-[var(--accent)] transition-colors cursor-pointer"
                 >
                   {dossier.order} {dossier.name}
@@ -820,7 +839,7 @@ export function SacredTimeline({
               <div
                 key={dossier.id}
                 id={`character-section-${dossier.id}`}
-                className="relative scroll-mt-36 sm:scroll-mt-40 space-y-10 sm:space-y-14"
+                className="relative space-y-10 sm:space-y-14"
               >
                 {/* Dedicated Character Dossier Chapter Header */}
                 <div
@@ -970,7 +989,7 @@ export function SacredTimeline({
                     <button
                       type="button"
                       onClick={() =>
-                        scrollTo(`#character-section-${nextSection.dossier.id}`, -150)
+                        scrollTo(`#character-section-${nextSection.dossier.id}`, -92)
                       }
                       className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card-solid)] px-4 py-2 font-mono text-xs uppercase tracking-wider text-[var(--muted)] hover:border-[var(--accent)] hover:text-[var(--text)] transition-colors cursor-pointer"
                     >
@@ -992,7 +1011,7 @@ export function SacredTimeline({
               <div
                 key={era.id}
                 id={`timeline-era-${phaseColorIndex}`}
-                className="relative scroll-mt-36 sm:scroll-mt-40 space-y-10 sm:space-y-14"
+                className="relative space-y-10 sm:space-y-14"
               >
                 {/* Chronological In-Universe Era Marker */}
                 <div className="relative flex flex-col items-center pl-10 md:pl-0 text-center">

@@ -47,24 +47,26 @@ async function fetchTmdbDetail(
     url.searchParams.set("api_key", apiKey);
   }
 
-  for (let attempt = 0; attempt < 4; attempt++) {
+  for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const res = await fetch(url.toString(), {
-        signal: AbortSignal.timeout(6000),
+        signal: AbortSignal.timeout(2500),
         headers: {
           accept: "application/json",
           ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
       });
       if (!res.ok) {
-        if (attempt === 3) return null;
+        if (attempt === 1) return null;
         await new Promise((r) => setTimeout(r, 250 * (attempt + 1)));
         continue;
       }
       return (await res.json()) as TmdbDetailResponse;
-    } catch {
-      if (attempt === 3) return null;
-      await new Promise((r) => setTimeout(r, 250 * (attempt + 1)));
+    } catch (err) {
+      // Do not burn 50s cache budget retrying dead network timeouts
+      if (err instanceof Error && err.name === "TimeoutError") return null;
+      if (attempt === 1) return null;
+      await new Promise((r) => setTimeout(r, 200));
     }
   }
   return null;
@@ -133,13 +135,25 @@ export async function getEnrichedMcuCatalog(): Promise<EnrichedMcuTitle[]> {
   const todayIso = new Date().toISOString().slice(0, 10);
   const enriched: EnrichedMcuTitle[] = [];
 
-  for (let i = 0; i < entries.length; i += 5) {
-    const batch = entries.slice(i, i + 5);
-    const details = await Promise.all(
-      batch.map((item) =>
-        item.tmdbId ? fetchTmdbDetail(item.mediaType, item.tmdbId) : Promise.resolve(null)
-      )
-    );
+  let tmdbReachable = true;
+
+  for (let i = 0; i < entries.length; i += 15) {
+    const batch = entries.slice(i, i + 15);
+    const details = tmdbReachable
+      ? await Promise.all(
+          batch.map((item) =>
+            item.tmdbId
+              ? fetchTmdbDetail(item.mediaType, item.tmdbId)
+              : Promise.resolve(null)
+          )
+        )
+      : batch.map(() => null);
+
+    // If the entire first batch failed (e.g., TMDB API unreachable locally), fall back immediately
+    if (i === 0 && details.every((d) => d === null)) {
+      tmdbReachable = false;
+    }
+
     batch.forEach((entry, idx) => {
       enriched.push(enrichEntry(entry, details[idx], todayIso));
     });

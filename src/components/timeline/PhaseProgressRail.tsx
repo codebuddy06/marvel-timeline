@@ -147,10 +147,12 @@ export function PhaseProgressRail() {
   const [pointerMode, setPointerMode] = useState<"hover" | "scrub" | null>(null);
   const [scrollPop, setScrollPop] = useState(false);
 
-  const { scrollTo, prefersReducedMotion } = useSmoothScroll();
+  const { scrollTo, prefersReducedMotion, isProgrammaticScrollRef } =
+    useSmoothScroll();
   const orderMode = useWatchStore((s) => s.orderMode);
 
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const stopTopsRef = useRef<Array<{ id: string; docTop: number }>>([]);
   const scrollPopTimerRef = useRef<number | null>(null);
   const activeIdRef = useRef<string>("hero");
   const hasInitializedRef = useRef(false);
@@ -169,19 +171,36 @@ export function PhaseProgressRail() {
   }, []);
 
   useEffect(() => {
-    let rafId = 0;
+    let scrollRafId = 0;
+    let measureRafId = 0;
 
-    const updateActiveFromScroll = () => {
-      rafId = 0;
-      const threshold = window.innerHeight * 0.48;
-      let nextId = RAIL_STOPS[0].id;
-
+    const measureStopTops = () => {
+      measureRafId = 0;
+      const scrollY = window.scrollY;
+      const measured: Array<{ id: string; docTop: number }> = [];
       for (const stop of RAIL_STOPS) {
         const el = findStopElement(stop);
         if (!el) continue;
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= threshold) {
-          nextId = stop.id;
+        measured.push({
+          id: stop.id,
+          docTop: el.getBoundingClientRect().top + scrollY,
+        });
+      }
+      stopTopsRef.current = measured;
+    };
+
+    const updateActiveFromScroll = (force = false) => {
+      scrollRafId = 0;
+      if (!force && isProgrammaticScrollRef.current) return;
+      if (stopTopsRef.current.length === 0) {
+        measureStopTops();
+      }
+      const threshold = window.scrollY + window.innerHeight * 0.48;
+      let nextId = RAIL_STOPS[0].id;
+
+      for (const entry of stopTopsRef.current) {
+        if (entry.docTop <= threshold) {
+          nextId = entry.id;
         }
       }
 
@@ -195,21 +214,48 @@ export function PhaseProgressRail() {
       hasInitializedRef.current = true;
     };
 
-    const scheduleUpdate = () => {
-      if (rafId !== 0) return;
-      rafId = window.requestAnimationFrame(updateActiveFromScroll);
+    const scheduleScrollCheck = () => {
+      if (isProgrammaticScrollRef.current || scrollRafId !== 0) return;
+      scrollRafId = window.requestAnimationFrame(() =>
+        updateActiveFromScroll(false)
+      );
     };
 
-    scheduleUpdate();
-    window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate, { passive: true });
+    const scheduleMeasure = () => {
+      if (isProgrammaticScrollRef.current || measureRafId !== 0) return;
+      measureRafId = window.requestAnimationFrame(() => {
+        measureStopTops();
+        updateActiveFromScroll(false);
+      });
+    };
+
+    const onJumpEnd = () => {
+      if (stopTopsRef.current.length === 0) measureStopTops();
+      updateActiveFromScroll(true);
+    };
+
+    measureStopTops();
+    updateActiveFromScroll(true);
+
+    window.addEventListener("scroll", scheduleScrollCheck, { passive: true });
+    window.addEventListener("resize", scheduleMeasure, { passive: true });
+    window.addEventListener("multiverse:scroll-jump-end", onJumpEnd);
+
+    const ro =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(scheduleMeasure)
+        : null;
+    ro?.observe(document.body);
 
     return () => {
-      if (rafId !== 0) window.cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
+      if (scrollRafId !== 0) window.cancelAnimationFrame(scrollRafId);
+      if (measureRafId !== 0) window.cancelAnimationFrame(measureRafId);
+      ro?.disconnect();
+      window.removeEventListener("scroll", scheduleScrollCheck);
+      window.removeEventListener("resize", scheduleMeasure);
+      window.removeEventListener("multiverse:scroll-jump-end", onJumpEnd);
     };
-  }, [orderMode, triggerScrollPop]);
+  }, [orderMode, triggerScrollPop, isProgrammaticScrollRef]);
 
   useEffect(() => {
     return () => {
